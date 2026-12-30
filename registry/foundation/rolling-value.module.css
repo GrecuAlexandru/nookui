@@ -1,0 +1,42 @@
+.value {
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  --shift: 1;
+}
+.value[data-down="true"] {
+  --shift: -1;
+}
+.column {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: clip;
+}
+.column > span {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .column > [data-before] {
+    animation: roll 220ms var(--nook-snappy);
+  }
+  .column > [data-before]::before {
+    /* Retiring digits are visual only. Keep the current value in speech. */
+    content: attr(data-before) / "";
+    position: absolute;
+    inset: 0;
+    transform: translateY(calc(-100% * var(--shift)));
+    animation: retire 220ms var(--nook-snappy) forwards;
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateY(calc(100% * var(--shift)));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes retire {
+  to {
+    opacity: 0;
+  }
+}

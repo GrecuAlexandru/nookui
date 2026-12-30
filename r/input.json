@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Text input",
+  "description": "Enter a single line of text, such as a name, email or URL.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/input/input.tsx",
+      "content": "import { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport \"../../foundation/tokens.css\";\nimport styles from \"../../foundation/field.module.css\";\nimport surface from \"../../foundation/surface.module.css\";\nimport type { FieldVariant } from \"../../foundation/field\";\n\nexport type InputProps = Omit<\n  ComponentPropsWithRef<\"input\">,\n  \"type\" | \"size\"\n> & {\n  size?: number | \"sm\" | \"md\" | \"lg\";\n  /** In a compound field the parent supplies the face, sizing and focus border. */\n  variant?: FieldVariant | \"inset\";\n  type?: \"text\" | \"email\" | \"search\" | \"tel\" | \"url\" | \"password\";\n};\nexport function Input({\n  type = \"text\",\n  size,\n  variant = \"outline\",\n  className = \"\",\n  ...props\n}: InputProps) {\n  if (variant === \"inset\") {\n    return (\n      <input\n        {...props}\n        type={type}\n        size={typeof size === \"number\" ? size : undefined}\n        className={[surface.input, className].filter(Boolean).join(\" \")}\n      />\n    );\n  }\n  return (\n    <span className={styles.frame}>\n      <input\n        type={type}\n        size={typeof size === \"number\" ? size : undefined}\n        className={[\n          styles.input,\n          styles[variant],\n          typeof size === \"string\" && styles[size],\n          className,\n        ]\n          .filter(Boolean)\n          .join(\" \")}\n        {...props}\n      />\n      <SmoothFace className={styles.face} ringClassName={styles.ring} />\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/input/input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

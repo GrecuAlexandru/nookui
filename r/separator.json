@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "Divide content with a horizontal or vertical line and an optional label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/separator/separator.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./separator.module.css\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport type { ComponentPropsWithRef } from \"react\";\nexport type SeparatorProps = ComponentPropsWithRef<\"div\"> & {\n  orientation?: \"vertical\" | \"horizontal\";\n  decorative?: boolean;\n  variant?: \"solid\" | \"dashed\" | \"dotted\";\n  align?: \"start\" | \"center\" | \"end\";\n  size?: ControlSize;\n};\nexport function Separator({\n  orientation = \"horizontal\",\n  decorative = false,\n  align = \"center\",\n  size = \"md\",\n  variant = \"solid\",\n  children,\n  className,\n  ...props\n}: SeparatorProps) {\n  return (\n    <div\n      role={decorative ? \"presentation\" : \"separator\"}\n      aria-orientation={decorative ? undefined : orientation}\n      {...props}\n      className={[s.line, className].filter(Boolean).join(\" \")}\n      data-size={size}\n      data-orientation={orientation}\n      data-variant={variant}\n      data-align={align}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/separator/separator.tsx"
+    },
+    {
+      "path": "registry/primitives/separator/separator.module.css",
+      "content": ".line {\n  display: flex;\n  align-items: center;\n  align-self: stretch;\n  color: var(--nook-muted);\n  font: var(--nook-caption);\n  gap: 10px;\n  --style: solid;\n  --w: 1px;\n}\n.line[data-size=\"sm\"] {\n  font-size: 11px;\n  gap: 6px;\n}\n.line[data-size=\"lg\"] {\n  font-size: 14px;\n  --w: 2px;\n}\n.line[data-variant=\"dashed\"] {\n  --style: dashed;\n}\n.line[data-variant=\"dotted\"] {\n  --style: dotted;\n}\n.line::before,\n.line:not(:empty)::after {\n  content: \"\";\n  flex: 1;\n  border-top: var(--w) var(--style) var(--nook-border);\n}\n.line[data-orientation=\"vertical\"] {\n  min-height: 1em;\n  flex-direction: column;\n}\n.line[data-orientation=\"vertical\"]::before,\n.line[data-orientation=\"vertical\"]:not(:empty)::after {\n  border: 0;\n  border-left: var(--w) var(--style) var(--nook-border);\n}\n.line:not(:empty)[data-align=\"start\"]::before,\n.line:not(:empty)[data-align=\"end\"]::after {\n  flex: 0.12;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  .line::before,\n  .line::after {\n    animation: reveal 180ms var(--nook-ease);\n  }\n  .line[data-orientation=\"vertical\"]::before,\n  .line[data-orientation=\"vertical\"]::after {\n    animation-name: vertical;\n  }\n}\n@keyframes reveal {\n  from {\n    opacity: 0;\n    transform: scaleX(0.88);\n  }\n}\n@keyframes vertical {\n  from {\n    opacity: 0;\n    transform: scaleY(0.88);\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/separator/separator.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

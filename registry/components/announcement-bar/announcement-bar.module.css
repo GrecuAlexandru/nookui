@@ -1,0 +1,174 @@
+/* A page-wide strip meets both viewport edges. Only the bottom is ruled. */
+.bar {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  background: color-mix(in oklab, var(--nook-tint) 62%, var(--nook-surface));
+  border-bottom: 1px solid var(--nook-border);
+  --color: var(--nook-announcement-accent, var(--nook-focus));
+}
+.bar[data-variant="soft"] {
+  background: var(--nook-tint);
+}
+.bar[data-variant="inverse"] {
+  background: var(--nook-accent);
+  color: var(--nook-on-accent);
+  --nook-text: var(--nook-on-accent);
+  --nook-muted: var(--nook-on-accent);
+}
+.bar[data-variant="gradient"] {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--color) 20%, var(--nook-surface)),
+    color-mix(in srgb, var(--color) 4%, var(--nook-surface)) 54%,
+    color-mix(in srgb, var(--nook-success) 18%, var(--nook-surface))
+  );
+  border-color: color-mix(in srgb, var(--color) 18%, var(--nook-border));
+}
+.bar:is([data-variant="pixels"], [data-variant="grid"]) {
+  background: color-mix(in srgb, var(--color) 7%, var(--nook-surface));
+  border-color: color-mix(in srgb, var(--color) 25%, var(--nook-border));
+}
+.bar:is([data-variant="pixels"], [data-variant="grid"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.22;
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 35%,
+    transparent 65%,
+    black
+  );
+}
+.bar[data-variant="pixels"]::before {
+  --tile: conic-gradient(at 6px 6px, transparent 75%, var(--color) 0);
+  background:
+    var(--tile) 0 0 / 24px 24px,
+    var(--tile) 6px 12px / 18px 30px,
+    var(--tile) 18px 6px / 36px 18px;
+}
+.bar[data-variant="grid"]::before {
+  background:
+    linear-gradient(var(--color) 1px, transparent 1px) center / 12px 12px,
+    linear-gradient(90deg, var(--color) 1px, transparent 1px) center / 12px 12px;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 6px max(8px, calc(var(--space) - 6px));
+}
+.line {
+  grid-column: 2;
+  min-width: 0;
+  max-width: calc(100cqi - 130px);
+}
+.body[data-multiple="true"] .line {
+  max-width: calc(100cqi - 500px);
+}
+.controls {
+  justify-self: end;
+  justify-content: center;
+  gap: 2px;
+}
+.message,
+.text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.message {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 6px;
+  text-wrap: balance;
+  min-height: var(--tool);
+}
+.message svg {
+  flex: none;
+}
+.bar button {
+  --btn-hover: color-mix(in srgb, currentColor 8%, transparent);
+  --btn-down: color-mix(in srgb, currentColor 14%, transparent);
+}
+.bar .link {
+  --btn-height: var(--tool);
+  padding-inline: 5px;
+  color: inherit;
+  font: inherit;
+  font-weight: 550;
+}
+.link > span {
+  gap: 4px;
+}
+.link svg:not([data-smooth]),
+.controls button svg:not([data-smooth]) {
+  scale: var(--nook-mirror, none);
+}
+.message[data-reverse="true"] {
+  --offset: -5px;
+}
+@container (max-width: 760px) {
+  .body,
+  .body[data-multiple="true"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--space) 8px;
+  }
+  .body .line,
+  .body[data-multiple="true"] .line {
+    flex: 1 1 150px;
+    max-width: 100%;
+  }
+  .message {
+    justify-content: flex-start;
+  }
+}
+@container (max-width: 450px) {
+  .body[data-multiple="true"] .line {
+    flex-basis: 100%;
+  }
+  .body[data-multiple="true"] .message {
+    justify-content: center;
+  }
+}
+@container (max-width: 350px) {
+  .body {
+    padding-inline: 8px 4px;
+    gap: 3px;
+  }
+  .message {
+    font-size: 13px;
+    column-gap: 3px;
+  }
+  .text {
+    gap: 5px;
+  }
+  .bar .link {
+    padding-inline: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .message {
+    animation: roll 220ms var(--nook-snappy);
+  }
+  .link svg:not([data-smooth]) {
+    transition: translate 220ms var(--nook-snappy);
+  }
+  .link:hover svg:not([data-smooth]) {
+    translate: calc(var(--nook-inline-sign, 1) * 2px) 0;
+  }
+}
+@keyframes roll {
+  from {
+    opacity: 0;
+    translate: 0 var(--offset, 5px);
+  }
+}

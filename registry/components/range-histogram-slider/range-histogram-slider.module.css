@@ -1,0 +1,46 @@
+.distribution {
+  min-width: 0;
+}
+.hit:not([data-disabled])::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--histogram-height)) 0 0;
+}
+.bins {
+  height: var(--histogram-height);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, 0.1vw, 2px);
+  margin: 3px 0 -7px;
+  overflow: hidden;
+}
+.bins span {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  background: var(--nook-border);
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(3px, 0px);
+}
+.bins span i {
+  display: block;
+  height: 100%;
+  background: var(--nook-control-accent, var(--nook-accent));
+}
+.bins[data-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bins span {
+    transition: height 300ms var(--nook-smooth);
+    transform-origin: bottom;
+    animation: grow 300ms var(--nook-smooth);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0.2);
+  }
+}

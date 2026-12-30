@@ -1,0 +1,242 @@
+.frame.frame {
+  width: min(100%, var(--nook-json-width, 480px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+  --json-string: var(--nook-success);
+  --json-number: var(--nook-focus);
+  --json-boolean: light-dark(#8a3fb5, #d6a4f5);
+  --json-null: var(--nook-muted);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px;
+  border-bottom: 1px solid var(--nook-border);
+}
+.search {
+  flex: 1;
+  min-width: 0;
+  margin-inline-end: 4px;
+}
+.count {
+  flex: none;
+  padding-inline: 4px;
+  font: var(--nook-caption);
+  font-size: 12px;
+  color: var(--nook-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.unfold {
+  flex: none;
+}
+
+/* Rows are denser than file rows, so more of the document stays in view. */
+.frame .tree.tree {
+  --h: 30px;
+  width: 100%;
+  padding: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+.frame[data-size="sm"] .tree.tree {
+  --h: 26px;
+}
+.frame[data-size="lg"] .tree.tree {
+  --h: 34px;
+}
+.frame .tree [role="treeitem"] {
+  /* An inline row leaves a descender gap that would break the guides. */
+  display: flex;
+  padding-block: 2px;
+}
+.frame .tree [role="treeitem"] > span:last-child {
+  flex: 1;
+}
+.code {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font: var(--nook-code);
+  font-size: calc(var(--fs) - 1px);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.guide {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 13px,
+    var(--nook-border) 13px 14px,
+    transparent 14px 16px
+  );
+}
+.key,
+.index {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.key {
+  font-weight: 600;
+}
+.index,
+.colon,
+.size,
+.peek {
+  color: var(--nook-muted);
+}
+.colon {
+  font-weight: 400;
+}
+.size {
+  flex: none;
+  font: var(--nook-caption);
+  font-size: calc(var(--fs) - 2px);
+}
+.value,
+.peek {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.peek {
+  opacity: 0.8;
+}
+.peek::before {
+  content: "· ";
+}
+.value[data-kind="string"],
+.full[data-kind="string"] {
+  color: var(--json-string);
+}
+.value[data-kind="number"],
+.full[data-kind="number"] {
+  color: var(--json-number);
+}
+.value[data-kind="boolean"],
+.full[data-kind="boolean"] {
+  color: var(--json-boolean);
+}
+.value:is([data-kind="null"], [data-kind="circular"], [data-kind="undefined"]),
+.full:is([data-kind="null"], [data-kind="circular"], [data-kind="undefined"]) {
+  color: var(--json-null);
+  font-style: italic;
+}
+.code mark {
+  color: inherit;
+  background: light-dark(#ffe28a, #6b5210);
+  border-radius: 2px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(2px);
+}
+.more {
+  font: var(--nook-label);
+  font-size: calc(var(--fs) - 1px);
+  color: var(--nook-focus);
+}
+
+.inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 7px 9px 9px;
+  border-top: 1px solid var(--nook-border);
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+.crumb.crumb {
+  min-height: 26px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  padding: 2px 5px;
+  font: var(--nook-code);
+  font-size: 12px;
+  color: var(--nook-muted);
+}
+.crumb > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crumb.crumb[aria-current="location"] {
+  color: var(--nook-text);
+  font-weight: 600;
+}
+.divider {
+  flex: none;
+  rotate: -90deg;
+  color: var(--nook-muted);
+}
+.detail {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  min-height: 22px;
+  padding-inline: 5px;
+}
+.kind {
+  flex: none;
+  font: var(--nook-caption);
+  font-size: 12px;
+  color: var(--nook-muted);
+}
+.kind::first-letter {
+  text-transform: uppercase;
+}
+.kind {
+  display: inline-block;
+}
+.full {
+  flex: 1;
+  min-width: 0;
+  max-height: 6.2em;
+  overflow: auto;
+  font: var(--nook-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-inline: 5px;
+}
+@container (max-width: 330px) {
+  .unfold {
+    padding-inline: 8px;
+  }
+  .copy > button {
+    flex: 1;
+  }
+}
+@media (pointer: coarse) {
+  .frame .tree.tree {
+    --h: 44px;
+  }
+  .crumb.crumb {
+    min-height: 40px;
+  }
+}
+@media (forced-colors: active) {
+  .code mark {
+    forced-color-adjust: none;
+    background: Mark;
+    color: MarkText;
+  }
+}

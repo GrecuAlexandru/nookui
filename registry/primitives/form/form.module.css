@@ -1,0 +1,45 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, var(--nook-form-width, 316px));
+  gap: 14px;
+  font-size: var(--fs);
+  overflow-wrap: anywhere;
+}
+.form:not([data-variant="plain"]) {
+  padding: var(--pad);
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.form[data-variant="soft"] {
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+}
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--nook-danger);
+  font: var(--nook-caption);
+}
+.message svg {
+  flex: none;
+  margin-top: 1px;
+}
+.message[role="status"] {
+  color: var(--nook-success);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .message[role="status"] svg {
+    animation: confirm var(--nook-confirm);
+  }
+}
+@keyframes confirm {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+}

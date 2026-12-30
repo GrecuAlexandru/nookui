@@ -1,0 +1,77 @@
+.root {
+  position: relative;
+  display: inline-grid;
+  gap: 4px;
+  color: var(--nook-text);
+  font: 510 24px/1.2 var(--nook-font);
+  font-variant-numeric: tabular-nums;
+}
+.root[data-size="sm"] {
+  font-size: 18px;
+}
+.root[data-size="lg"] {
+  font-size: 32px;
+}
+.label {
+  font: 450 13px/1.4 var(--nook-font);
+  color: var(--nook-muted);
+}
+
+.value {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: pre;
+  letter-spacing: -0.032em;
+}
+.column {
+  display: inline-flex;
+  flex: none;
+  overflow: clip;
+}
+.slot {
+  display: inline-block;
+  position: relative;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, black 13%, black 87%, transparent);
+}
+.sizer {
+  visibility: hidden;
+}
+.strip,
+.strip::before,
+.strip::after,
+.strip > span::before {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+.strip::before {
+  content: attr(data-face);
+}
+.strip::after {
+  content: attr(data-after);
+  translate: 0 100%;
+}
+.strip > span::before {
+  content: attr(data-before);
+  translate: 0 -100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade {
+    animation: fade 155ms var(--nook-ease);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0.15;
+    filter: blur(1px);
+  }
+}
+.readable {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

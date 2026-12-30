@@ -1,0 +1,329 @@
+.root {
+  --accent: var(--nook-control-accent, var(--nook-accent));
+  --knob: 18px;
+  --thickness: 5px;
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  color: var(--nook-text);
+  font: var(--nook-label);
+  font-family: inherit;
+}
+.root[data-size="sm"] {
+  --knob: 14px;
+  --thickness: 4px;
+  font-size: 13px;
+}
+.root[data-size="lg"] {
+  --knob: 22px;
+  --thickness: 7px;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.slider {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: 36px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+.slider[data-disabled] {
+  opacity: var(--nook-disabled);
+  cursor: not-allowed;
+}
+.track {
+  width: 100%;
+  height: var(--thickness);
+  position: relative;
+  border-radius: 99px;
+  background: var(--nook-border);
+}
+.range {
+  position: absolute;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--knob);
+  height: var(--knob);
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--nook-surface);
+  border: 2px solid var(--accent);
+  box-shadow: var(--nook-shadow);
+  transition: transform 220ms var(--nook-snappy);
+}
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.thumb:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 3px;
+}
+.slider[data-pressed] .thumb:focus,
+.thumb:not([data-disabled]):is(:hover, :active) {
+  transform: scale(1.12);
+  z-index: 1;
+}
+.root[data-variant="solid"] .thumb {
+  background: var(--accent);
+  --knob-fill: var(--accent);
+}
+.root[data-variant="soft"] .track {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.root[data-variant="soft"] .range {
+  opacity: 0.6;
+}
+.root .thumb[data-shape="rounded"] {
+  border: 0;
+  background: none;
+  --smooth-fill: var(--knob-fill, var(--nook-surface));
+  --smooth-stroke: var(--accent);
+  border-radius: 5px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(5px);
+}
+.root .thumb[data-shape="bar"] {
+  width: 8px;
+  height: calc(var(--knob) + 4px);
+  border-radius: 99px;
+  background: var(--accent);
+}
+.tick,
+.mark {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+  top: 50%;
+}
+.tick {
+  height: 3px;
+  width: 3px;
+  background: var(--nook-surface);
+  border-radius: 50%;
+}
+.mark,
+.note {
+  font-size: 12px;
+  color: var(--nook-muted);
+}
+.mark {
+  top: calc(100% + 15px);
+  white-space: nowrap;
+}
+.slider[data-orientation="horizontal"]:is(
+    [dir="rtl"]:not([data-inverted]),
+    [dir="ltr"][data-inverted]
+  )
+  :is(.tick, .mark) {
+  translate: 50% -50%;
+}
+.slider[data-orientation="vertical"][data-inverted] :is(.tick, .mark) {
+  translate: -50% -50%;
+}
+.slider[data-orientation="horizontal"]:has(.mark) {
+  margin: 0 12px 18px;
+}
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  isolation: isolate;
+  padding: 4px 8px;
+  --smooth-fill: var(--nook-text);
+  --smooth-stroke: transparent;
+  color: var(--nook-surface);
+  opacity: 0;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center bottom;
+  transform: translateY(4px) scale(0.86);
+  transition:
+    opacity var(--nook-press),
+    transform 220ms var(--nook-snappy);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.thumb:hover .bubble[data-floating="true"],
+.thumb:focus-visible .bubble,
+.slider[data-pressed] .thumb:focus .bubble,
+.thumb:active .bubble {
+  opacity: 1;
+  transform: none;
+}
+.root[data-vertical="true"] {
+  justify-items: center;
+}
+.slider[data-orientation="vertical"] {
+  height: var(--nook-slider-height, 156px);
+  width: 40px;
+  flex-direction: column;
+  justify-content: center;
+}
+.slider[data-orientation="vertical"] .track {
+  width: var(--thickness);
+  height: 100%;
+}
+.slider[data-orientation="vertical"] .range {
+  width: 100%;
+  height: auto;
+}
+.slider[data-orientation="vertical"] :is(.tick, .mark) {
+  top: auto;
+  left: 50%;
+  translate: -50% 50%;
+}
+.slider[data-orientation="vertical"] .mark {
+  left: 28px;
+}
+.slider[data-orientation="vertical"] .bubble {
+  bottom: auto;
+  left: calc(100% + 8px);
+}
+.root[data-invalid="true"] {
+  --accent: var(--nook-danger-solid);
+}
+.note[role="alert"] {
+  color: var(--nook-danger);
+}
+@media (pointer: coarse) {
+  .slider {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider[data-pressed] .thumb:focus,
+  .thumb:not([data-disabled]):is(:hover, :active) {
+    transform: none;
+  }
+  .thumb,
+  .bubble {
+    transition: none;
+  }
+  .bubble {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .track,
+  .thumb {
+    outline: 1px solid CanvasText;
+  }
+  .range {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+.readout {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  color: var(--nook-muted);
+}
+.heading {
+  align-items: baseline;
+}
+.root:has(.slider[data-pressed], .thumb:focus-visible) .readout {
+  color: var(--accent);
+}
+.slider {
+  --extent: var(--knob);
+}
+.slider[data-orientation="horizontal"]:has([data-shape="bar"]) {
+  --extent: 8px;
+}
+.slider[data-orientation="vertical"]:has([data-shape="bar"]) {
+  --extent: calc(var(--knob) + 4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slider:not([data-drag]) > span:has(> .thumb),
+  .slider:not([data-drag]) .range {
+    transition-property: left, right, top, bottom;
+    transition-duration: 220ms;
+    transition-timing-function: var(--nook-snappy);
+  }
+  .readout {
+    transition: color var(--nook-press);
+  }
+}
+
+.slider[data-drag="left"] > span:has(> .thumb) {
+  left: calc(var(--at) + var(--extent) * var(--offset)) !important;
+}
+.slider[data-drag="left"] .range {
+  right: calc(100% - var(--at)) !important;
+}
+
+.slider[data-drag="right"] > span:has(> .thumb) {
+  right: calc(var(--at) + var(--extent) * var(--offset)) !important;
+}
+.slider[data-drag="right"] .range {
+  left: calc(100% - var(--at)) !important;
+}
+
+.slider[data-drag="top"] > span:has(> .thumb) {
+  top: calc(var(--at) + var(--extent) * var(--offset)) !important;
+}
+.slider[data-drag="top"] .range {
+  bottom: calc(100% - var(--at)) !important;
+}
+
+.slider[data-drag="bottom"] > span:has(> .thumb) {
+  bottom: calc(var(--at) + var(--extent) * var(--offset)) !important;
+}
+.slider[data-drag="bottom"] .range {
+  top: calc(100% - var(--at)) !important;
+}
+
+.slider[data-orientation="horizontal"] {
+  container-type: inline-size;
+}
+.slider[data-orientation="horizontal"] .bubble {
+  --position: calc(
+    var(--extent) / 2 + (100cqw - var(--extent)) * var(--fraction)
+  );
+  translate: clamp(
+      calc(50% - var(--position) + 2px),
+      0px,
+      calc(100cqw - var(--position) - 50% - 2px)
+    )
+    0;
+}
+
+.heading > span {
+  transition: opacity var(--nook-press);
+}
+.root[data-vertical="false"]:has(
+    .slider[data-pressed] .thumb[data-edge="start"]:focus,
+    .thumb[data-edge="start"]:focus-visible
+  )
+  .heading
+  > span:not(.readout),
+.root[data-vertical="false"]:has(
+    .slider[data-pressed] .thumb[data-edge="end"]:focus,
+    .thumb[data-edge="end"]:focus-visible
+  )
+  .readout {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .range {
+    transition: background-color 180ms var(--nook-ease);
+  }
+  .note {
+    transition: color var(--nook-press);
+  }
+}

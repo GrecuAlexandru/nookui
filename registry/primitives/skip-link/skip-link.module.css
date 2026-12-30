@@ -1,0 +1,65 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px var(--pad);
+  min-height: var(--h);
+  font: var(--nook-label);
+  font-size: var(--fs);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.link[data-variant="solid"] {
+  --smooth-fill: var(--nook-accent);
+  --smooth-stroke: transparent;
+  color: var(--nook-on-accent);
+}
+.link[data-variant="solid"]:hover {
+  --smooth-fill: var(--nook-hover);
+}
+.link[data-variant="outline"]:hover {
+  --smooth-fill: var(--nook-tint);
+}
+.link:not([data-visible="true"]) {
+  position: fixed;
+  z-index: var(--nook-skip-z, 1000);
+  inset-block-start: 12px;
+  max-width: calc(100vw - 24px);
+}
+.link:not([data-visible="true"])[data-placement="start"] {
+  inset-inline-start: 12px;
+}
+.link:not([data-visible="true"])[data-placement="end"] {
+  inset-inline-end: 12px;
+}
+.link:not([data-visible="true"])[data-placement="center"] {
+  left: 50%;
+  translate: -50% 0;
+}
+.link:not([data-visible="true"], :focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.link:focus-visible {
+  outline-offset: var(--nook-ring-gap);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link:not([data-visible="true"]):focus {
+    animation: appear 180ms var(--nook-silk);
+  }
+  .link {
+    transition: transform var(--nook-button-return);
+  }
+  .link:active {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0ms;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

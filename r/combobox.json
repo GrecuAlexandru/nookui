@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Type to narrow grouped suggestions and choose one match.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/select"
+  ],
+  "files": [
+    {
+      "path": "registry/components/combobox/combobox.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport { Select, type SelectProps } from \"../../primitives/select/select\";\nexport type ComboboxProps = Omit<\n  Extract<SelectProps, { multiple?: false }>,\n  \"multiple\" | \"searchable\"\n>;\nexport function Combobox(props: ComboboxProps) {\n  return <Select clearable searchable {...props} multiple={false} />;\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/combobox/combobox.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,59 @@
+.menu.menu {
+  --nook-menu-width: min(232px, 100vw - 24px);
+  font-size: 13px;
+  font-weight: 470;
+  letter-spacing: -0.012em;
+}
+.menu.menu:not([data-side="bottom"], [data-side="top"]):not(:has(.identity)) {
+  --nook-menu-width: min(184px, 100vw - 24px);
+}
+.menu.menu[data-size="lg"] {
+  font-size: 14px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 2px;
+}
+.identity > span:last-child {
+  display: grid;
+  min-width: 0;
+  font-weight: 400;
+  line-height: 18px;
+}
+.identity strong {
+  font-size: 14px;
+  font-weight: 570;
+  color: var(--nook-text);
+  line-height: 20px;
+}
+.trigger.trigger {
+  max-width: 100%;
+  padding: 4px 8px;
+  font-weight: 490;
+}
+.trigger .chevron {
+  color: var(--nook-muted);
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dot {
+  justify-content: center;
+  flex: none;
+  width: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name {
+    animation: appear 180ms var(--nook-silk);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}

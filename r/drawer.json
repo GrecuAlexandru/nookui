@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Slide a panel in from any edge to show details or actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/dialog"
+  ],
+  "files": [
+    {
+      "path": "registry/components/drawer/drawer.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport { Dialog, type DialogProps } from \"../../primitives/dialog/dialog\";\nexport { DialogClose as DrawerClose } from \"../../primitives/dialog/dialog\";\nexport type DrawerProps = Omit<DialogProps, \"side\" | \"flush\"> & {\n  variant?: \"inset\" | \"flush\";\n  side?: \"left\" | \"right\" | \"top\" | \"bottom\";\n};\nexport function Drawer({\n  side = \"right\",\n  variant = \"inset\",\n  ...props\n}: DrawerProps) {\n  return <Dialog {...props} side={side} flush={variant === \"flush\"} />;\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/drawer/drawer.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,108 @@
+.frame {
+  width: min(100%, var(--nook-compare-width, 372px));
+  min-height: 80px;
+  --smooth-clip-radius: 11px;
+}
+.view,
+.picture,
+.slider {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  overflow: hidden;
+}
+.picture > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.slider {
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  outline: none;
+}
+.frame:has(.slider:focus-visible) {
+  outline: var(--nook-ring);
+  outline-offset: 3px;
+}
+.divider,
+.handle {
+  position: absolute;
+  translate: -50% -50%;
+  top: 50%;
+  background: var(--nook-surface);
+  box-shadow: 0 1px 5px #0002;
+}
+.divider {
+  height: 100%;
+  width: 2px;
+  pointer-events: none;
+}
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border-radius: 50%;
+  width: var(--h);
+  height: var(--h);
+  min-width: 30px;
+}
+.frame[data-axis="vertical"] .slider {
+  cursor: ns-resize;
+  touch-action: pan-x pinch-zoom;
+}
+.frame[data-axis="vertical"] .divider {
+  width: 100%;
+  height: 2px;
+  left: 50%;
+}
+.frame[data-axis="vertical"] .handle {
+  rotate: 90deg;
+  left: 50%;
+}
+.frame .slider[aria-disabled="true"],
+.frame .slider[aria-readonly="true"] {
+  cursor: default;
+}
+.frame[data-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.label {
+  position: absolute;
+  isolation: isolate;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: transparent;
+  font: var(--nook-label);
+  font-size: calc(var(--fs) - 2px);
+  max-width: 40%;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.end {
+  left: auto;
+  right: 10px;
+}
+.frame[data-axis="vertical"] .label:not(.end) {
+  bottom: auto;
+  top: 10px;
+}
+/* Mirror the clip and divider around the inline start, keeping media and text upright. */
+.frame[data-axis="horizontal"] :is(.view, .label, .picture > *) {
+  scale: var(--nook-mirror, none);
+}
+.handle {
+  direction: ltr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handle {
+    transition: scale 220ms var(--nook-snappy);
+  }
+  .slider:not([aria-disabled="true"], [aria-readonly="true"]):active .handle {
+    scale: 0.95;
+  }
+}

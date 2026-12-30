@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Mark an option as checked, unchecked or partially selected.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/checkbox/checkbox.tsx",
+      "content": "\"use client\";\nimport { useLayoutEffect, useRef, useImperativeHandle } from \"react\";\nimport { Choice, type ChoiceProps } from \"../../foundation/choice\";\nimport { CheckMark, type CheckMarkProps } from \"../../foundation/check-mark\";\nexport type CheckboxProps = ChoiceProps & CheckMarkProps;\nexport function Checkbox({\n  indeterminate = false,\n  indicator,\n  shape = \"rounded\",\n  ref,\n  onChange,\n  ...props\n}: CheckboxProps) {\n  const node = useRef<HTMLInputElement>(null);\n  useImperativeHandle(ref, () => node.current!, []);\n  useLayoutEffect(() => {\n    if (node.current) node.current.indeterminate = indeterminate;\n  }, [indeterminate]);\n  return (\n    <Choice\n      {...props}\n      kind=\"checkbox\"\n      ref={node}\n      onChange={(event) => {\n        if (indeterminate) event.currentTarget.indeterminate = true;\n        onChange?.(event);\n      }}\n    >\n      <CheckMark\n        indeterminate={indeterminate}\n        indicator={indicator}\n        shape={shape}\n      />\n    </Choice>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/checkbox/checkbox.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

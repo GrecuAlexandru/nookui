@@ -1,0 +1,85 @@
+.trigger {
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+.trigger:disabled {
+  opacity: var(--nook-disabled);
+  cursor: not-allowed;
+}
+.trigger:focus-visible {
+  outline: none;
+}
+.trigger:focus-visible > svg[data-smooth] {
+  --smooth-ring: inline;
+}
+.trigger > [data-morph] {
+  color: var(--nook-muted);
+  flex: none;
+}
+.panel {
+  max-width: var(--radix-popover-content-available-width);
+  max-height: var(--radix-popover-content-available-height);
+  display: flex;
+  flex-direction: column;
+  --overlay-enter: 180ms var(--nook-silk);
+}
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 39px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--nook-border);
+  font-size: 13px;
+  font-weight: 400;
+}
+.filter:has(input:focus) {
+  border-bottom-color: var(--nook-focus);
+}
+.filter[data-search="false"] {
+  height: 1px;
+  min-height: 0;
+  position: absolute;
+  overflow: hidden;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trigger {
+    transition: transform var(--nook-button-return);
+  }
+  .trigger:enabled:active {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0s;
+  }
+  .panel[data-side="bottom"] {
+    --origin-y: calc(-1 * var(--radix-popover-trigger-height) - 4px);
+    transform-origin: top center;
+  }
+  .panel[data-side="top"] {
+    --origin-y: calc(var(--radix-popover-trigger-height) + 4px);
+    transform-origin: bottom center;
+  }
+  .panel[data-state="open"] {
+    animation: unfold 180ms var(--nook-silk);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0.2;
+    transform: translateY(var(--origin-y, -4px)) scale(0.98, 0.36);
+  }
+}
+
+.trigger[data-width="content"] {
+  width: max-content;
+  max-width: 100%;
+  justify-self: start;
+  gap: 12px;
+}
+.trigger [class] > svg {
+  flex: none;
+}

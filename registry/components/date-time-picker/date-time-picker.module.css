@@ -1,0 +1,90 @@
+.frame {
+  width: min(100%, var(--nook-datetime-width, 290px));
+  font-size: var(--fs);
+}
+.trigger {
+  background: none;
+  border: 0;
+  text-align: start;
+  padding-block: 6px;
+  gap: 9px;
+  cursor: pointer;
+}
+.trigger:disabled {
+  cursor: default;
+}
+.trigger:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 1px;
+}
+.trigger svg:not([data-smooth]) {
+  flex: none;
+  color: var(--nook-muted);
+}
+.trigger > span[data-empty] {
+  flex: 1;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.trigger span[data-empty="true"] {
+  color: var(--nook-muted);
+}
+.panel {
+  --overlay-enter: 180ms var(--nook-silk);
+  width: min(308px, calc(100vw - 28px));
+  padding: 1px;
+  transform-origin: var(--trigger-anchor-point);
+}
+.panel[data-size="sm"] {
+  width: min(274px, calc(100vw - 28px));
+}
+.panel[data-size="lg"] {
+  width: min(330px, calc(100vw - 28px));
+}
+.dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 13px;
+  max-height: calc(var(--available-height) - 2px);
+  overflow: auto;
+  box-sizing: border-box;
+  outline: none;
+}
+.calendar.calendar {
+  width: 100%;
+  padding: 0;
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--nook-border);
+  flex-wrap: wrap;
+}
+.footer button:nth-last-child(3) {
+  margin-inline-end: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([data-entering], [data-exiting]) {
+    animation: none;
+  }
+  .trigger {
+    transition: transform var(--nook-button-return);
+  }
+  .trigger[data-pressed] {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0ms;
+  }
+  .trigger > span[data-empty] {
+    animation: swap 220ms var(--nook-snappy);
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    translate: 0 2px;
+  }
+}

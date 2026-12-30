@@ -1,0 +1,504 @@
+.frame {
+  display: grid;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--pad);
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: var(--fs);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.frame[data-variant="plain"] {
+  padding: 0;
+}
+.frame strong,
+.frame b {
+  font-weight: 550;
+}
+.stage,
+.caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  outline: none;
+}
+.caption {
+  gap: 3px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.muted,
+.state,
+.legend {
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-family: inherit;
+  font-size: max(12px, 0.91em);
+}
+.plot {
+  position: relative;
+  min-width: 0;
+  outline: none;
+  isolation: isolate;
+}
+.plot[role] {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.plot:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 3px;
+}
+.stage:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 3px;
+}
+.graph {
+  display: block;
+  overflow: clip;
+  pointer-events: none;
+}
+.graph text {
+  font-size: 11px;
+  fill: var(--nook-muted);
+  dominant-baseline: middle;
+}
+.graph text.ink {
+  fill: var(--nook-text);
+  font-weight: 550;
+}
+.graph text.total {
+  font-size: var(--fs);
+  letter-spacing: var(--nook-tracking);
+  fill: var(--nook-text);
+  font-weight: 600;
+}
+.graph .grid {
+  stroke: var(--nook-border);
+  shape-rendering: crispEdges;
+}
+.graph .grid[data-grid="dotted"] {
+  stroke-linecap: round;
+  stroke-width: 1.25;
+  stroke-dasharray: 0.1 4.5;
+  shape-rendering: geometricPrecision;
+}
+.graph .grid[data-grid="dashed"] {
+  stroke-dasharray: 4 4;
+}
+.graph .probe {
+  stroke: var(--nook-edge);
+  stroke-opacity: 0.65;
+}
+.graph .foot {
+  stroke: var(--nook-text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.graph .guide {
+  stroke: var(--nook-edge);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+.graph .line {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.graph .point {
+  stroke: var(--nook-surface);
+  stroke-width: 1.5px;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  margin: -4px -5px;
+}
+.legend .legendItem,
+.legend .legendItem[aria-pressed] {
+  min-width: 0;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: inherit;
+  color: var(--nook-muted);
+  --smooth-fill: transparent;
+  padding: 4px 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.legend .legendItem:enabled:hover {
+  --smooth-fill: var(--nook-tint);
+  color: var(--nook-text);
+}
+.legend .legendItem[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+.legendItem[aria-pressed="false"] .dot {
+  opacity: 0.25;
+}
+.legendItem b,
+.tip b {
+  color: var(--nook-text);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  display: inline-block;
+}
+/* The legend echoes the plotted mark. Use identical series colors in
+   each key, without extra badges or detached labels. */
+.legend[data-marker="line"] .dot {
+  position: relative;
+  width: 15px;
+  height: 2px;
+  border-radius: 2px;
+}
+.legend[data-marker="line"] .dot[data-dashed] {
+  mask-image: repeating-linear-gradient(
+    to right,
+    #000 0 4px,
+    transparent 4px 6px
+  );
+}
+.legend[data-marker="line"] .dot:not([data-dashed])::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: 2px;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.legend[data-marker="bar"] .dot {
+  width: 4px;
+  height: 10px;
+  margin-left: 6px;
+  position: relative;
+  border-radius: 1.5px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(1.5px);
+}
+.legend[data-marker="bar"] .dot::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: 0;
+  width: 4px;
+  height: 6px;
+  border-radius: inherit;
+  corner-shape: inherit;
+  border-shape: inherit;
+  background: currentColor;
+}
+.follow {
+  position: absolute;
+  z-index: 2;
+  max-width: 100%;
+  pointer-events: none;
+  width: max-content;
+}
+.tip {
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 4px;
+  padding: 8px 11px;
+  color: var(--nook-text);
+  font-size: 12px;
+  filter: drop-shadow(0 2px 3px #0001);
+}
+.inline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  font-size: 12px;
+  padding-block: 9px 2px;
+  border-top: 1px solid var(--nook-border);
+}
+.inline strong {
+  margin-inline-end: auto;
+}
+.inline b {
+  color: var(--nook-text);
+}
+.inline .row,
+.tip .row {
+  color: var(--nook-muted);
+  column-gap: 12px;
+}
+.inline i,
+.tip i {
+  margin-inline-end: 5px;
+}
+.sr {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+.loading {
+  height: 3px;
+  background: var(--nook-edge);
+  border-radius: 8px;
+  width: 32px;
+}
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.readout strong {
+  font: var(--nook-heading);
+  font-family: inherit;
+  font-size: calc(var(--fs) * 1.6);
+  letter-spacing: var(--nook-tracking);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.readout strong > span {
+  white-space: normal;
+}
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: max(12px, 0.9em);
+  font-weight: 500;
+  max-width: 100%;
+}
+.change svg {
+  flex: none;
+}
+.center {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.scale {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--nook-muted);
+}
+.scale svg {
+  min-width: 0;
+  margin-inline: 2px;
+}
+.brush {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  height: 48px;
+}
+.brush svg[aria-hidden]:first-child {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Panning the whole window captures the pointer above the slider. */
+.brush:active [data-orientation="horizontal"] > span:has(> [role="slider"]),
+.brush:active [data-orientation="horizontal"] > span:first-child > span {
+  transition: none;
+}
+.brush [role="slider"] {
+  cursor: ew-resize;
+}
+.brush > div > span > span:first-child {
+  opacity: 0.24;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: var(--h);
+}
+.crumbs button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-entered="true"] .arc {
+    animation: fillArc 300ms var(--nook-smooth);
+  }
+  .stage[data-entered="true"] .graph {
+    animation: appear 300ms var(--nook-smooth);
+  }
+  .stage[data-entered="true"] .grow {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: grow 300ms var(--nook-smooth);
+  }
+  .stage[data-entered="true"] .draw {
+    animation: draw 300ms var(--nook-smooth);
+  }
+  .stage[data-entered="true"] .swell {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: swell 300ms var(--nook-smooth);
+  }
+  .graph :is(path, circle, line, g, text) {
+    transition:
+      d 300ms var(--nook-smooth),
+      transform 300ms var(--nook-smooth),
+      cx 300ms var(--nook-smooth),
+      cy 300ms var(--nook-smooth),
+      stroke-dasharray 300ms var(--nook-smooth),
+      stroke-dashoffset 300ms var(--nook-smooth),
+      r 220ms var(--nook-snappy),
+      opacity 220ms var(--nook-snappy),
+      fill 220ms var(--nook-snappy),
+      stroke 220ms var(--nook-snappy),
+      stroke-width 220ms var(--nook-snappy);
+  }
+  .graph .cursor.cursor {
+    transition:
+      transform 110ms var(--nook-snappy),
+      cx 110ms var(--nook-snappy),
+      cy 110ms var(--nook-snappy);
+  }
+  .tip {
+    animation: tip 140ms var(--nook-swift);
+  }
+  .follow {
+    transition:
+      left 110ms var(--nook-snappy),
+      transform 110ms var(--nook-snappy);
+  }
+  .state,
+  .change {
+    animation: appear 220ms var(--nook-snappy);
+  }
+  .dot {
+    transition:
+      opacity 220ms var(--nook-snappy),
+      background-color 220ms var(--nook-snappy);
+  }
+  .loading {
+    animation: loading 1s var(--nook-smooth) infinite alternate;
+  }
+}
+@keyframes fillArc {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tip {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes loading {
+  from {
+    transform: scaleX(0.3);
+    opacity: 0.5;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes swell {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.rail {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: -4px 0;
+  cursor: pointer;
+  direction: ltr;
+  background: linear-gradient(var(--nook-border), var(--nook-border)) center /
+    100% 2px no-repeat;
+  --ink: var(--nook-scroll-thumb);
+}
+.rail:is(:hover, :focus-visible) {
+  --ink: var(--nook-scroll-hover);
+}
+.rail:focus-visible {
+  outline: var(--nook-ring);
+}
+.rail::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 5px;
+  border-radius: 99px;
+  background: var(--ink);
+  cursor: grab;
+}
+.rail::-moz-range-thumb {
+  width: var(--thumb);
+  height: 5px;
+  border: none;
+  border-radius: 99px;
+  background: var(--ink);
+  cursor: grab;
+}
+@media (forced-colors: active) {
+  .rail {
+    appearance: auto;
+  }
+}

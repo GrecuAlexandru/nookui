@@ -1,0 +1,53 @@
+.content {
+  overflow: hidden;
+}
+.body {
+  padding: 10px var(--pad) var(--pad);
+  font: var(--nook-body);
+  font-size: var(--fs);
+  color: var(--nook-muted);
+  overflow-wrap: anywhere;
+}
+.arrow {
+  flex: none;
+  margin-inline-start: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content[data-state="open"] {
+    animation: down 235ms cubic-bezier(0.2, 0.79, 0.21, 1);
+  }
+  .content[data-state="open"] .body {
+    animation: copy 170ms 30ms var(--nook-ease) backwards;
+  }
+  .content[data-state="closed"] {
+    animation: up 160ms cubic-bezier(0.45, 0, 0.7, 0.5);
+  }
+}
+@keyframes down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+@keyframes up {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.root {
+  padding: 4px;
+}
+
+@keyframes copy {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

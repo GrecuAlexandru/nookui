@@ -1,0 +1,40 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  color: var(--nook-text);
+}
+.root[data-orientation="vertical"] {
+  grid-template-columns: fit-content(55%) minmax(0, 1fr);
+  align-items: start;
+}
+.panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.panel[data-state="inactive"] {
+  display: none;
+}
+.panel:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel[data-state="active"] {
+    animation: arrive 160ms var(--nook-ease);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* Center the visible cap height in the selection, independent of line leading. */
+.label {
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}

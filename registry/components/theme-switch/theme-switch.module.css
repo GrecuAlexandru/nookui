@@ -1,0 +1,31 @@
+.sky {
+  padding: 1px;
+  box-sizing: content-box;
+  overflow: clip;
+  --exit: scale(0.4) translate(50%, -50%) rotate(-40deg);
+}
+.sky[data-effect="rise"] {
+  --exit: translateY(105%) rotate(25deg);
+}
+.sky[data-effect="rotate"] {
+  --exit: rotate(-150deg) scale(0.5);
+}
+.sky[data-effect="split"] {
+  --exit: scaleX(0.82);
+}
+.sky[data-effect][data-active="false"] > span:last-child,
+.sky[data-effect][data-active="true"] > span:first-child:not(:only-child) {
+  transform: var(--exit);
+}
+.sky[data-effect="split"] > span {
+  clip-path: inset(0);
+}
+.sky[data-effect="split"][data-active="false"] > span:last-child,
+.sky[data-effect="split"][data-active="true"] > span:first-child {
+  clip-path: inset(0 50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky[data-effect="split"] > span {
+    transition-property: transform, opacity, clip-path;
+  }
+}

@@ -1,0 +1,108 @@
+.track {
+  --gap: 2px;
+  --knob: var(--choice-d);
+  --travel: var(--knob);
+  --direction: var(--nook-inline-sign, 1);
+  display: flex;
+  align-items: center;
+  width: calc(var(--knob) + var(--travel) + 2 * var(--gap) + 2px);
+  height: calc(var(--choice-d) + 6px);
+  border: 1px solid var(--choice-outline, transparent);
+  padding: var(--gap);
+  border-radius: 99px;
+  background: var(--track-fill);
+  --track-fill: color-mix(in srgb, var(--nook-muted) 46%, var(--nook-tint));
+}
+.thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  --extra: calc(var(--stretch, 0) * var(--knob) * 5 / 18);
+  width: calc(var(--knob) + var(--extra));
+  transform: translateX(
+    calc(var(--direction) * var(--progress, 0) * (var(--travel) - var(--extra)))
+  );
+  height: var(--knob);
+  --thumb-fill: white;
+  background: var(--thumb-fill);
+  color: #28282b;
+  border-radius: inherit;
+  box-shadow: 0 1px 3px #0003;
+  transition: background-color var(--nook-press) var(--nook-ease);
+  font-size: 11px;
+}
+.thumb span {
+  display: grid;
+  place-items: center;
+}
+.thumb span svg {
+  width: 75%;
+  height: 75%;
+}
+.thumb span:last-child,
+input:checked + .track .thumb span:first-of-type {
+  display: none;
+}
+input:checked + .track .thumb span:last-child {
+  display: grid;
+}
+.track[data-track="rounded"] {
+  position: relative;
+  isolation: isolate;
+  --smooth-inset: -0.5px;
+  --smooth-fill: var(--track-fill);
+  --smooth-stroke: var(--choice-outline, transparent);
+  background: none;
+  border-color: transparent;
+  border-radius: 7px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(7px);
+}
+.track[data-track="rounded"] .thumb {
+  position: relative;
+  isolation: isolate;
+  --smooth-inset: 0.5px;
+  --smooth-stroke: var(--thumb-fill);
+  --smooth-fill: var(--thumb-fill);
+  --smooth-ring: none;
+  background: none;
+  border-radius: 5px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(5px);
+}
+.track[data-track="slim"] {
+  height: calc(var(--choice-d) * 0.68);
+  --gap: 0px;
+}
+.track[data-track="slim"] .thumb {
+  border: 1px solid var(--nook-border);
+}
+input:checked + .track {
+  --track-fill: var(--choice-fill);
+}
+input:checked + .track[data-track="rounded"] {
+  --smooth-stroke: var(--choice-outline, var(--choice-edge));
+}
+input:checked + .track:not([data-track="rounded"]) {
+  border-color: var(--choice-outline, var(--choice-edge));
+}
+input:checked + .track .thumb {
+  --thumb-fill: var(--choice-mark);
+  color: var(--choice-fill);
+}
+@media (forced-colors: active) {
+  .track {
+    min-height: var(--choice-d);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+    width: var(--knob);
+    transform: none;
+  }
+  input:checked + .track .thumb {
+    transform: translateX(calc(var(--direction) * var(--travel)));
+  }
+}

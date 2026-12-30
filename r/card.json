@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "Organize related content in a panel with optional media and actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/card/card.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./card.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport type { ReactNode, ComponentPropsWithRef } from \"react\";\nexport type CardProps = Omit<ComponentPropsWithRef<\"article\">, \"title\"> & {\n  title?: ReactNode;\n  description?: ReactNode;\n  media?: ReactNode;\n  footer?: ReactNode;\n  action?: ReactNode;\n  variant?: \"outline\" | \"raised\" | \"plain\" | \"soft\";\n  size?: ControlSize;\n  interactive?: boolean;\n};\nexport function Card({\n  title,\n  description,\n  action,\n  media,\n  footer,\n  variant = \"outline\",\n  size = \"md\",\n  interactive,\n  children,\n  className,\n  ...props\n}: CardProps) {\n  return (\n    <article\n      {...props}\n      data-size={size}\n      data-variant={variant}\n      data-interactive={interactive}\n      className={[ui.box, s.card, className].filter(Boolean).join(\" \")}\n    >\n      <SmoothFace radius={14} />\n      {media}\n      {(title || description || action) && (\n        <header>\n          <div>\n            {title && <strong>{title}</strong>}\n            {description && <p>{description}</p>}\n          </div>\n          {action}\n        </header>\n      )}\n      {children}\n      {footer && <footer>{footer}</footer>}\n    </article>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/card/card.tsx"
+    },
+    {
+      "path": "registry/primitives/card/card.module.css",
+      "content": ".card {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  padding: calc(var(--pad) + 3px);\n  gap: var(--pad);\n  font-size: var(--fs);\n  overflow-wrap: anywhere;\n  border-radius: 14px;\n  border-shape: --nook-smooth(14px);\n  corner-shape: var(--nook-corner-shape);\n}\n.card header,\n.card footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  flex-wrap: wrap;\n}\n.card header strong {\n  font-size: 1.13em;\n  font-weight: 560;\n  letter-spacing: var(--nook-tracking);\n}\n.card header p {\n  margin: 4px 0 0;\n  color: var(--nook-muted);\n}\n.card footer {\n  justify-content: flex-end;\n}\n.card[data-interactive=\"true\"]:is(:focus-within, :hover) {\n  --smooth-stroke: var(--nook-edge);\n  box-shadow: var(--nook-raised);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .card {\n    transition:\n      transform 220ms var(--nook-snappy),\n      box-shadow 220ms var(--nook-snappy);\n  }\n  .card[data-interactive=\"true\"]:is(:hover, :focus-within) {\n    transform: translateY(-2px);\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/card/card.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

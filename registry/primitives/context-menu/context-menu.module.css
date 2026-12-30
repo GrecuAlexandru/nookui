@@ -1,0 +1,61 @@
+.panel {
+  width: 205px;
+  max-width: var(--radix-context-menu-content-available-width);
+  padding: 5px;
+  --h: 35px;
+}
+.panel[data-nested="true"] {
+  /* Leave room for a submenu and its collision padding on narrow screens. */
+  width: min(205px, 55vw);
+}
+.panel[data-size="sm"] {
+  --h: 30px;
+  --fs: 13px;
+}
+.panel[data-size="lg"] {
+  --h: 42px;
+  --fs: 15px;
+}
+.panel [data-danger="true"] {
+  color: var(--nook-danger);
+}
+.list {
+  overflow: auto;
+  max-height: calc(var(--radix-context-menu-content-available-height) - 10px);
+}
+.rule {
+  margin: 4px;
+  height: 1px;
+  background: var(--nook-border);
+}
+
+.chevron,
+.indicator {
+  margin-inline-start: auto;
+  flex: none;
+}
+.indicator {
+  display: grid;
+  place-items: center;
+}
+.chevron {
+  scale: var(--nook-mirror, none);
+}
+.panel [data-state="open"] .chevron {
+  translate: calc(var(--nook-inline-sign, 1) * 2px) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: translate 150ms var(--nook-ease);
+  }
+  .indicator {
+    animation: mark 220ms var(--nook-snappy);
+  }
+}
+@keyframes mark {
+  from {
+    scale: 0.45;
+    opacity: 0;
+  }
+}

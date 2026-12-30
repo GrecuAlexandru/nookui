@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-to-confirm",
+  "title": "Hold to Confirm",
+  "description": "Hold to confirm an action or release early to cancel.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/hold-to-confirm/hold-to-confirm.tsx",
+      "content": "\"use client\";\nimport { useId } from \"react\";\nimport type { ReactNode, CSSProperties } from \"react\";\nimport { Button, type ButtonProps } from \"../../primitives/button/button\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport { Tick02Icon } from \"@hugeicons/core-free-icons\";\nimport { useHold } from \"../../foundation/use-hold\";\nimport { useTask } from \"../../foundation/use-task\";\nimport { ActionLabel, HoldFill } from \"../../foundation/action-label\";\nimport s from \"../../foundation/action.module.css\";\nexport type HoldToConfirmProps = Omit<\n  ButtonProps,\n  \"children\" | \"onClick\" | \"type\" | \"iconOnly\"\n> & {\n  label: string;\n  icon?: ReactNode;\n  holdingLabel?: string;\n  confirmedLabel?: string;\n  errorLabel?: string;\n  duration?: number;\n  confirmed?: boolean;\n  resetAfter?: number;\n  onHoldChange?: (holding: boolean) => void;\n  onConfirm: () => unknown;\n  onActionError?: (error: unknown) => void;\n};\nexport function HoldToConfirm({\n  label,\n  icon,\n  holdingLabel = \"Keep holding\",\n  confirmedLabel = \"Confirmed\",\n  errorLabel = \"Hold to retry\",\n  duration = 1100,\n  confirmed,\n  onConfirm,\n  onHoldChange,\n  onActionError,\n  resetAfter,\n  disabled,\n  loading,\n  style,\n  className,\n  ...props\n}: HoldToConfirmProps) {\n  const hint = useId();\n  const { phase, run } = useTask(resetAfter);\n  const done = confirmed ?? phase === \"success\",\n    busy = loading || phase === \"pending\";\n  const { events, holding, ms } = useHold(\n    duration,\n    !!(\n      done ||\n      busy ||\n      disabled ||\n      props[\"aria-disabled\"] === true ||\n      props[\"aria-disabled\"] === \"true\"\n    ),\n    () => void run(onConfirm, undefined, onActionError),\n    onHoldChange,\n  );\n  const text = done\n    ? confirmedLabel\n    : holding\n      ? holdingLabel\n      : phase === \"error\"\n        ? errorLabel\n        : label;\n  return (\n    <Button\n      {...props}\n      onPointerDown={(e) => {\n        props.onPointerDown?.(e);\n        if (!e.defaultPrevented) events.onPointerDown(e);\n      }}\n      onPointerMove={(e) => {\n        props.onPointerMove?.(e);\n        events.onPointerMove(e);\n      }}\n      onPointerUp={(e) => {\n        events.onPointerUp();\n        props.onPointerUp?.(e);\n      }}\n      onPointerCancel={(e) => {\n        events.onPointerCancel();\n        props.onPointerCancel?.(e);\n      }}\n      onLostPointerCapture={(e) => {\n        events.onLostPointerCapture();\n        props.onLostPointerCapture?.(e);\n      }}\n      onBlur={(e) => {\n        events.onBlur();\n        props.onBlur?.(e);\n      }}\n      onKeyDown={(e) => {\n        props.onKeyDown?.(e);\n        if (!e.defaultPrevented || e.key === \"Escape\") events.onKeyDown(e);\n      }}\n      onKeyUp={(e) => {\n        events.onKeyUp(e);\n        props.onKeyUp?.(e);\n      }}\n      type=\"button\"\n      aria-label={props[\"aria-label\"] ?? text}\n      aria-describedby={\n        [props[\"aria-describedby\"], done ? null : hint]\n          .filter(Boolean)\n          .join(\" \") || undefined\n      }\n      className={[s.hold, className].join(\" \")}\n      data-holding={holding}\n      data-confirmed={done}\n      variant={phase === \"error\" ? \"destructiveSoft\" : props.variant}\n      style={{ ...style, \"--hold-duration\": ms + \"ms\" } as CSSProperties}\n      disabled={disabled}\n      loading={busy}\n      aria-disabled={done || props[\"aria-disabled\"]}\n      onContextMenu={(e) => {\n        props.onContextMenu?.(e);\n        if (holding) e.preventDefault();\n      }}\n    >\n      <HoldFill />\n      <ActionLabel phase={text} success={done}>\n        {done ? <HugeiconsIcon aria-hidden icon={Tick02Icon} /> : icon}\n        {text}\n      </ActionLabel>\n      <span className={s.sr} id={hint}>\n        Hold the button, Space or Enter for {ms / 1000} seconds. Release early\n        to cancel.\n      </span>\n      <span className={s.sr} role=\"status\">\n        {done || phase === \"error\" ? text : \"\"}\n      </span>\n    </Button>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/hold-to-confirm/hold-to-confirm.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,153 @@
+.root {
+  isolation: isolate;
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: middle;
+  --h: 38px;
+  --fs: 14px;
+}
+.root[data-size="sm"] {
+  --h: 32px;
+  --fs: 13px;
+}
+.root[data-size="lg"] {
+  --h: 44px;
+  --fs: 15px;
+}
+.root[data-orientation="vertical"] {
+  flex-direction: column;
+}
+.root[data-wrap="true"] {
+  flex-wrap: wrap;
+}
+.item {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--h);
+  padding: 0 12px;
+  font: var(--nook-label);
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--nook-muted);
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  border-radius: 9px;
+  border-shape: --nook-smooth(9px);
+  corner-shape: var(--nook-corner-shape);
+  user-select: none;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.item[data-icon="true"] {
+  padding: 0;
+  width: var(--h);
+}
+/* Keep every face below the shared indicator, and every label above it.
+   A stacking context on the button hides travel behind later siblings. */
+.item > svg[data-smooth] {
+  z-index: -2;
+}
+.content {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.content > svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+.item:hover:not(:disabled) {
+  --smooth-fill: var(--nook-tint);
+  color: var(--nook-text);
+}
+.item:disabled[data-state="on"],
+.item:disabled[data-state="off"] > * {
+  opacity: var(--nook-disabled);
+}
+.item:disabled {
+  cursor: not-allowed;
+}
+.item:focus-visible {
+  --smooth-ring: inline;
+  outline: 2px solid transparent;
+}
+.indicator {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  --smooth-fill: var(--nook-accent);
+  --smooth-stroke: transparent;
+  --smooth-ring: none;
+}
+.root[data-variant="ghost"] .item {
+  --smooth-stroke: transparent;
+}
+.root:is([data-variant="soft"], [data-variant="ghost"]) .indicator {
+  --smooth-fill: var(--nook-tint);
+}
+.root[data-variant="outline"] .indicator {
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-accent);
+}
+.root .item[data-state="on"] {
+  color: var(--nook-text);
+}
+.root[data-variant="solid"] .item[data-state="on"] {
+  color: var(--nook-on-accent);
+}
+/* Reverse just the ink over the moving fill, including intermediate labels. */
+@media (forced-colors: none) {
+  .root[data-variant="solid"]:has(.indicator[data-moving]) .content {
+    color: white;
+    mix-blend-mode: difference;
+  }
+}
+.count {
+  font-size: 0.87em;
+  font-variant-numeric: tabular-nums;
+}
+@media (pointer: coarse) {
+  .item {
+    min-height: 44px;
+  }
+  .item[data-icon="true"] {
+    width: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item > svg[data-smooth],
+  .content,
+  .indicator > svg {
+    transition: scale var(--nook-button-return);
+  }
+  .item:enabled:active > :is(svg[data-smooth], .content),
+  .item:enabled:active .indicator > svg {
+    scale: var(--nook-button-scale);
+    transition-duration: 0ms;
+  }
+  .indicator[data-multiple="true"] {
+    animation: select 220ms var(--nook-snappy);
+  }
+}
+@keyframes select {
+  from {
+    scale: 0.88;
+    opacity: 0.3;
+  }
+}
+@media (forced-colors: active) {
+  .item[data-state="on"] {
+    outline: 2px solid Highlight;
+  }
+}

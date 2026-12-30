@@ -1,0 +1,161 @@
+.root {
+  --accent: var(--nook-control-accent, var(--nook-accent));
+  --track: color-mix(in srgb, var(--accent) 12%, var(--nook-surface));
+  font-variant-numeric: tabular-nums;
+}
+.root[data-tone="neutral"] {
+  --accent: var(--nook-accent);
+}
+.root[data-tone="success"] {
+  --accent: var(--nook-success);
+}
+.root[data-tone="danger"] {
+  --accent: var(--nook-danger-solid);
+}
+.root[data-tone="info"] {
+  --accent: var(--nook-focus);
+}
+
+.root.root {
+  gap: 8px;
+}
+.labels {
+  min-height: 1.35em;
+  font-size: 13px;
+  font-weight: 450;
+}
+.label {
+  color: var(--nook-text);
+}
+.amount {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 500;
+}
+.amount svg {
+  opacity: 0;
+  margin-inline-end: 4px;
+}
+.root:not([data-tone="danger"]):has([data-complete="true"]) .amount svg {
+  opacity: 1;
+}
+.track {
+  position: relative;
+  background: var(--track);
+  border-radius: 99px;
+  overflow: clip;
+}
+.fill {
+  height: 100%;
+  width: calc(var(--progress) * 1%);
+  background-color: var(--accent);
+  border-radius: inherit;
+}
+.track[data-variant="striped"] .fill {
+  background-image: linear-gradient(
+    115deg,
+    transparent 30%,
+    #ffffff50 30% 55%,
+    transparent 55%
+  );
+  background-size: 12px 100%;
+}
+.dividers {
+  position: absolute;
+  display: flex;
+  inset: 0;
+}
+.dividers > span {
+  flex: 1;
+}
+.dividers > span + span {
+  border-inline-start: 2px solid var(--nook-surface);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .label {
+    animation: label 165ms var(--nook-ease);
+  }
+  .amount,
+  .track,
+  .fill {
+    transition:
+      color 0.18s,
+      background-color 0.18s;
+  }
+  .root:not([data-tone="danger"]):has([data-complete="true"]) .amount svg {
+    animation: confirm var(--nook-confirm);
+  }
+  .root:has([data-complete="true"]) .amount path {
+    stroke-dasharray: 1;
+    animation: draw 220ms var(--nook-ease);
+  }
+  .root[data-busy="true"] .fill {
+    width: 100%;
+    background: transparent;
+  }
+  .root[data-busy="true"] .fill {
+    scale: var(--nook-mirror, none);
+  }
+  .root[data-busy="true"] .fill::before,
+  .root[data-busy="true"] .fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    border-radius: inherit;
+    animation: travel 1.65s linear infinite;
+  }
+  .root[data-busy="true"] .fill::after {
+    animation-delay: -0.825s;
+  }
+  .root[data-busy="false"]
+    .track[data-variant="striped"]:not([data-complete="true"])
+    .fill {
+    animation: stripes 0.65s linear infinite;
+  }
+}
+@keyframes label {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@keyframes confirm {
+  from {
+    scale: 0.6;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes stripes {
+  to {
+    background-position: 12px 0;
+  }
+}
+@keyframes travel {
+  0%,
+  15% {
+    transform: translateX(-58%) scaleX(0.15);
+  }
+  50% {
+    transform: translateX(0) scaleX(0.45);
+  }
+  85%,
+  100% {
+    transform: translateX(58%) scaleX(0.15);
+  }
+}
+@media (forced-colors: active) {
+  .track {
+    outline: 1px solid CanvasText;
+  }
+  .fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

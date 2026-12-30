@@ -1,0 +1,310 @@
+.group.group {
+  padding: 0;
+  gap: 0;
+}
+.editor {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 0;
+  padding-inline-start: 10px;
+  justify-content: flex-start;
+  flex: 1;
+}
+.editor:not(:focus-within) {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.trigger {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 1;
+  gap: 9px;
+  min-width: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+  padding: 6px 12px;
+  font: inherit;
+  text-align: start;
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+}
+.trigger:disabled {
+  cursor: default;
+}
+.group.group:has(.trigger:focus:not(:focus-visible)) > svg[data-smooth] {
+  --smooth-ring: none;
+}
+.trigger:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 1px;
+}
+.editor:focus-within + .trigger {
+  flex: none;
+  padding: 6px 10px;
+}
+.editor:focus-within + .trigger > :is(.icon, .value, .clock) {
+  display: none;
+}
+.trigger > svg {
+  flex: none;
+}
+.value {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+  color: var(--nook-text);
+  overflow-wrap: anywhere;
+}
+.value[data-empty="true"] {
+  color: var(--nook-muted);
+}
+.group:has([aria-expanded="true"]):not(:has(:focus-visible))
+  > svg[data-smooth] {
+  --smooth-stroke: var(--nook-focus);
+}
+.segments {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 1px;
+  flex: 0 1 auto;
+  font-variant-numeric: tabular-nums;
+}
+.segment {
+  padding: 2px 1px;
+  --smooth-clip-radius: 4px;
+  transition:
+    background-color var(--nook-press),
+    color var(--nook-press);
+  outline: none;
+}
+.segment[data-placeholder] {
+  color: var(--nook-muted);
+}
+.segment:focus {
+  background: var(--nook-accent);
+  color: var(--nook-on-accent);
+}
+.popup.popup {
+  --overlay-radius: 15px;
+  corner-shape: var(--nook-corner-shape);
+  width: min(320px, calc(100vw - 28px));
+  transform-origin: var(--trigger-anchor-point, top center);
+  padding: 12px;
+  max-height: var(--available-height);
+  overflow: auto;
+}
+.popup [role="dialog"] {
+  outline: none;
+}
+
+.group button,
+.clock {
+  color: var(--nook-muted);
+}
+.group button:is([aria-expanded="true"], :hover) {
+  color: var(--nook-text);
+}
+.clock {
+  flex: none;
+}
+.clock path {
+  transform-origin: 8px 8px;
+}
+.segment[data-type="literal"] {
+  padding-inline: 0;
+  color: var(--nook-muted);
+}
+.segment[data-type="dayPeriod"] {
+  margin-inline-start: 2px;
+}
+.group:focus-within .clock {
+  color: var(--nook-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .segment:focus {
+    animation: land 160ms var(--nook-ease);
+  }
+  .group:has(.clock) {
+    transition: scale var(--nook-button-return);
+  }
+  .group:has(.trigger:enabled:is(:active, [data-pressed]) .clock) {
+    scale: var(--nook-button-scale);
+    transition-duration: 0s;
+  }
+  .clock path {
+    transition: transform 220ms var(--nook-snappy);
+  }
+}
+.group button:enabled:is(:active, [data-pressed]) {
+  transform: none;
+}
+@keyframes land {
+  from {
+    transform: translateY(1.25px);
+    opacity: 0.72;
+  }
+}
+
+.shortcuts {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin: 8px -2px -3px;
+  padding-top: 8px;
+  border-top: 1px solid var(--nook-border);
+}
+.rangeActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+.preview {
+  display: flex;
+  flex: 1;
+  padding-inline: 8px;
+  font-size: 12px;
+  font-weight: 450;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.preview span:last-child {
+  color: var(--nook-muted);
+}
+.shortcuts button {
+  flex: 1 1 auto;
+  padding-inline: 5px;
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--nook-muted);
+  font-weight: 450;
+  white-space: nowrap;
+  --press-scale: 1;
+}
+.shortcuts button:enabled:is(:hover, :focus-visible) {
+  color: var(--nook-text);
+  --smooth-fill: var(--nook-tint);
+}
+.timeDialog {
+  outline: none;
+}
+.slots.slots {
+  max-height: min(260px, 50vh, calc(var(--available-height, 280px) - 12px));
+  font-variant-numeric: tabular-nums;
+}
+.slot.slot,
+.noTimes {
+  min-height: var(--h);
+  font-size: var(--fs);
+}
+.noTimes {
+  display: flex;
+  align-items: center;
+  padding-inline: 11px;
+  color: var(--nook-muted);
+}
+@media (pointer: coarse) {
+  .shortcuts button,
+  .preview {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* React Aria removes data-entering when the entrance ends. Prevent the
+     generic overlay animation from starting again on that frame. */
+  .popup.popup:not([data-entering], [data-exiting]) {
+    animation: none;
+  }
+  .popup.popup[data-entering] {
+    animation: openPanel 225ms cubic-bezier(0.16, 0.85, 0.25, 1);
+  }
+  .popup.popup[data-exiting] {
+    animation: closePanel 106ms ease-in forwards;
+  }
+  .popup[data-entering] [role="dialog"] {
+    animation: reveal 200ms 25ms var(--nook-ease) backwards;
+  }
+  .value[data-empty="false"],
+  .preview span {
+    animation: reveal 180ms var(--nook-ease);
+  }
+}
+@keyframes openPanel {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dy, 0)) scale(0.965, 0.92);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.001, 1.005);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes closePanel {
+  to {
+    opacity: 0;
+    transform: translateY(var(--dy, 0)) scale(0.98, 0.96);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--dy, 3px);
+  }
+}
+
+/* Leave room for all six weeks on short screens. Taller panels keep square days. */
+@media (max-height: 840px) {
+  .popup.popup {
+    padding-block: 8px;
+  }
+  .popup header {
+    margin-block-end: 3px;
+  }
+  .popup header button {
+    min-height: 32px;
+  }
+  .popup [role="grid"] th {
+    padding-block: 1px 5px;
+  }
+  .popup [role="gridcell"] {
+    padding-block: 1px;
+  }
+  .popup [data-week] span {
+    margin-block: 1px;
+  }
+  .popup [role="gridcell"] [role="button"],
+  .popup [data-week] span {
+    aspect-ratio: auto;
+    height: clamp(30px, calc(8dvh - 27px), 36px);
+  }
+  .popup .rangeActions {
+    margin-top: 6px;
+  }
+  .popup .shortcuts {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+  .popup .shortcuts button,
+  .popup .preview {
+    min-height: 36px;
+  }
+}

@@ -1,0 +1,32 @@
+.frame {
+  width: min(100%, var(--nook-reading-width, 363px));
+  padding: var(--pad);
+  font: var(--nook-body);
+  font-size: var(--fs);
+  line-height: 1.6;
+}
+.frame[data-variant="plain"] {
+  padding: 0;
+}
+.window {
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.copy {
+  display: flow-root;
+  white-space: pre-line;
+}
+.window[data-cut="true"] {
+  mask-image: linear-gradient(black calc(100% - 1lh), #0006);
+}
+.frame button {
+  margin-block-start: 5px;
+  margin-inline-start: -6px;
+  gap: 4px;
+  font-size: min(14px, var(--fs));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window {
+    transition: height 300ms var(--nook-smooth);
+  }
+}

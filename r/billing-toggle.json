@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "billing-toggle",
+  "title": "Billing Toggle",
+  "description": "Switch billing periods to compare prices and savings.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/segmented-control",
+    "@nookui/animated-counter"
+  ],
+  "files": [
+    {
+      "path": "registry/components/billing-toggle/billing-toggle.tsx",
+      "content": "\"use client\";\nimport {\n  SegmentedControl,\n  type SegmentedControlProps,\n} from \"../../primitives/segmented-control/segmented-control\";\nimport {\n  AnimatedCounter,\n  type AnimatedCounterProps,\n} from \"../../primitives/animated-counter/animated-counter\";\nimport { useControl } from \"../../foundation/use-control\";\nimport { type ReactNode } from \"react\";\nimport s from \"./billing-toggle.module.css\";\nexport type BillingPeriod = {\n  value: string;\n  label: string;\n  badge?: ReactNode;\n  activeBadge?: ReactNode;\n  disabled?: boolean;\n};\nexport type BillingToggleProps = Omit<\n  Extract<SegmentedControlProps, { multiple?: false }>,\n  \"options\" | \"label\" | \"multiple\" | \"iconOnly\"\n> & { label?: string; options?: readonly BillingPeriod[] };\nconst periods: BillingPeriod[] = [\n  { value: \"monthly\", label: \"Monthly\" },\n  { value: \"yearly\", label: \"Yearly\" },\n];\nexport function BillingToggle({\n  label = \"Billing period\",\n  options = periods,\n  value,\n  defaultValue = options.find((o) => !o.disabled)?.value,\n  onChange,\n  ref,\n  ...props\n}: BillingToggleProps) {\n  const [selected, set, node] = useControl<string, HTMLDivElement>(\n    value,\n    defaultValue ?? \"\",\n    ref,\n  );\n  return (\n    <SegmentedControl\n      {...props}\n      label={label}\n      value={selected}\n      ref={node}\n      onChange={(v) => {\n        set(v);\n        onChange?.(v);\n      }}\n      options={options.map((o) => {\n        const active = o.value === selected,\n          badge = active ? (o.activeBadge ?? o.badge) : o.badge;\n        return {\n          value: o.value,\n          label: o.label,\n          disabled: o.disabled,\n          count:\n            badge != null ? (\n              <span key={String(active)} className={s.badge}>\n                {badge}\n              </span>\n            ) : undefined,\n        };\n      })}\n    />\n  );\n}\nexport type BillingPriceProps = Omit<AnimatedCounterProps, \"value\"> & {\n  amount: number;\n  currency?: string;\n  period?: string;\n  was?: number;\n  decimals?: number;\n};\nexport function BillingPrice({\n  amount,\n  currency = \"USD\",\n  locale = \"en-US\",\n  decimals = 0,\n  period,\n  was,\n  formatOptions,\n  ...props\n}: BillingPriceProps) {\n  const format: Intl.NumberFormatOptions = {\n    style: \"currency\",\n    currency,\n    minimumFractionDigits: decimals,\n    maximumFractionDigits: decimals,\n    ...formatOptions,\n  };\n  return (\n    <span className={s.price}>\n      {was != null && (\n        <del>{new Intl.NumberFormat(locale, format).format(was)}</del>\n      )}\n      <AnimatedCounter\n        {...props}\n        value={amount}\n        locale={locale}\n        formatOptions={format}\n      />\n      {period && <span key={period}>{period}</span>}\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/billing-toggle/billing-toggle.tsx"
+    },
+    {
+      "path": "registry/components/billing-toggle/billing-toggle.module.css",
+      "content": ".badge {\n  color: inherit;\n  font-weight: 550;\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n}\n.price {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 6px;\n  color: var(--nook-muted);\n  font: var(--nook-label);\n  font-weight: 420;\n  flex-wrap: wrap;\n}\n.price del {\n  font-size: 0.94em;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .badge,\n  .price del,\n  .price > span:last-child:not(:has(bdi)) {\n    animation: shift 220ms var(--nook-snappy);\n  }\n}\n@keyframes shift {\n  from {\n    opacity: 0;\n    translate: 0 3px;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/billing-toggle/billing-toggle.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

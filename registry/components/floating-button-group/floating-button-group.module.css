@@ -1,0 +1,56 @@
+.toolbar {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(11px);
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  box-shadow: var(--nook-raised);
+}
+.toolbar[data-variant="muted"] {
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+  box-shadow: none;
+}
+.toolbar[data-orientation="vertical"] {
+  flex-direction: column;
+}
+.toolbar[data-orientation="horizontal"] {
+  flex-wrap: wrap;
+}
+.rule {
+  background: var(--nook-border);
+  margin: 4px;
+  width: 1px;
+  height: 18px;
+}
+.toolbar[data-orientation="vertical"] .rule {
+  height: 1px;
+  width: 18px;
+}
+.toolbar button:not([aria-pressed="true"]):hover {
+  --btn-hover: color-mix(in srgb, var(--nook-text) 7%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toolbar button[aria-pressed="true"] span > svg {
+    animation: mark 220ms var(--nook-snappy);
+  }
+  .toolbar button span {
+    transition: translate 220ms var(--nook-snappy);
+  }
+  .toolbar button:is(:hover, :focus-visible):enabled span {
+    translate: 0 -1px;
+  }
+}
+@keyframes mark {
+  from {
+    scale: 0.72;
+    rotate: -6deg;
+  }
+}

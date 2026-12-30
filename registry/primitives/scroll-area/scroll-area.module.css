@@ -1,0 +1,82 @@
+.root {
+  padding: 1px;
+  overflow: hidden;
+  --bar: var(--nook-scroll-size);
+}
+.root[data-size="sm"] {
+  --bar: 7px;
+}
+.root[data-size="lg"] {
+  --bar: 10px;
+}
+.viewport {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.viewport:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+}
+.bar {
+  display: flex;
+  user-select: none;
+  touch-action: none;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.bar[data-orientation="vertical"] {
+  width: var(--bar);
+}
+.bar[data-orientation="horizontal"] {
+  height: var(--bar);
+  flex-direction: column;
+}
+.thumb {
+  flex: 1;
+  background: var(--nook-scroll-thumb);
+  border-radius: 99px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thumb {
+    transition: background-color 220ms var(--nook-snappy);
+  }
+}
+.thumb:is(:hover, :active) {
+  background: var(--nook-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar[data-state="hidden"] {
+    animation: hide 115ms ease-in forwards;
+  }
+  .bar[data-state="visible"] {
+    animation: fade 220ms var(--nook-snappy);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hide {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    transition: padding 220ms var(--nook-snappy);
+  }
+  .bar[data-orientation="vertical"]:is(:hover, :active) {
+    padding-inline: 1px;
+  }
+  .bar[data-orientation="horizontal"]:is(:hover, :active) {
+    padding-block: 1px;
+  }
+}
+@media (forced-colors: active) {
+  .bar .thumb {
+    background: CanvasText;
+  }
+}

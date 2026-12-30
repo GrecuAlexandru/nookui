@@ -1,0 +1,435 @@
+.root {
+  gap: 0;
+  position: relative;
+  container-type: inline-size;
+}
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--pad);
+  cursor: pointer;
+  font-size: var(--fs);
+  --mark: var(--nook-focus);
+  --smooth-stroke: var(--nook-border);
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 2;
+}
+.drop:has(input:enabled):is(:hover, :focus-within) {
+  --smooth-stroke: color-mix(in srgb, var(--mark) 36%, var(--nook-border));
+}
+.drop:has(input:focus-visible) > svg[data-smooth] {
+  --smooth-ring: block;
+}
+.drop:has(input:disabled) {
+  cursor: not-allowed;
+}
+.drop[data-invalid="true"][data-over="false"] {
+  --mark: var(--nook-danger-solid);
+  --nook-focus: var(--mark);
+  --smooth-stroke: var(--mark);
+  --smooth-fill: color-mix(in srgb, var(--mark) 4%, var(--nook-surface));
+}
+.drop[data-over="true"][data-variant] {
+  --smooth-stroke: var(--mark);
+  --smooth-fill: color-mix(in srgb, var(--mark) 7%, var(--nook-surface));
+}
+.tray {
+  display: block;
+  color: var(--mark);
+  flex: none;
+  width: calc(var(--h) + 26px);
+  height: auto;
+  overflow: visible;
+}
+.guide {
+  opacity: 0.32;
+  transform-origin: center;
+}
+.slot {
+  fill: color-mix(in srgb, currentColor 10%, var(--nook-surface));
+}
+.copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.caption {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.description {
+  font: var(--nook-caption);
+  font-family: inherit;
+  color: var(--nook-muted);
+}
+.browse {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--h) - 6px);
+  max-width: 38%;
+  padding: 4px 12px;
+  color: var(--nook-text);
+  font-size: 0.92em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.browse > svg {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0/0.06));
+}
+.drop:has(input:enabled):hover .browse {
+  --smooth-fill: var(--nook-tint);
+}
+.browse[data-hidden="true"] {
+  opacity: 0;
+}
+.drop[data-folded="true"] {
+  padding: 6px 12px;
+  min-height: var(--h);
+  gap: 7px;
+  justify-content: center;
+}
+.drop[data-folded="true"] .tray {
+  width: 26px;
+}
+.drop[data-folded="true"] .guide {
+  opacity: 0;
+}
+.drop[data-folded="true"] .copy {
+  flex: 0 1 auto;
+}
+.drop[data-folded="true"] .description {
+  display: none;
+}
+.drop[data-busy="true"] .arrow {
+  transform-origin: 32px 21px;
+}
+/* Only the empty prompt changes. Every variant folds into the same row. */
+.drop[data-variant]:has(.cards) {
+  flex-direction: column;
+  text-align: center;
+  padding: clamp(20px, 7cqi, 32px) var(--pad);
+  gap: 14px;
+}
+.drop:has(.cards) .copy {
+  flex: none;
+  max-width: 100%;
+  gap: 4px;
+}
+.drop:has(.cards) .browse {
+  max-width: 100%;
+  padding-inline: 16px;
+}
+.cards {
+  display: grid;
+  place-items: center;
+  padding-block: 4px 6px;
+  pointer-events: none;
+}
+.card {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  width: 43px;
+  height: 52px;
+  color: var(--mark);
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: color-mix(in srgb, currentColor 18%, var(--nook-border));
+  transform-origin: center bottom;
+}
+.card > svg[data-smooth] {
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 9%));
+}
+.card:first-child:not(:only-child) {
+  --x: -1;
+  color: var(--nook-success);
+}
+.card:nth-child(2) {
+  --x: 1;
+  color: var(--nook-status-warning);
+}
+.card:not(:last-child) {
+  transform: translate(calc(var(--x) * 23px), 4px)
+    rotate(calc(var(--x) * 14deg));
+}
+.card:only-child {
+  width: 54px;
+  height: 54px;
+  --smooth-fill: color-mix(in srgb, var(--mark) 6%, var(--nook-surface));
+}
+.halo {
+  --smooth-clip-radius: 16px;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.7;
+  overflow: hidden;
+}
+.drop[data-variant="gradient"][data-folded="false"] > svg[data-smooth] {
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+}
+.halo::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(180cqi, 480px);
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 25deg,
+    var(--mark),
+    var(--nook-upload-accent, #9755ed),
+    var(--nook-upload-glow, #f064ac),
+    var(--mark),
+    var(--nook-success),
+    var(--mark)
+  );
+}
+.drop[data-variant="gradient"][data-folded="false"] .description {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.drop[data-variant="gradient"][data-folded="false"][data-invalid="false"] {
+  --smooth-stroke: transparent;
+}
+.drop:is(:hover, :focus-within, [data-over="true"]) .halo {
+  opacity: 1;
+}
+.drop[data-invalid="true"][data-over="false"] .halo,
+.drop:has(input:focus-visible) .halo {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 220ms var(--nook-snappy);
+  }
+  .drop:has(input:enabled):is(:hover, :focus-within, [data-over="true"])
+    .card:not(:last-child) {
+    transform: translate(calc(var(--x) * 30px), 2px)
+      rotate(calc(var(--x) * 20deg));
+  }
+  .drop:has(input:enabled):is(:hover, :focus-within, [data-over="true"])
+    .card:last-child {
+    transform: translateY(-4px);
+  }
+  .drop[data-busy="true"] .card:last-child > svg:not([data-smooth]) {
+    animation: busy 780ms linear infinite;
+  }
+  .halo,
+  .halo::after {
+    transition:
+      opacity 220ms var(--nook-snappy),
+      rotate 220ms var(--nook-snappy);
+  }
+  .drop:has(input:enabled):hover .halo::after {
+    rotate: 26deg;
+  }
+  .drop:is([data-over="true"], [data-busy="true"]) .halo::after {
+    animation: busy 2.4s linear infinite;
+  }
+}
+@container (max-width:300px) {
+  .drop {
+    gap: 7px;
+    padding: 10px;
+  }
+  .tray {
+    width: 44px;
+  }
+  .browse {
+    padding-inline: 8px;
+    min-height: 30px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+  .description {
+    font-size: 12px;
+  }
+}
+@container (max-width:227px) {
+  .drop[data-folded="false"] {
+    flex-wrap: wrap;
+  }
+  .copy {
+    flex-basis: 60%;
+  }
+  .browse {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tray,
+  .drop {
+    transition:
+      width 220ms var(--nook-snappy),
+      padding 220ms var(--nook-snappy),
+      gap 220ms var(--nook-snappy);
+  }
+  .arrow,
+  .base,
+  .guide {
+    transition:
+      transform 220ms var(--nook-snappy),
+      opacity 155ms var(--nook-ease);
+  }
+  .caption,
+  .signal {
+    animation: land 220ms var(--nook-snappy);
+  }
+  .drop:has(input:enabled):is(:hover, :focus-within):not([data-invalid="true"])
+    .arrow {
+    transform: translateY(-3px);
+  }
+  .browse {
+    transition:
+      transform var(--nook-button-return),
+      opacity 155ms var(--nook-ease);
+  }
+  .drop:has(input:enabled):active .browse {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0ms;
+  }
+  .drop[data-over="true"] .guide {
+    opacity: 0.65;
+    transform: scale(1.13) rotate(12deg);
+  }
+  .drop[data-over="true"] .base {
+    transform: translateY(3px);
+  }
+  .drop[data-over="true"] .arrow {
+    animation: transfer 1s cubic-bezier(0.35, 0, 0.2, 1) infinite;
+  }
+  .drop[data-busy="true"] .arrow {
+    animation: busy 0.78s linear infinite;
+  }
+  .browse[data-hidden="true"] {
+    transform: scale(0.94);
+  }
+  .drop[data-invalid="true"][data-over="false"] .signal {
+    animation: tilt 0.3s ease-out;
+    transform-origin: 32px 21px;
+  }
+}
+@keyframes transfer {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  22%,
+  68% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@media (forced-colors: active) {
+  .halo {
+    display: none;
+  }
+  .drop,
+  .browse,
+  .card,
+  .row {
+    border: 1px solid CanvasText;
+  }
+  .drop:focus-within {
+    outline: 2px solid Highlight;
+  }
+}
+.error {
+  display: block;
+  padding-top: 7px;
+}
+.list {
+  min-width: 0;
+}
+.entry {
+  display: flow-root;
+  overflow: clip;
+  overflow-clip-margin: 1px;
+}
+.row {
+  margin-top: 8px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  padding: 6px 6px 6px 12px;
+  font-weight: 400;
+  font-size: var(--fs);
+}
+.row > svg:not([data-smooth]),
+.row button {
+  color: var(--nook-muted);
+  flex: none;
+}
+.row > span:last-of-type {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.filename {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes land {
+  from {
+    transform: translateY(3px);
+    opacity: 0;
+    filter: blur(1px);
+  }
+}
+@keyframes busy {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes tilt {
+  25% {
+    rotate: -7deg;
+  }
+  60% {
+    rotate: 5deg;
+  }
+  85% {
+    rotate: -2deg;
+  }
+}

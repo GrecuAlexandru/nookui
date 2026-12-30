@@ -1,0 +1,114 @@
+.root {
+  display: inline-grid;
+  max-inline-size: 100%;
+  font: var(--nook-label);
+  color: var(--nook-text);
+  font-variant-numeric: tabular-nums;
+  --number: 1.375rem;
+  --compact-label: 0.8125rem;
+  grid-template-columns: minmax(0, 1fr);
+  --gap: 12px;
+}
+.root[data-size="sm"] {
+  --number: 1.125rem;
+  --compact-label: 0.75rem;
+  --gap: 8px;
+  font-size: 0.8125rem;
+}
+.root[data-size="lg"] {
+  --number: 1.625rem;
+  --compact-label: 0.9375rem;
+  --gap: 14px;
+  font-size: 1rem;
+}
+.row,
+.part,
+.status {
+  display: flex;
+  align-items: center;
+}
+.row,
+.status {
+  grid-area: 1/1;
+}
+.row[aria-hidden="true"] {
+  visibility: hidden;
+}
+.status:empty {
+  pointer-events: none;
+}
+.row {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  direction: ltr;
+}
+.part {
+  gap: 0.15em;
+}
+.unit {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  justify-items: center;
+  line-height: 1.35;
+  font-size: var(--nook-countdown-number-size, var(--number));
+  letter-spacing: var(--nook-tracking);
+  font-weight: 550;
+}
+.name {
+  font-size: var(--nook-countdown-label-size, 0.72rem);
+  letter-spacing: 0;
+  font-weight: 450;
+  color: var(--nook-muted);
+  text-transform: capitalize;
+}
+.root[data-variant="tiles"] .row {
+  gap: 5px;
+}
+.root[data-variant="tiles"] .unit {
+  --smooth-fill: var(--nook-tint);
+  min-inline-size: 2.25em;
+  padding: 0.26em 0.32em 0.36em;
+}
+.root[data-variant="clock"] .row {
+  gap: 0.15em;
+}
+.colon {
+  color: var(--nook-muted);
+  font-size: calc(var(--nook-countdown-number-size, var(--number)) * 0.8);
+}
+.root[data-variant="compact"] .unit {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  font-size: var(--nook-countdown-number-size, 1em);
+}
+.root[data-variant="compact"] .name {
+  font-size: var(--nook-countdown-label-size, var(--compact-label));
+  text-transform: none;
+}
+.status {
+  color: var(--nook-success);
+  font-size: var(--nook-countdown-label-size, inherit);
+  gap: 6px;
+  justify-content: center;
+}
+.status[data-error="true"] {
+  color: var(--nook-danger);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status svg {
+    animation: confirm var(--nook-confirm);
+  }
+}
+@keyframes confirm {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

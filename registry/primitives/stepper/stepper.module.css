@@ -1,0 +1,158 @@
+.steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  align-items: stretch;
+  gap: 0;
+  overflow: auto;
+}
+.steps li {
+  flex: 1;
+  position: relative;
+  min-width: 64px;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(50% + var(--h) / 2);
+  width: calc(100% - var(--h));
+  top: calc(var(--h) / 2);
+  height: 2px;
+  --done: 0%;
+  background: linear-gradient(
+      to right,
+      var(--nook-control-accent, var(--nook-accent)) 0 0
+    )
+    var(--nook-inline-start, 0%) 0 / var(--done) 100% no-repeat
+    var(--nook-border);
+  pointer-events: none;
+}
+.steps button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--nook-muted);
+  padding: 4px 0;
+  font: inherit;
+  font-size: var(--fs);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.steps button:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+}
+.steps button:disabled {
+  opacity: 0.5;
+}
+.steps button[aria-current] {
+  color: var(--nook-text);
+  font-weight: 600;
+}
+.steps small {
+  display: block;
+  color: var(--nook-muted);
+  font-weight: 400;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--h) - 8px);
+  height: calc(var(--h) - 8px);
+  border-radius: 50%;
+  background: var(--nook-tint);
+  font-weight: 600;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.steps [aria-current] .mark,
+.steps [data-done="true"] .mark {
+  background: var(--nook-control-accent, var(--nook-accent));
+  color: var(--nook-control-on, var(--nook-on-accent));
+}
+.steps [data-error="true"] .mark {
+  background: var(--nook-danger-solid);
+  color: white;
+}
+.steps[data-variant="dot"] .mark {
+  scale: 0.45;
+}
+.steps[data-orientation="vertical"] {
+  flex-direction: column;
+}
+.steps[data-orientation="vertical"] button {
+  flex-direction: row;
+  text-align: start;
+  padding-bottom: 14px;
+}
+.steps[data-orientation="vertical"] li:not(:last-child)::after {
+  background-size: 100% var(--done);
+  width: 2px;
+  height: calc(100% - var(--h) + 6px);
+  top: calc(var(--h) - 3px);
+  inset-inline-start: calc(var(--h) / 2 - 5px);
+}
+.steps li[data-done="true"]:not(:last-child)::after {
+  --done: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps button {
+    transition: transform var(--nook-button-return);
+  }
+  .steps button:enabled:not([aria-disabled="true"]):active {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0s;
+  }
+  .steps li:not(:last-child)::after {
+    transition: background-size 210ms var(--nook-ease);
+  }
+  .tick path {
+    stroke-dasharray: 1;
+    animation: draw 185ms var(--nook-ease);
+  }
+  .steps [aria-current] .mark {
+    animation: mark 190ms var(--nook-ease);
+  }
+}
+@keyframes mark {
+  from {
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps [data-error="true"] .mark {
+    animation: reject 265ms ease-out;
+  }
+  .steps [data-done="true"]:not([data-error="true"]) .mark {
+    animation: mark 175ms var(--nook-ease);
+  }
+}
+@keyframes reject {
+  0%,
+  100% {
+    translate: 0;
+  }
+  25% {
+    translate: -2px;
+  }
+  55% {
+    translate: 2px;
+  }
+  80% {
+    translate: -1px;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

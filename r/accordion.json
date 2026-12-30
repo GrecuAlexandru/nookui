@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Expand one section at a time or keep several open for comparison.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/accordion/accordion.tsx",
+      "content": "\"use client\";\nimport { IconMorph } from \"../../foundation/icon-morph\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./accordion.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport { Accordion as Base } from \"radix-ui\";\nimport type { ReactNode, ComponentPropsWithRef } from \"react\";\ntype Choice<T> = { value?: T; defaultValue?: T; onChange?: (value: T) => void };\nexport type AccordionProps = Omit<\n  ComponentPropsWithRef<\"div\">,\n  \"dir\" | \"children\" | \"defaultValue\" | \"onChange\"\n> & {\n  dir?: \"ltr\" | \"rtl\";\n  items: readonly {\n    value: string;\n    title: ReactNode;\n    content: ReactNode;\n    disabled?: boolean;\n    icon?: ReactNode;\n  }[];\n  disabled?: boolean;\n  variant?: \"plain\" | \"outline\" | \"soft\" | \"separated\";\n  size?: ControlSize;\n  indicator?: \"chevron\" | \"plus\" | \"none\";\n} & (\n    | ({ multiple?: false; collapsible?: boolean } & Choice<string>)\n    | ({ multiple: true; collapsible?: never } & Choice<string[]>)\n  );\nexport function Accordion({\n  items,\n  size = \"md\",\n  variant = \"outline\",\n  indicator = \"chevron\",\n  multiple,\n  collapsible,\n  defaultValue,\n  value,\n  onChange,\n  className,\n  ...props\n}: AccordionProps) {\n  const selection = multiple\n    ? {\n        type: \"multiple\" as const,\n        value,\n        defaultValue,\n        onValueChange: onChange,\n      }\n    : {\n        type: \"single\" as const,\n        collapsible: collapsible ?? true,\n        value,\n        defaultValue,\n        onValueChange: onChange,\n      };\n  return (\n    <Base.Root\n      {...props}\n      {...selection}\n      data-size={size}\n      data-variant={variant}\n      className={[ui.box, s.root, className].filter(Boolean).join(\" \")}\n    >\n      {variant !== \"separated\" && <SmoothFace />}\n      {items.map((i) => (\n        <Base.Item\n          value={i.value}\n          className={s.item}\n          disabled={i.disabled}\n          key={i.value}\n        >\n          {variant === \"separated\" && <SmoothFace />}\n          <Base.Header className={s.heading}>\n            <Base.Trigger className={ui.option + \" \" + s.trigger}>\n              <SmoothFace radius={8} />\n              {i.icon}\n              {i.title}\n              {indicator === \"chevron\" ? (\n                <IconMorph\n                  name=\"chevron\"\n                  data-disclosure=\"\"\n                  size={14}\n                  strokeWidth={2}\n                  className={s.arrow}\n                  active={false}\n                />\n              ) : indicator === \"plus\" ? (\n                <IconMorph\n                  name=\"expand\"\n                  data-disclosure=\"\"\n                  className={s.arrow}\n                  active={false}\n                  size={14}\n                  strokeWidth={2}\n                />\n              ) : null}\n            </Base.Trigger>\n          </Base.Header>\n          <Base.Content className={s.content}>\n            <div className={s.body}>{i.content}</div>\n          </Base.Content>\n        </Base.Item>\n      ))}\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/accordion/accordion.tsx"
+    },
+    {
+      "path": "registry/primitives/accordion/accordion.module.css",
+      "content": ".content {\n  overflow: hidden;\n}\n.body {\n  padding: 10px var(--pad) var(--pad);\n  font: var(--nook-body);\n  font-size: var(--fs);\n  color: var(--nook-muted);\n  overflow-wrap: anywhere;\n}\n.arrow {\n  flex: none;\n  margin-inline-start: auto;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .content[data-state=\"open\"] {\n    animation: down 300ms var(--nook-smooth);\n  }\n  .content[data-state=\"open\"] .body {\n    animation: copy 170ms 30ms var(--nook-ease) backwards;\n  }\n  .content[data-state=\"closed\"] {\n    animation: up 300ms var(--nook-smooth);\n  }\n}\n@keyframes down {\n  from {\n    height: 0;\n    opacity: 0;\n  }\n  to {\n    height: var(--radix-collapsible-content-height);\n  }\n}\n@keyframes up {\n  from {\n    height: var(--radix-collapsible-content-height);\n  }\n  to {\n    height: 0;\n    opacity: 0;\n  }\n}\n.root {\n  display: grid;\n  padding: 4px;\n}\n.heading {\n  margin: 0;\n}\n.root .item + .item {\n  border-top: 1px solid var(--nook-border);\n}\n.root[data-variant=\"separated\"] {\n  padding: 0;\n  gap: 7px;\n}\n.root[data-variant=\"separated\"] .item {\n  border: 0;\n  position: relative;\n  isolation: isolate;\n  padding: 4px;\n}\n.trigger {\n  padding-block: 10px;\n}\n\n@keyframes copy {\n  from {\n    opacity: 0;\n    translate: 0 -4px;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/accordion/accordion.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

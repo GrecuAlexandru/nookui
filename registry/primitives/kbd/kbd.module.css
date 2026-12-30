@@ -1,0 +1,22 @@
+.keys,
+.pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.keys {
+  --key: 25px;
+  font: var(--nook-label);
+  font-weight: 540;
+  color: var(--nook-muted);
+  vertical-align: middle;
+}
+.keys[data-size="sm"] {
+  --key: 20px;
+  font-size: 11px;
+}
+.keys[data-size="lg"] {
+  --key: 31px;
+  font-size: 15px;
+}

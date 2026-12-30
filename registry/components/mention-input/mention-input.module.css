@@ -1,0 +1,94 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px 12px 6px;
+  gap: 4px;
+}
+.editor {
+  position: relative;
+  min-width: 0;
+  line-height: 1.55;
+}
+.editor .input {
+  position: relative;
+  display: block;
+  field-sizing: content;
+  resize: none;
+  line-height: inherit;
+}
+.tokens {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+.tokens[data-wrap="off"] {
+  white-space: pre;
+}
+.tokens mark {
+  color: inherit;
+  background-color: color-mix(in srgb, var(--nook-focus) 15%, transparent);
+  border-radius: var(--nook-radius-sm);
+  border-shape: --nook-smooth(var(--nook-radius-sm));
+  corner-shape: var(--nook-corner-shape);
+  box-decoration-break: clone;
+}
+.tokens [data-kind="channel"] {
+  background-color: color-mix(in srgb, var(--nook-success) 15%, transparent);
+}
+@media (forced-colors: active) {
+  .tokens {
+    visibility: hidden;
+  }
+}
+.list.list {
+  position: absolute;
+  width: min(100%, 248px);
+  z-index: 25;
+  box-shadow: var(--nook-raised);
+  transform-origin: top;
+}
+.list[data-top="true"] {
+  translate: 0 -100%;
+  transform-origin: bottom;
+  --start-y: 4px;
+}
+.list [role="option"] {
+  gap: 7px;
+  min-height: 31px;
+  padding: 4px 7px;
+}
+.list [role="option"] small {
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .list [role="option"] {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tokens mark {
+    animation: mark 220ms var(--nook-snappy);
+  }
+  .list {
+    animation: appear 180ms var(--nook-snappy);
+  }
+}
+@keyframes mark {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(var(--start-y, -4px)) scale(0.98);
+  }
+}

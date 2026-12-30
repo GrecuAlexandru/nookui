@@ -1,0 +1,208 @@
+.root {
+  width: min(100%, var(--nook-priority-width, 340px));
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.heading strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.heading span {
+  margin-inline-start: auto;
+  color: var(--nook-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.chart {
+  display: grid;
+  grid-template-columns: 18px 26px minmax(0, 1fr);
+  grid-template-rows: auto 28px auto;
+  font-size: 13px;
+}
+.vertical,
+.horizontal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.vertical svg {
+  rotate: 90deg;
+}
+.vertical {
+  grid-area: 1/1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: center;
+}
+.horizontal {
+  grid-area: 3/3;
+  justify-self: center;
+}
+.rows,
+.columns {
+  display: grid;
+  text-align: center;
+  align-items: center;
+  font-size: 12px;
+  color: var(--nook-muted);
+  font-weight: 400;
+}
+.rows {
+  grid-area: 1/2;
+  grid-template-rows: repeat(5, 1fr);
+}
+.columns {
+  grid-area: 2/3;
+  grid-template-columns: repeat(5, 1fr);
+}
+.tick[data-active="true"] {
+  color: var(--nook-text);
+  font-weight: 650;
+  font-size: 14px;
+}
+.plot {
+  grid-area: 1/3;
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  aspect-ratio: 1.28;
+  min-height: calc(var(--h) * 5);
+  --smooth-fill: var(--nook-canvas);
+  --smooth-stroke: var(--nook-border);
+  width: 100%;
+  border-radius: 12px;
+  border-shape: --nook-smooth(12px);
+  corner-shape: var(--nook-corner-shape);
+}
+.root[data-size="sm"] .plot {
+  aspect-ratio: 1.55;
+}
+.root[data-size="lg"] .plot {
+  aspect-ratio: 1.1;
+}
+.guides {
+  position: absolute;
+  inset: 1px;
+  --smooth-clip-radius: 11px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.row,
+.column {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--nook-accent) 6%, transparent);
+}
+.row {
+  height: 20%;
+  width: 100%;
+}
+.column {
+  height: 100%;
+  width: 20%;
+}
+.cell {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--nook-edge) 84%, var(--nook-text));
+  outline-offset: -4px;
+  border-radius: 8px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(8px);
+}
+.cell:focus-visible {
+  outline: var(--nook-ring);
+}
+.cell span {
+  width: 5px;
+  height: 5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: currentColor;
+}
+.root:not([aria-readonly="true"])
+  .cell[aria-checked="false"]:enabled:hover
+  span {
+  transform: scale(1.7);
+  color: var(--nook-accent);
+}
+.cell[aria-checked="true"] span {
+  width: 22px;
+  height: 22px;
+  background: var(--nook-on-accent);
+  border: 7px solid var(--nook-accent);
+  box-shadow:
+    0 0 0 2px var(--nook-surface),
+    var(--nook-shadow);
+}
+.root[aria-readonly="true"] .cell,
+.cell:disabled {
+  cursor: default;
+}
+.root[aria-disabled="true"] .chart {
+  opacity: var(--nook-disabled);
+}
+.hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (pointer: coarse) {
+  .plot {
+    min-height: 220px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row,
+  .column {
+    transition: transform 300ms var(--nook-smooth);
+  }
+  .cell span {
+    transition: transform 220ms var(--nook-snappy);
+  }
+  .cell[aria-checked="true"] span {
+    transition: none;
+  }
+  .root:not([aria-readonly="true"]) .cell:enabled:active {
+    scale: var(--nook-button-scale);
+    transition: none;
+  }
+  .cell {
+    transition: scale var(--nook-button-return);
+  }
+}
+@media (forced-colors: active) {
+  .plot {
+    outline: 1px solid CanvasText;
+  }
+  .cell span {
+    background: ButtonText;
+  }
+  .cell[aria-checked="true"] span {
+    border-color: Highlight;
+    background: Canvas;
+  }
+  .tick[data-active="true"] {
+    text-decoration: underline;
+  }
+}

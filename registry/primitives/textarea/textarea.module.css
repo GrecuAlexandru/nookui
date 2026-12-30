@@ -1,0 +1,27 @@
+.root {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.area {
+  padding-block: 10px;
+  font-family: inherit;
+  line-height: 1.5;
+  overflow: auto;
+}
+.grow {
+  field-sizing: content;
+  resize: none;
+}
+.count {
+  text-align: end;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+@supports not (field-sizing: content) {
+  .area.grow {
+    resize: vertical !important;
+  }
+}

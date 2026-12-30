@@ -1,0 +1,133 @@
+.row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  cursor: text;
+}
+.row input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+}
+.row > span {
+  padding: 0;
+  justify-content: center;
+  flex: 0 1 var(--h);
+  width: var(--h);
+  min-height: calc(var(--h) + 6px);
+  font-size: calc(var(--fs) + 1px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.row [data-filled="true"]:not([data-variant="underlined"]) {
+  --smooth-fill: color-mix(in srgb, var(--nook-focus) 7%, var(--nook-surface));
+  --smooth-stroke: color-mix(
+    in srgb,
+    var(--nook-focus) 28%,
+    var(--nook-border)
+  );
+}
+.row[data-invalid="true"] [data-filled="true"] {
+  --smooth-fill: color-mix(
+    in srgb,
+    var(--nook-danger-solid) 5%,
+    var(--nook-surface)
+  );
+  --smooth-stroke: var(--nook-danger-solid);
+}
+.row [data-current="true"] {
+  z-index: 1;
+}
+.cursor {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+  --smooth-fill: transparent;
+  --smooth-stroke: var(--nook-focus);
+  opacity: 0;
+  transition: opacity var(--nook-press);
+}
+.row:focus-within .cursor {
+  opacity: 1;
+}
+.row:focus-within [data-filled="false"] .cursor::after {
+  content: "";
+  position: absolute;
+  inset: 30% auto 30% 50%;
+  width: 1px;
+  background: var(--nook-focus);
+}
+@media (forced-colors: active) {
+  .row > span {
+    border: 1px solid CanvasText;
+  }
+  .row:focus-within [data-current="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .digit {
+    animation: digit 155ms var(--nook-ease);
+  }
+  .row:focus-within .cursor::after {
+    animation: blink 1.1s steps(2, jump-none) infinite;
+  }
+  .row[data-complete="true"] > span {
+    animation: wave 300ms var(--delay) cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .row[data-invalid="true"] {
+    animation: reject 300ms ease-out;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes digit {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em) scale(0.91);
+    filter: blur(2px);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -3px;
+  }
+  75% {
+    translate: 0 0.6px;
+  }
+}
+@keyframes reject {
+  0%,
+  100% {
+    translate: 0;
+  }
+  18% {
+    translate: -4px;
+  }
+  40% {
+    translate: 3px;
+  }
+  62% {
+    translate: -2px;
+  }
+  80% {
+    translate: 1px;
+  }
+}
+
+.row:focus-within > span[data-current="true"] {
+  --smooth-stroke: transparent;
+}

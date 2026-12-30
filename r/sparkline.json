@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "title": "Sparkline",
+  "description": "Show a trend in a small space and inspect individual values.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/sparkline/sparkline.tsx",
+      "content": "\"use client\";\nimport { ChartFrame, type ChartProps } from \"../../foundation/chart\";\nimport { trendDrawing, type Trends } from \"../../foundation/chart-series\";\nimport { numberText, present } from \"../../foundation/chart-geometry\";\nimport { RollingValue } from \"../../foundation/rolling-value\";\nexport type SparklineProps = ChartProps &\n  Trends & {\n    data: readonly (number | null)[];\n    labels?: readonly string[];\n    showValue?: boolean;\n    lineColor?: string;\n  };\nexport function Sparkline({\n  data,\n  labels,\n  area = true,\n  dots,\n  strokeWidth,\n  curve,\n  zero,\n  lineColor,\n  showValue = true,\n  size = \"md\",\n  height,\n  header,\n  formatValue = numberText,\n  ...props\n}: SparklineProps) {\n  const value = data.findLast(present);\n  const line = {\n    key: \"trend\",\n    label: props.label,\n    color: lineColor,\n    values: data,\n  };\n  return (\n    <ChartFrame\n      {...props}\n      size={size}\n      keys={[line]}\n      height={height ?? { sm: 36, md: 52, lg: 68 }[size]}\n      header={\n        header ??\n        (present(value) && showValue && !props.loading && !props.error ? (\n          <b>\n            <RollingValue value={value} text={formatValue(value)} />\n          </b>\n        ) : null)\n      }\n      formatValue={formatValue}\n      legend={false}\n      draw={(plot) =>\n        trendDrawing(\n          plot,\n          data.map((_, i) => labels?.[i] ?? String(i + 1)),\n          [line],\n          { area, dots, strokeWidth, curve, zero, axes: false, grid: false },\n        )\n      }\n    />\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/sparkline/sparkline.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

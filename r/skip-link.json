@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skip-link",
+  "title": "Skip Link",
+  "description": "Let keyboard users skip repeated navigation and jump to main content.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/skip-link/skip-link.tsx",
+      "content": "\"use client\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport \"../../foundation/tokens.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport s from \"./skip-link.module.css\";\n\nexport type SkipLinkProps = Omit<ComponentPropsWithRef<\"a\">, \"href\"> & {\n  href: `#${string}`;\n  size?: ControlSize;\n  variant?: \"solid\" | \"outline\";\n  placement?: \"start\" | \"center\" | \"end\";\n  alwaysVisible?: boolean;\n  updateHash?: boolean;\n};\nexport function SkipLink({\n  href,\n  size = \"md\",\n  variant = \"solid\",\n  placement = \"start\",\n  alwaysVisible,\n  updateHash = false,\n  className,\n  children = \"Skip to main content\",\n  onClick,\n  ...props\n}: SkipLinkProps) {\n  return (\n    <a\n      {...props}\n      href={href}\n      data-size={size}\n      data-variant={variant}\n      data-placement={placement}\n      data-visible={alwaysVisible}\n      className={[ui.box, s.link, className].filter(Boolean).join(\" \")}\n      onClick={(event) => {\n        onClick?.(event);\n        if (\n          event.defaultPrevented ||\n          event.ctrlKey ||\n          event.metaKey ||\n          event.altKey ||\n          event.shiftKey\n        )\n          return;\n        let id = href.slice(1);\n        try {\n          id = decodeURIComponent(id);\n        } catch {\n          /* A literal percent is valid in an HTML id. */\n        }\n        const target = event.currentTarget.ownerDocument.getElementById(id);\n        if (!target) return;\n        if (!updateHash) event.preventDefault();\n        if (!target.hasAttribute(\"tabindex\") && target.tabIndex < 0) {\n          target.tabIndex = -1;\n          target.addEventListener(\n            \"blur\",\n            () => {\n              if (target.getAttribute(\"tabindex\") === \"-1\")\n                target.removeAttribute(\"tabindex\");\n            },\n            { once: true },\n          );\n        }\n        target.focus({ preventScroll: true });\n        target.scrollIntoView({ block: \"start\", behavior: \"instant\" });\n      }}\n    >\n      <SmoothFace />\n      {children}\n    </a>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/skip-link/skip-link.tsx"
+    },
+    {
+      "path": "registry/primitives/skip-link/skip-link.module.css",
+      "content": ".link {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 5px var(--pad);\n  min-height: var(--h);\n  font: var(--nook-label);\n  font-size: var(--fs);\n  text-decoration: none;\n  overflow-wrap: anywhere;\n  max-width: 100%;\n}\n.link[data-variant=\"solid\"] {\n  --smooth-fill: var(--nook-accent);\n  --smooth-stroke: transparent;\n  color: var(--nook-on-accent);\n}\n.link[data-variant=\"solid\"]:hover {\n  --smooth-fill: var(--nook-hover);\n}\n.link[data-variant=\"outline\"]:hover {\n  --smooth-fill: var(--nook-tint);\n}\n.link:not([data-visible=\"true\"]) {\n  position: fixed;\n  z-index: var(--nook-skip-z, 1000);\n  inset-block-start: 12px;\n  max-width: calc(100vw - 24px);\n}\n.link:not([data-visible=\"true\"])[data-placement=\"start\"] {\n  inset-inline-start: 12px;\n}\n.link:not([data-visible=\"true\"])[data-placement=\"end\"] {\n  inset-inline-end: 12px;\n}\n.link:not([data-visible=\"true\"])[data-placement=\"center\"] {\n  left: 50%;\n  translate: -50% 0;\n}\n.link:not([data-visible=\"true\"], :focus) {\n  clip-path: inset(50%);\n  pointer-events: none;\n}\n.link:focus-visible {\n  outline-offset: var(--nook-ring-gap);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .link:not([data-visible=\"true\"]):focus {\n    animation: appear 180ms var(--nook-silk);\n  }\n  .link {\n    transition: transform var(--nook-button-return);\n  }\n  .link:active {\n    transform: scale(var(--nook-button-scale));\n    transition-duration: 0ms;\n  }\n}\n@keyframes appear {\n  from {\n    opacity: 0;\n    transform: translateY(-4px);\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/skip-link/skip-link.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

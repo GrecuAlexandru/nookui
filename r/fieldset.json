@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldset",
+  "title": "Fieldset",
+  "description": "Group related form controls under one legend with shared feedback.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/fieldset/fieldset.tsx",
+      "content": "\"use client\";\nimport { useId, type ComponentPropsWithRef, type ReactNode } from \"react\";\nimport \"../../foundation/tokens.css\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport { Feedback } from \"../../foundation/feedback\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport ui from \"../../foundation/surface.module.css\";\nimport s from \"./fieldset.module.css\";\nexport type FieldsetProps = ComponentPropsWithRef<\"fieldset\"> & {\n  legend: ReactNode;\n  description?: ReactNode;\n  error?: ReactNode;\n  size?: ControlSize;\n  variant?: \"plain\" | \"outline\" | \"soft\";\n  orientation?: \"horizontal\" | \"vertical\";\n};\nexport function Fieldset({\n  size = \"md\",\n  variant = \"plain\",\n  orientation = \"vertical\",\n  legend,\n  description,\n  error,\n  className,\n  children,\n  ...props\n}: FieldsetProps) {\n  const hint = useId();\n  const note = error || description;\n  return (\n    <fieldset\n      {...props}\n      className={[ui.box, s.group, className].filter(Boolean).join(\" \")}\n      data-size={size}\n      data-variant={variant}\n      aria-invalid={!!error || props[\"aria-invalid\"]}\n      aria-describedby={\n        [props[\"aria-describedby\"], note && hint].filter(Boolean).join(\" \") ||\n        undefined\n      }\n    >\n      <legend className={s.legend}>{legend}</legend>\n      {variant !== \"plain\" && <SmoothFace />}\n      <div className={s.body} data-orientation={orientation}>\n        {children}\n      </div>\n      <Feedback error={error}>\n        {note && (\n          <span\n            id={hint}\n            role={error ? \"alert\" : undefined}\n            className={error ? ui.error : ui.hint}\n          >\n            {note}\n          </span>\n        )}\n      </Feedback>\n    </fieldset>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/fieldset/fieldset.tsx"
+    },
+    {
+      "path": "registry/primitives/fieldset/fieldset.module.css",
+      "content": ".group {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  box-sizing: border-box;\n  min-inline-size: 0;\n  width: min(100%, var(--nook-fieldset-width, 300px));\n  margin: 0;\n  border: 0;\n  padding: var(--pad);\n  font: var(--nook-label);\n  font-size: var(--fs);\n  overflow-wrap: anywhere;\n}\n.group[data-variant=\"plain\"] {\n  padding: 0;\n}\n.group[aria-invalid=\"true\"]:not([data-variant=\"plain\"]) {\n  --smooth-stroke: var(--nook-danger-solid);\n}\n.legend {\n  float: inline-start;\n  max-width: 100%;\n  padding: 0;\n  font: inherit;\n  font-weight: 600;\n}\n.body {\n  display: flex;\n  flex-direction: column;\n  gap: calc(var(--pad) * 0.65);\n  min-width: 0;\n}\n.body[data-orientation=\"horizontal\"] {\n  flex-direction: row;\n  align-items: center;\n  flex-wrap: wrap;\n  column-gap: var(--pad);\n}\n.group:disabled .legend {\n  opacity: var(--nook-disabled);\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/fieldset/fieldset.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

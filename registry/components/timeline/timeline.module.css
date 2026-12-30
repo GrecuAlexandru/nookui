@@ -1,0 +1,134 @@
+.frame {
+  width: min(100%, var(--nook-timeline-width, 370px));
+  background: none;
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+}
+.frame[data-variant="outline"] {
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  padding: 10px;
+}
+.frame ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.frame li {
+  overflow: clip;
+}
+.day {
+  display: block;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  padding-block: 6px;
+  letter-spacing: -0.01em;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 4px;
+  position: relative;
+  padding-block-end: 6px;
+}
+li:not(:last-child) > .entry:before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--h) / 2 + 11px) 0;
+  inset-inline-start: 11.5px;
+  width: 1px;
+  background: var(--nook-border);
+}
+li:has(+ li .day) > .entry:before {
+  display: none;
+}
+.mark {
+  align-self: start;
+  place-self: start center;
+  margin-block-start: calc(var(--h) / 2 - 11px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  color: var(--nook-muted);
+}
+.mark:empty:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.mark[data-tone="success"] {
+  color: var(--nook-success);
+}
+.mark[data-tone="danger"] {
+  color: var(--nook-danger);
+}
+.mark[data-tone="warning"] {
+  color: var(--nook-status-warning);
+}
+.frame[data-variant="minimal"] .mark {
+  background: none;
+}
+.frame .line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: var(--nook-label);
+  font-size: var(--fs);
+  min-height: var(--h);
+  padding: calc((var(--h) - var(--fs) * 1.4) / 2) 7px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+/* Allocate the disclosure column once for the whole list, so the end
+   of every timestamp stays aligned whether the row has details or not. */
+.frame ol:has(.line[aria-expanded]) .line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 14px;
+}
+.line > [data-morph] {
+  align-self: flex-start;
+  margin-top: 3px;
+}
+.text {
+  flex: 1;
+}
+.line small,
+.line time,
+.detail {
+  display: block;
+  font: var(--nook-caption);
+  color: var(--nook-muted);
+}
+.line small {
+  margin-top: 3px;
+  font-size: calc(var(--fs) - 1px);
+}
+.line time {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.detail {
+  margin: 4px 7px 8px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--nook-border);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark[data-tone="success"] svg {
+    animation: confirm var(--nook-confirm);
+  }
+}
+@keyframes confirm {
+  from {
+    scale: 0.68;
+    opacity: 0;
+  }
+}

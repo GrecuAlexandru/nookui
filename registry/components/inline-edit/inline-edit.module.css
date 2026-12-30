@@ -1,0 +1,174 @@
+.root {
+  min-width: 0;
+  --type: 14px;
+  --height: 38px;
+  color: var(--nook-text);
+}
+.root[data-size="sm"] {
+  --type: 13px;
+  --height: 32px;
+}
+.root[data-size="lg"] {
+  --type: 16px;
+  --height: 44px;
+}
+.root[data-variant="title"] {
+  --weight: 610;
+  --extra: 5px;
+}
+.root .view {
+  max-width: 100%;
+  padding-inline: 10px;
+  text-align: start;
+  justify-content: start;
+  min-height: var(--height);
+}
+.view[data-width="fill"] {
+  width: 100%;
+}
+.text {
+  font: var(--nook-body);
+  font-size: calc(var(--type) + var(--extra, 0px));
+  font-weight: var(--weight, 450);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  min-width: 0;
+  line-height: 1.45;
+}
+.view svg:not([data-smooth]),
+.text[data-empty="true"] {
+  color: var(--nook-muted);
+}
+.saved {
+  display: flex;
+  color: var(--nook-success);
+}
+.saved svg:not([data-smooth]) {
+  color: inherit;
+}
+.edit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.frame {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  padding: 4px 10px;
+  min-height: var(--height);
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-edge);
+  width: 100%;
+}
+.frame[data-width="content"] {
+  width: max(5.5ch, calc(var(--fit, 6ch) + 32px));
+}
+.frame:has([aria-invalid="true"]) {
+  --smooth-stroke: var(--nook-danger-solid);
+  --nook-focus: var(--nook-danger-solid);
+}
+.frame:focus-within {
+  --smooth-stroke: var(--nook-focus);
+}
+@media (forced-colors: active) {
+  .frame:focus-within {
+    outline: 2px solid Highlight;
+  }
+}
+.frame .text:is(input, textarea) {
+  background: none;
+  border: none;
+  padding: 0;
+  outline: none;
+  color: inherit;
+  width: 100%;
+  resize: vertical;
+  field-sizing: content;
+  max-height: 14em;
+}
+.frame .text:is(span) {
+  white-space: pre;
+  top: auto;
+  bottom: 0;
+  left: auto;
+  right: 100%;
+  transform: scaleX(0);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.tools button:last-child {
+  --btn-rest: var(--nook-tint);
+}
+@media (pointer: coarse) {
+  .root[data-size] {
+    --height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    transition: width 220ms var(--nook-snappy);
+    animation: reveal 220ms var(--nook-snappy);
+    transform-origin: left;
+  }
+  .tools button {
+    animation: tool 220ms var(--nook-snappy);
+  }
+  .tools button + button {
+    animation-delay: 38ms;
+    animation-fill-mode: backwards;
+  }
+  .view .text {
+    animation: return 220ms var(--nook-snappy);
+  }
+  .view svg:not([data-smooth]) {
+    animation: pencil 220ms var(--nook-snappy);
+  }
+  .saved svg:not([data-smooth]) path {
+    stroke-dasharray: 30;
+    animation: draw var(--nook-confirm);
+  }
+}
+@keyframes pencil {
+  from {
+    opacity: 0;
+    translate: 5px 0;
+    scale: 0.8;
+    filter: blur(1px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.3;
+    scale: 0.91 0.96;
+  }
+}
+@keyframes tool {
+  from {
+    opacity: 0;
+    translate: -7px 0;
+    scale: 0.72;
+    filter: blur(1px);
+  }
+}
+@keyframes return {
+  from {
+    opacity: 0.3;
+    translate: 0 -3px;
+    filter: blur(1px);
+  }
+}

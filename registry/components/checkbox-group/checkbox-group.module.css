@@ -1,0 +1,7 @@
+.all {
+  font-weight: 600;
+}
+.empty {
+  font: var(--nook-caption);
+  color: var(--nook-muted);
+}

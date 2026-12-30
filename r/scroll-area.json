@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "Scroll a bounded region horizontally or vertically with custom scrollbars.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/scroll-area/scroll-area.tsx",
+      "content": "\"use client\";\nimport { useScrollEdges } from \"../../foundation/scroll-edges\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./scroll-area.module.css\";\nimport smooth from \"../../foundation/smooth.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport { ScrollArea as Base } from \"radix-ui\";\nimport {\n  useImperativeHandle,\n  useRef,\n  type ComponentPropsWithRef,\n  type Ref,\n  type CSSProperties,\n} from \"react\";\nexport type ScrollAreaProps = Omit<\n  ComponentPropsWithRef<typeof Base.Root>,\n  \"asChild\"\n> & {\n  label: string;\n  fadeEdges?: boolean;\n  viewportRef?: Ref<HTMLDivElement>;\n  orientation?: \"vertical\" | \"horizontal\" | \"both\";\n  size?: ControlSize;\n  height?: CSSProperties[\"height\"];\n  variant?: \"plain\" | \"outline\" | \"soft\";\n};\nexport function ScrollArea({\n  label,\n  fadeEdges = true,\n  orientation = \"vertical\",\n  size = \"md\",\n  height = 180,\n  variant = \"plain\",\n  children,\n  style,\n  viewportRef,\n  className,\n  ...props\n}: ScrollAreaProps) {\n  const viewport = useRef<HTMLDivElement>(null);\n  useImperativeHandle(viewportRef, () => viewport.current!, []);\n  useScrollEdges(viewport, fadeEdges && orientation !== \"horizontal\");\n  function bar(dir: \"vertical\" | \"horizontal\") {\n    return (\n      <Base.Scrollbar orientation={dir} className={s.bar}>\n        <Base.Thumb className={s.thumb} />\n      </Base.Scrollbar>\n    );\n  }\n  return (\n    <Base.Root\n      {...props}\n      className={[ui.box, s.root, className].filter(Boolean).join(\" \")}\n      style={{ height, ...style }}\n      data-size={size}\n      data-variant={variant}\n    >\n      <SmoothFace />\n      <Base.Viewport\n        role=\"region\"\n        aria-label={label}\n        tabIndex={0}\n        ref={viewport}\n        className={[s.viewport, smooth.clip, smooth.edges].join(\" \")}\n      >\n        {children}\n      </Base.Viewport>\n      {orientation !== \"horizontal\" && bar(\"vertical\")}\n      {orientation !== \"vertical\" && bar(\"horizontal\")}\n      <Base.Corner />\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/scroll-area/scroll-area.tsx"
+    },
+    {
+      "path": "registry/primitives/scroll-area/scroll-area.module.css",
+      "content": ".root {\n  padding: 1px;\n  overflow: hidden;\n  --bar: var(--nook-scroll-size);\n}\n.root[data-size=\"sm\"] {\n  --bar: 7px;\n}\n.root[data-size=\"lg\"] {\n  --bar: 10px;\n}\n.viewport {\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n}\n.viewport:focus-visible {\n  outline: var(--nook-ring);\n  outline-offset: -2px;\n}\n.bar {\n  display: flex;\n  user-select: none;\n  touch-action: none;\n  padding: 2px;\n  box-sizing: border-box;\n}\n.bar[data-orientation=\"vertical\"] {\n  width: var(--bar);\n}\n.bar[data-orientation=\"horizontal\"] {\n  height: var(--bar);\n  flex-direction: column;\n}\n.thumb {\n  flex: 1;\n  background: var(--nook-scroll-thumb);\n  border-radius: 99px;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .thumb {\n    transition: background-color 220ms var(--nook-snappy);\n  }\n}\n.thumb:is(:hover, :active) {\n  background: var(--nook-muted);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .bar[data-state=\"hidden\"] {\n    animation: hide 115ms ease-in forwards;\n  }\n  .bar[data-state=\"visible\"] {\n    animation: fade 220ms var(--nook-snappy);\n  }\n}\n@keyframes fade {\n  from {\n    opacity: 0;\n  }\n}\n\n@keyframes hide {\n  to {\n    opacity: 0;\n  }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .bar {\n    transition: padding 220ms var(--nook-snappy);\n  }\n  .bar[data-orientation=\"vertical\"]:is(:hover, :active) {\n    padding-inline: 1px;\n  }\n  .bar[data-orientation=\"horizontal\"]:is(:hover, :active) {\n    padding-block: 1px;\n  }\n}\n@media (forced-colors: active) {\n  .bar .thumb {\n    background: CanvasText;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/scroll-area/scroll-area.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

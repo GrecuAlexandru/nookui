@@ -1,0 +1,107 @@
+.frame {
+  width: min(100%, var(--nook-stack-width, 304px));
+  font: var(--nook-label);
+  font-size: var(--fs);
+}
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 6px 9px 31px;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  isolation: isolate;
+}
+.deck:not([aria-disabled="true"]) {
+  cursor: grab;
+}
+.deck:not([aria-disabled="true"]):active {
+  cursor: grabbing;
+}
+.deck:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(11px);
+}
+.slot,
+.done {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.card,
+.done {
+  position: relative;
+  isolation: isolate;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  min-width: 0;
+}
+.card:popover-open {
+  display: block;
+  position: fixed;
+  inset: var(--card-top) auto auto var(--card-left);
+  width: var(--card-width);
+  height: var(--card-height);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 12%));
+}
+.card::backdrop {
+  pointer-events: none;
+  background: transparent;
+}
+.content {
+  margin: 1px;
+  overflow: hidden;
+  height: calc(100% - 2px);
+  overflow-wrap: anywhere;
+}
+.content img {
+  -webkit-user-drag: none;
+}
+.done {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 145px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.status {
+  display: block;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .done {
+    animation: confirm var(--nook-confirm);
+  }
+}
+@keyframes confirm {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}

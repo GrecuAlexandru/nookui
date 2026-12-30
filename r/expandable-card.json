@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-card",
+  "title": "Expandable Card",
+  "description": "Open a card’s details in place or in a dialog.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/button",
+    "@nookui/foundation",
+    "@nookui/icon-morph",
+    "@nookui/dialog"
+  ],
+  "files": [
+    {
+      "path": "registry/components/expandable-card/expandable-card.tsx",
+      "content": "\"use client\";\nimport { InsetButton } from \"../../primitives/button/button\";\nimport { IconMorph } from \"../../primitives/icon-morph/icon-morph\";\nimport { useId, type ComponentPropsWithRef, type ReactNode } from \"react\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport { ArrowUpRight01Icon } from \"@hugeicons/core-free-icons\";\nimport { Dialog } from \"../../primitives/dialog/dialog\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport { useValue } from \"../../foundation/content\";\nimport ui from \"../../foundation/surface.module.css\";\nimport shared from \"../../foundation/content.module.css\";\nimport s from \"./expandable-card.module.css\";\n\nexport type ExpandableCardProps = Omit<\n  ComponentPropsWithRef<\"article\">,\n  \"title\"\n> & {\n  title: ReactNode;\n  description?: ReactNode;\n  icon?: ReactNode;\n  footer?: ReactNode;\n  size?: ControlSize;\n  variant?: \"plain\" | \"soft\" | \"outline\";\n  mode?: \"inline\" | \"dialog\";\n  expanded?: boolean;\n  defaultExpanded?: boolean;\n  onExpandedChange?: (value: boolean) => void;\n  disabled?: boolean;\n  expandedWidth?: number | string;\n};\n\nexport function ExpandableCard({\n  mode = \"inline\",\n  title,\n  description,\n  icon,\n  footer,\n  variant = \"outline\",\n  size = \"md\",\n  expanded,\n  defaultExpanded = false,\n  onExpandedChange,\n  expandedWidth,\n  disabled,\n  children,\n  className = \"\",\n  style,\n  onKeyDown,\n  ...props\n}: ExpandableCardProps) {\n  const id = useId(),\n    [open, change] = useValue(expanded, defaultExpanded, onExpandedChange);\n  const inline = mode === \"inline\";\n  const trigger = (\n    <InsetButton\n      layout=\"option\"\n      radius={8}\n      className={s.trigger}\n      aria-controls={inline ? id : undefined}\n      aria-expanded={inline ? open : undefined}\n      disabled={disabled}\n      onClick={inline ? () => change(!open) : undefined}\n    >\n      {icon}\n      <span>\n        <strong>{title}</strong>\n        {description && <span>{description}</span>}\n      </span>\n      {inline ? (\n        <IconMorph name=\"chevron\" active={open} size={16} />\n      ) : (\n        <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} aria-hidden />\n      )}\n    </InsetButton>\n  );\n  return (\n    <article\n      {...props}\n      className={[ui.box, s.card, className].join(\" \")}\n      data-size={size}\n      data-variant={variant}\n      style={{\n        ...style,\n        ...(inline && open && expandedWidth ? { width: expandedWidth } : {}),\n      }}\n      onKeyDown={(e) => {\n        onKeyDown?.(e);\n        if (\n          inline &&\n          !disabled &&\n          open &&\n          !e.defaultPrevented &&\n          e.key === \"Escape\"\n        ) {\n          e.currentTarget.querySelector(\"button\")?.focus();\n          change(false);\n          e.stopPropagation();\n        }\n      }}\n    >\n      {variant !== \"plain\" && <SmoothFace />}\n      {inline ? (\n        <>\n          {trigger}\n          <div className={shared.detail} data-open={open} inert={!open} id={id}>\n            <div>\n              <div className={s.body}>\n                {children}\n                {footer && <footer>{footer}</footer>}\n              </div>\n            </div>\n          </div>\n        </>\n      ) : (\n        <Dialog\n          title={title}\n          size={size}\n          description={description}\n          trigger={trigger}\n          footer={footer}\n          open={open}\n          onOpenChange={change}\n        >\n          {children}\n        </Dialog>\n      )}\n    </article>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/expandable-card/expandable-card.tsx"
+    },
+    {
+      "path": "registry/components/expandable-card/expandable-card.module.css",
+      "content": ".card {\n  width: var(--nook-detail-width, 325px);\n  max-width: 100%;\n  padding: 5px;\n}\n.card .trigger {\n  gap: 10px;\n  padding: calc(var(--pad) - 3px);\n  font-size: var(--fs);\n}\n.trigger > svg {\n  flex: none;\n}\n.trigger > span:not([data-morph]) {\n  display: grid;\n  gap: 3px;\n  flex: 1;\n}\n.trigger strong {\n  font-weight: 550;\n  letter-spacing: -0.01em;\n}\n.trigger > span:not([data-morph]) span,\n.body {\n  color: var(--nook-muted);\n  font: var(--nook-caption);\n  font-size: calc(var(--fs) - 1px);\n}\n.body {\n  margin-inline: calc(var(--pad) - 3px);\n  padding-block: 12px;\n  border-top: 1px solid var(--nook-border);\n  overflow-wrap: anywhere;\n  line-height: 1.55;\n}\n.body footer {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-block-start: 12px;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .card {\n    transition: width 300ms var(--nook-smooth);\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/expandable-card/expandable-card.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

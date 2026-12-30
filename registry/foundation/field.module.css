@@ -1,0 +1,224 @@
+.frame {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  vertical-align: middle;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 38px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(11px);
+  padding: 0 var(--nook-padding);
+  color: var(--nook-text);
+  background: transparent;
+  font: var(--nook-body);
+  caret-color: var(--nook-focus);
+}
+.face {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+  --fill: var(--nook-surface);
+  --stroke: var(--nook-field-border);
+  fill: var(--fill);
+  stroke: var(--stroke);
+  transition:
+    stroke var(--nook-press) var(--nook-ease),
+    fill var(--nook-press) var(--nook-ease);
+}
+/* Align the editable field's 1px stroke to pixel centers in both states. */
+.input:is(input, textarea, :has(input)) + .face {
+  --smooth-face-inset: 0.5px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.face:not([data-measured]) {
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(11px);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--stroke);
+}
+.surface + .face {
+  --stroke: var(--nook-field-border);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 6%));
+}
+.soft + .face {
+  --fill: var(--nook-tint);
+  --stroke: transparent;
+}
+.classic + .face {
+  --stroke: var(--nook-edge);
+  --fill: color-mix(in srgb, var(--nook-surface) 65%, var(--nook-tint));
+}
+.filled + .face {
+  --fill: var(--nook-tint);
+  --stroke: var(--nook-field-border);
+}
+.underlined + .face,
+.borderless + .face,
+.ghost + .face {
+  --fill: transparent;
+  --stroke: transparent;
+}
+.underlined {
+  border-shape: none;
+  border-image: linear-gradient(to top, var(--nook-edge) 1px, transparent 1px) 0
+    0 1;
+}
+.ghost:not([aria-invalid="true"]):is(:enabled:hover, :focus) + .face {
+  --fill: var(--nook-surface);
+  --stroke: var(--nook-field-border);
+}
+.sm {
+  min-block-size: 32px;
+  padding-inline: 10px;
+  font-size: 0.8125rem;
+}
+.md {
+  font-size: 0.875rem;
+}
+.lg {
+  min-block-size: 44px;
+}
+@media (pointer: coarse) {
+  .input {
+    min-block-size: 44px;
+    font-size: 1rem;
+  }
+  .lg {
+    min-block-size: 48px;
+  }
+}
+.input::placeholder {
+  color: var(--nook-muted);
+  opacity: 1;
+}
+@media (hover: hover) {
+  .input:enabled:hover:not(
+      [aria-invalid="true"],
+      .underlined,
+      .borderless,
+      .ghost
+    )
+    + .face {
+    --stroke: var(--nook-edge);
+  }
+}
+.input:focus-visible:where(
+    :not(
+      .underlined,
+      .borderless,
+      .ghost,
+      .soft,
+      .filled,
+      .surface,
+      [aria-invalid="true"]
+    )
+  )
+  + .face {
+  --stroke: var(--nook-edge);
+}
+.input[aria-invalid="true"] {
+  --nook-ring: 2px solid var(--nook-danger-solid);
+}
+.input[aria-invalid="true"] + .face {
+  --stroke: var(--nook-danger-solid);
+  --nook-focus: var(--nook-danger-solid);
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.frame:has(.input:disabled) {
+  opacity: var(--nook-disabled);
+}
+.ring {
+  display: var(--input-ring, none);
+  stroke-linejoin: round;
+}
+.input:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: var(--nook-ring-gap);
+}
+.input:not(input, textarea):focus-visible + .face {
+  --input-ring: inline;
+}
+/* A text entry changes the edge itself. Button triggers retain their ring. */
+.input:is(input, textarea):focus + .face,
+.input:has(input:focus) + .face {
+  stroke: var(--nook-focus);
+}
+.underlined:is(input, textarea):focus,
+.underlined:has(input:focus) {
+  border-image: none;
+}
+@media (forced-colors: none) {
+  .input:focus-visible:has(+ .face[data-measured]) {
+    outline: none;
+  }
+}
+@media (forced-colors: active) {
+  .face {
+    display: none;
+  }
+  .input {
+    border: 1px solid FieldText;
+    border-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .input[aria-invalid="true"]:enabled + .face > path {
+    animation: invalid 245ms var(--nook-ease);
+  }
+}
+@keyframes invalid {
+  from {
+    fill: color-mix(in srgb, var(--nook-danger-solid) 7%, var(--nook-surface));
+  }
+}
+
+.search {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.search > svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--nook-muted);
+}
+.search:focus-within > svg {
+  color: var(--nook-text);
+}
+.search .input {
+  padding-inline-start: 34px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .search > svg {
+    transition: color var(--nook-press);
+  }
+  .search[data-filled="false"]:focus-within > svg {
+    animation: settle 220ms var(--nook-snappy);
+  }
+}
+@keyframes settle {
+  from {
+    transform: rotate(-10deg) scale(0.93);
+  }
+}

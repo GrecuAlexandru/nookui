@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "Open a panel of controls that stays anchored to its trigger.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/popover/popover.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./popover.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { usePortalTheme } from \"../../foundation/use-control\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport overlay from \"../../foundation/overlay.module.css\";\nimport { Popover as Base } from \"radix-ui\";\nimport type { ReactElement, ComponentPropsWithRef } from \"react\";\nexport type PopoverProps = Omit<\n  ComponentPropsWithRef<typeof Base.Content>,\n  \"asChild\"\n> & {\n  trigger: ReactElement;\n  label: string;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  modal?: boolean;\n  size?: ControlSize;\n  theme?: \"light\" | \"dark\";\n  container?: HTMLElement;\n  arrow?: boolean;\n};\nexport const PopoverClose = Base.Close;\nexport function Popover({\n  trigger,\n  label,\n  children,\n  open,\n  defaultOpen,\n  onOpenChange,\n  modal,\n  size = \"md\",\n  theme,\n  container,\n  arrow,\n  sideOffset = 8,\n  collisionPadding = 12,\n  className,\n  ...props\n}: PopoverProps) {\n  const [parent, attach] = usePortalTheme();\n  return (\n    <Base.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange}\n      modal={modal}\n    >\n      <Base.Trigger asChild ref={attach}>\n        {trigger}\n      </Base.Trigger>\n      <Base.Portal container={container}>\n        <Base.Content\n          aria-label={label}\n          {...props}\n          sideOffset={sideOffset}\n          collisionPadding={collisionPadding}\n          data-size={size}\n          data-nook-theme={theme ?? parent}\n          className={[overlay.panel, s.panel, className]\n            .filter(Boolean)\n            .join(\" \")}\n        >\n          <SmoothFace />\n          <div data-nook-scroll=\"\" className={s.body}>\n            {children}\n          </div>\n          {arrow && <Base.Arrow className={overlay.arrow} />}\n        </Base.Content>\n      </Base.Portal>\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/popover/popover.tsx"
+    },
+    {
+      "path": "registry/primitives/popover/popover.module.css",
+      "content": ".panel {\n  width: var(--nook-popover-width, 280px);\n  max-width: var(--radix-popover-content-available-width);\n  font-weight: 400;\n}\n.panel[data-size=\"sm\"] {\n  --nook-popover-width: 210px;\n}\n.panel[data-size=\"lg\"] {\n  --nook-popover-width: 370px;\n}\n.body {\n  max-height: var(--radix-popover-content-available-height);\n  padding: 16px;\n  box-sizing: border-box;\n  overflow: auto;\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/popover/popover.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

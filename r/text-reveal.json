@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal",
+  "title": "Text Reveal",
+  "description": "Reveal text one line, word or character at a time.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/text-reveal/text-reveal.tsx",
+      "content": "\"use client\";\nimport type { CSSProperties } from \"react\";\nimport {\n  units,\n  cadence,\n  type MotionTextProps,\n  type TextUnit,\n} from \"../../foundation/kinetic\";\nimport \"../../foundation/tokens.css\";\nimport s from \"../../foundation/kinetic.module.css\";\n\nexport type TextRevealProps = MotionTextProps & {\n  unit?: TextUnit;\n  direction?: \"up\" | \"down\" | \"start\" | \"end\";\n  variant?: \"slide\" | \"fade\" | \"scale\" | \"wipe\";\n  delay?: number;\n  replay?: number | string;\n  animate?: boolean;\n};\nexport function TextReveal({\n  children,\n  variant = \"slide\",\n  direction = \"up\",\n  duration = 300,\n  delay = 0,\n  stagger = 32,\n  className,\n  unit = \"word\",\n  size,\n  replay = 0,\n  animate = true,\n  ...props\n}: TextRevealProps) {\n  const tokens = units(children, unit);\n  const horizontal = direction === \"start\" || direction === \"end\";\n  const offset = direction === \"up\" || direction === \"start\" ? \".5em\" : \"-.5em\";\n  const total = tokens.filter((t) => t.trim()).length;\n  let n = 0;\n  return (\n    <span\n      {...props}\n      className={[s.text, className].filter(Boolean).join(\" \")}\n      data-size={size}\n    >\n      <span className={s.spoken}>{children}</span>\n      <span key={JSON.stringify([children, replay])} aria-hidden>\n        {tokens.map((part, index) => {\n          if (!part.trim()) return part;\n          const style = {\n            \"--time\": Math.max(0, duration) + \"ms\",\n            \"--wait\": Math.max(0, delay) + cadence(n++, total, stagger) + \"ms\",\n            \"--dx\":\n              variant === \"slide\" && horizontal\n                ? \"calc(var(--nook-inline-sign,1) * \" + offset + \")\"\n                : \"0em\",\n            \"--dy\": variant === \"slide\" && !horizontal ? offset : \"0em\",\n            \"--zoom\": variant === \"scale\" ? 0.93 : 1,\n          } as CSSProperties;\n          return (\n            <span\n              key={index}\n              className={[\n                s.part,\n                animate && (variant === \"wipe\" ? s.wipe : s.appear),\n              ]\n                .filter(Boolean)\n                .join(\" \")}\n              style={style}\n            >\n              {part}\n            </span>\n          );\n        })}\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/text-reveal/text-reveal.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

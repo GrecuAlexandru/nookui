@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-zone-select",
+  "title": "Time Zone Select",
+  "description": "Find a time zone by city and see its UTC offset for a given date.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/select"
+  ],
+  "files": [
+    {
+      "path": "registry/components/time-zone-select/time-zone-select.tsx",
+      "content": "\"use client\";\nimport { useMemo, useState } from \"react\";\nimport { Select, type SelectProps } from \"../../primitives/select/select\";\nimport { timeZones, zoneOption } from \"./model\";\nexport { timeZones, zoneOption };\nexport type TimeZoneSelectProps = Omit<\n  Extract<SelectProps, { multiple?: false }>,\n  \"options\" | \"multiple\"\n> & {\n  instant?: Date;\n  zones?: readonly string[];\n  preferred?: readonly string[];\n  disabledZones?: readonly string[];\n  formatLabel?: (option: ReturnType<typeof zoneOption>) => string;\n};\nconst all = timeZones();\nconst none: string[] = [];\nexport function TimeZoneSelect({\n  zones = all,\n  instant,\n  preferred = none,\n  disabledZones = none,\n  formatLabel,\n  label = \"Time zone\",\n  placeholder = \"Find a city\",\n  style,\n  ...props\n}: TimeZoneSelectProps) {\n  const [now] = useState(() => new Date());\n  const timestamp = (instant ?? now).getTime();\n  const options = useMemo(() => {\n    const date = new Date(timestamp);\n    const first = new Set(preferred.filter((z) => zones.includes(z)));\n    return Array.from(new Set([...first, ...zones]), (zone) => {\n      const option = zoneOption(zone, date);\n      return {\n        ...option,\n        disabled: disabledZones.includes(zone),\n        label: formatLabel?.(option) ?? option.label,\n      };\n    });\n  }, [zones, preferred, disabledZones, formatLabel, timestamp]);\n  return (\n    <Select\n      label={label}\n      placeholder={placeholder}\n      searchable\n      clearable\n      {...props}\n      style={{ width: \"min(100%, var(--nook-zone-width, 294px))\", ...style }}\n      options={options}\n    />\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/time-zone-select/time-zone-select.tsx"
+    },
+    {
+      "path": "registry/components/time-zone-select/model.ts",
+      "content": "export function zoneOption(timeZone: string, instant: Date) {\n  const offset =\n    new Intl.DateTimeFormat(\"en\", { timeZone, timeZoneName: \"longOffset\" })\n      .formatToParts(instant)\n      .find((part) => part.type === \"timeZoneName\")?.value ?? \"GMT\";\n  const region = timeZone\n    .split(\"/\")\n    .slice(0, -1)\n    .join(\" / \")\n    .replaceAll(\"_\", \" \");\n  const city = timeZone.split(\"/\").at(-1)!.replaceAll(\"_\", \" \");\n  const utc = offset === \"GMT\" ? \"UTC+00:00\" : offset.replace(\"GMT\", \"UTC\");\n  return {\n    label: city + \" · \" + utc,\n    value: timeZone,\n    description: region,\n    city,\n    offset: utc,\n  };\n}\nexport function timeZones() {\n  return [\"UTC\", ...Intl.supportedValuesOf(\"timeZone\")];\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/time-zone-select/model.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

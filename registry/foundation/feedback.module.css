@@ -1,0 +1,27 @@
+.slot {
+  display: block;
+  min-width: 0;
+  overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: normal;
+}
+.copy {
+  display: block;
+}
+.close {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: appear 220ms var(--nook-snappy);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em);
+    filter: blur(1.6px);
+  }
+}

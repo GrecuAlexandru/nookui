@@ -1,0 +1,31 @@
+.badge {
+  color: inherit;
+  font-weight: 550;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--nook-muted);
+  font: var(--nook-label);
+  font-weight: 420;
+  flex-wrap: wrap;
+}
+.price del {
+  font-size: 0.94em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .badge,
+  .price del,
+  .price > span:last-child:not(:has(bdi)) {
+    animation: shift 220ms var(--nook-snappy);
+  }
+}
+@keyframes shift {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}

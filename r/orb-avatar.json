@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb-avatar",
+  "title": "Orb Avatar",
+  "description": "Identify people with colored glass orbs and optional activity icons.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/orb-avatar/orb-avatar-astra.tsx",
+      "content": "import type { ComponentPropsWithRef, CSSProperties, ReactNode } from \"react\";\nimport \"../../foundation/tokens.css\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport s from \"./orb-avatar.module.css\";\n\n// Each palette specifies the reflected light, body, shadow and rim of the orb.\nexport const orbPalettes = {\n  pearl: [\"#ffe2f0\", \"#ff86bf\", \"#7857b4\", \"#56eaff\"],\n  iris: [\"#8bfcff\", \"#8264ff\", \"#3d2582\", \"#bd85ff\"],\n  lagoon: [\"#f3ffb7\", \"#6debbb\", \"#13747b\", \"#8cf4ff\"],\n  dusk: [\"#ffeab8\", \"#909cf5\", \"#334899\", \"#9fbcff\"],\n  citrus: [\"#fff7b2\", \"#ffaf55\", \"#b23a43\", \"#ff9bb9\"],\n  glacier: [\"#bfffff\", \"#74cfff\", \"#3435a9\", \"#abb7ff\"],\n  rose: [\"#ffe4a8\", \"#ff8089\", \"#912761\", \"#ffa7dd\"],\n  moss: [\"#faf6b6\", \"#c0ed82\", \"#22685c\", \"#9afbec\"],\n} as const;\nexport type OrbPalette = keyof typeof orbPalettes;\nexport type OrbAvatarProps = Omit<ComponentPropsWithRef<\"span\">, \"children\"> & {\n  /** Omit when a visible name already identifies this avatar. */\n  name?: string;\n  size?: ControlSize | number;\n  palette?: OrbPalette;\n  /** Decorative corner mark. Include its meaning in the name if needed. */\n  badge?: ReactNode;\n};\nexport function OrbAvatar({\n  name,\n  size = \"md\",\n  palette = \"pearl\",\n  badge,\n  className,\n  style,\n  ...rest\n}: OrbAvatarProps) {\n  const [light, body, shadow, rim] = orbPalettes[palette];\n  return (\n    <span\n      role={name ? \"img\" : undefined}\n      aria-label={name}\n      aria-hidden={name ? undefined : true}\n      {...rest}\n      className={[s.root, className].filter(Boolean).join(\" \")}\n      style={\n        {\n          \"--diameter\":\n            (typeof size === \"number\"\n              ? size\n              : { sm: 24, md: 32, lg: 44 }[size]) + \"px\",\n          \"--glint\": light,\n          \"--body\": body,\n          \"--shade\": shadow,\n          \"--rim\": rim,\n          ...style,\n        } as CSSProperties\n      }\n    >\n      <span className={s.glass} />\n      {badge && <span className={s.badge}>{badge}</span>}\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/orb-avatar/orb-avatar-astra.tsx"
+    },
+    {
+      "path": "registry/primitives/orb-avatar/orb-avatar.module.css",
+      "content": ".root {\n  position: relative;\n  display: inline-block;\n  vertical-align: middle;\n  width: var(--diameter);\n  height: var(--diameter);\n  flex: none;\n  border-radius: 50%;\n  isolation: isolate;\n}\n.glass,\n.glass::before,\n.glass::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n}\n.glass {\n  overflow: hidden;\n  background:\n    radial-gradient(ellipse 46% 65% at 78% 79%, var(--shade), transparent 97%),\n    radial-gradient(ellipse 60% 83% at 10% 47%, var(--rim) 2%, transparent 93%),\n    radial-gradient(ellipse 46% 55% at 79% 4%, var(--glint), transparent 90%),\n    conic-gradient(\n      from -25deg,\n      var(--glint),\n      var(--body) 26%,\n      var(--shade) 47%,\n      var(--rim) 69%,\n      var(--glint)\n    );\n  box-shadow:\n    inset 0 0 0 1px #0002,\n    0 0 0 1px var(--nook-border),\n    var(--nook-shadow);\n}\n.glass::before {\n  inset: 10% 19% 4% 18%;\n  transform: rotate(-30deg);\n  background: linear-gradient(\n    100deg,\n    #fffd,\n    transparent 23%,\n    var(--glint) 48%,\n    var(--body) 80%,\n    transparent\n  );\n  filter: blur(calc(var(--diameter) * 0.058));\n  opacity: 0.86;\n}\n.glass::after {\n  background:\n    radial-gradient(ellipse 26% 12% at 38% 13%, #fffc, transparent),\n    radial-gradient(\n      circle at 54% 46%,\n      transparent 52%,\n      #fff6 62%,\n      #0004 69%,\n      transparent 72%\n    );\n  box-shadow:\n    inset 0 1px 2px #fff8,\n    inset 0 -1px 2px #0003;\n}\n.badge {\n  display: grid;\n  place-items: center;\n  position: absolute;\n  bottom: -5%;\n  inset-inline-end: -5%;\n  width: 50%;\n  height: 50%;\n  background: var(--nook-surface);\n  border-radius: 50%;\n  box-shadow:\n    0 0 0 1.5px var(--nook-surface),\n    inset 0 0 0 1px var(--nook-border);\n  color: var(--nook-text);\n}\n.badge > svg {\n  width: 68%;\n  height: 68%;\n}\n@media (forced-colors: active) {\n  .glass {\n    forced-color-adjust: none;\n  }\n  .badge {\n    outline: 1px solid CanvasText;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/orb-avatar/orb-avatar.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

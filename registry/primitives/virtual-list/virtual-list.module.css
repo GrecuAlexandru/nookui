@@ -1,0 +1,67 @@
+.frame {
+  width: min(100%, var(--nook-virtual-width, 314px));
+  padding: 1px;
+}
+.frame:has(.scroll:focus-visible) > svg[data-smooth] {
+  --smooth-ring: block;
+}
+.scroll {
+  overflow: auto;
+  overflow-anchor: none;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.frame[data-variant="plain"] .scroll:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+}
+.spacer {
+  position: relative;
+}
+.row,
+.status {
+  font: var(--nook-label);
+  font-size: var(--fs);
+  font-weight: 400;
+  padding: 8px var(--pad);
+  padding-inline-end: max(8px, calc(var(--pad) - 4px));
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  min-height: var(--h);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+.row {
+  position: absolute;
+  inset-inline: 0;
+  transition: background-color var(--nook-press);
+}
+.row:not([data-row="0"]) {
+  border-top: 1px solid transparent;
+}
+.row:not([data-row="0"])::before {
+  content: "";
+  position: absolute;
+  inset: -1px var(--pad) auto;
+  height: 1px;
+  background: var(--nook-border);
+}
+.frame[data-variant="striped"] .row[data-stripe="true"],
+.row[data-active="true"] {
+  background: var(--nook-tint);
+}
+.row[data-active="true"] {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+}
+.status {
+  color: var(--nook-muted);
+  min-height: 90px;
+}
+@media (forced-colors: active) {
+  .scroll:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

@@ -1,0 +1,78 @@
+.tree {
+  width: min(100%, var(--nook-tree-width, 288px));
+  padding: 5px;
+}
+.tree[data-variant="plain"] {
+  padding: 0;
+}
+.line {
+  overflow: clip;
+  min-width: 0;
+}
+.item {
+  gap: 4px;
+  padding-block: 5px;
+  font-weight: 450;
+}
+.item > svg:not([data-smooth]) {
+  flex: none;
+  color: var(--nook-muted);
+  margin-inline-end: 3px;
+}
+.item[aria-selected="true"] > svg:not([data-smooth]) {
+  color: inherit;
+}
+.item[aria-selected="true"] {
+  color: var(--nook-text);
+  font-weight: 550;
+  --smooth-fill: transparent;
+}
+.item[aria-selected="true"]:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--nook-focus);
+}
+.selection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  --smooth-fill: color-mix(
+    in srgb,
+    var(--nook-control-accent, var(--nook-accent)) 10%,
+    var(--nook-surface)
+  );
+}
+.end {
+  margin-inline-start: auto;
+  padding-inline-start: 8px;
+  max-width: 40%;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.label {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.label small {
+  display: block;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+}
+[aria-selected="true"] .label small {
+  color: inherit;
+  opacity: 0.85;
+}
+.caret {
+  align-self: stretch;
+  width: 21px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  cursor: inherit;
+}
+.caret:dir(rtl) {
+  scale: -1 1;
+}

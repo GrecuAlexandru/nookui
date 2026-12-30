@@ -1,0 +1,21 @@
+.prefix {
+  flex: none;
+}
+.prefix button {
+  padding-inline: 6px;
+  gap: 4px;
+  min-height: 26px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.prefix button:disabled {
+  opacity: 1;
+}
+.flag {
+  font:
+    16px / 1 "Apple Color Emoji",
+    "Noto Color Emoji",
+    "Segoe UI Emoji",
+    emoji;
+  flex: none;
+}

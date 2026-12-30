@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Switch between related panels using horizontal or vertical tabs.",
+  "dependencies": [
+    "radix-ui",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/tabs/tabs.tsx",
+      "content": "\"use client\";\nimport s from \"./tabs.module.css\";\n\nimport \"../../foundation/tokens.css\";\nimport { useId, type ComponentPropsWithRef, type ReactNode } from \"react\";\nimport { motion } from \"motion/react\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { useControl } from \"../../foundation/use-control\";\nimport { transitionFor, useReducedMotion } from \"../../foundation/motion\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport rail from \"../../foundation/rail.module.css\";\n\nimport { Tabs as Base } from \"radix-ui\";\nexport type TabOption = {\n  value: string;\n  label: string;\n  icon?: ReactNode;\n  count?: ReactNode;\n  content: ReactNode;\n  disabled?: boolean;\n};\nexport type TabsProps = Omit<\n  ComponentPropsWithRef<typeof Base.Root>,\n  \"onChange\" | \"onValueChange\" | \"children\"\n> & {\n  label: string;\n  items: readonly TabOption[];\n  onChange?: (value: string) => void;\n  size?: ControlSize;\n  variant?: \"underline\" | \"surface\" | \"solid\" | \"outline\" | \"pill\" | \"soft\";\n  iconOnly?: boolean;\n  fullWidth?: boolean;\n  disabled?: boolean;\n  loop?: boolean;\n  keepMounted?: boolean;\n};\nexport function Tabs({\n  label,\n  items,\n  onChange,\n  value,\n  defaultValue,\n  variant = \"underline\",\n  orientation = \"horizontal\",\n  size = \"md\",\n  iconOnly,\n  disabled,\n  fullWidth,\n  keepMounted,\n  loop = true,\n  ref,\n  className,\n  ...rest\n}: TabsProps) {\n  const [selected, set, node] = useControl<string, HTMLDivElement>(\n    value,\n    defaultValue ?? items.find((i) => !i.disabled)?.value ?? \"\",\n    ref,\n  );\n  const id = useId(),\n    reduced = useReducedMotion();\n  return (\n    <Base.Root\n      {...rest}\n      ref={node}\n      className={[s.root, className].filter(Boolean).join(\" \")}\n      orientation={orientation}\n      value={selected}\n      onValueChange={(v) => {\n        set(v);\n        onChange?.(v);\n      }}\n    >\n      <div data-nook-scroll=\"\" className={rail.viewport}>\n        <Base.List\n          className={rail.rail}\n          aria-label={label}\n          loop={loop}\n          data-size={size}\n          data-full={fullWidth}\n          data-variant={variant}\n        >\n          <SmoothFace />\n          {items.map((i) => (\n            <Base.Trigger\n              key={i.value}\n              value={i.value}\n              disabled={disabled || i.disabled}\n              className={rail.item}\n              data-selected={selected === i.value}\n              data-icon={iconOnly}\n              aria-label={i.label}\n              title={iconOnly ? i.label : undefined}\n            >\n              {selected === i.value && (\n                <motion.span\n                  className={rail.indicator}\n                  aria-hidden\n                  layoutId={reduced ? undefined : id}\n                  transition={transitionFor(\"indicator\", reduced)}\n                >\n                  {variant !== \"underline\" && variant !== \"pill\" && (\n                    <SmoothFace radius={8} />\n                  )}\n                </motion.span>\n              )}\n              {i.icon}\n              {(!iconOnly || !i.icon) && (\n                <span className={s.label}>{i.label}</span>\n              )}\n              {i.count != null && <span className={rail.count}>{i.count}</span>}\n            </Base.Trigger>\n          ))}\n        </Base.List>\n      </div>\n      {items.map((i) => (\n        <Base.Content\n          key={i.value}\n          value={i.value}\n          forceMount={keepMounted ? true : undefined}\n          className={s.panel}\n        >\n          {i.content}\n        </Base.Content>\n      ))}\n    </Base.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/tabs/tabs.tsx"
+    },
+    {
+      "path": "registry/primitives/tabs/tabs.module.css",
+      "content": ".root {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 12px;\n  min-width: 0;\n  color: var(--nook-text);\n}\n.root[data-orientation=\"vertical\"] {\n  grid-template-columns: fit-content(55%) minmax(0, 1fr);\n  align-items: start;\n}\n.panel {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  line-height: 1.55;\n}\n.panel[data-state=\"inactive\"] {\n  display: none;\n}\n.panel:focus-visible {\n  outline: var(--nook-ring);\n  outline-offset: 2px;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .panel[data-state=\"active\"] {\n    animation: arrive 160ms var(--nook-ease);\n  }\n}\n@keyframes arrive {\n  from {\n    opacity: 0;\n    transform: translateY(3px);\n  }\n}\n\n/* Center the visible cap height in the selection, independent of line leading. */\n.label {\n  line-height: 1;\n  text-box: trim-both cap alphabetic;\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/tabs/tabs.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

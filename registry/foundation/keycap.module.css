@@ -1,0 +1,83 @@
+.hint {
+  --key: 19px;
+  --key-ink: currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  font: 520 11px/1 var(--nook-font);
+  white-space: nowrap;
+}
+.cap {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--key, 25px);
+  block-size: var(--key, 25px);
+  padding-inline: 0.42em;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--key-ink, var(--nook-text));
+  --smooth-fill: var(
+    --key-fill,
+    color-mix(in srgb, var(--nook-surface) 85%, var(--nook-tint))
+  );
+  --smooth-stroke: var(
+    --key-stroke,
+    color-mix(in srgb, var(--nook-edge) 23%, var(--nook-border))
+  );
+  --smooth-ring: none;
+}
+.cap[data-variant="outline"] > svg[data-smooth] {
+  filter: drop-shadow(
+      0 1px 0
+        var(
+          --key-shadow,
+          color-mix(in srgb, var(--nook-edge) 60%, var(--nook-border))
+        )
+    )
+    drop-shadow(0 1px 1px rgb(0 0 0 / 6%));
+}
+.cap[data-variant="soft"] {
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+}
+.cap[data-pressed="true"] {
+  --smooth-fill: var(--nook-accent);
+  color: var(--nook-on-accent);
+  --smooth-stroke: transparent;
+}
+.cap[data-pressed="true"] > svg[data-smooth] {
+  filter: none;
+}
+.cap[data-variant="plain"] {
+  padding-inline: 1px;
+  min-inline-size: 0;
+  color: var(--nook-muted);
+}
+.cap[data-variant="plain"][data-pressed="true"] {
+  color: var(--nook-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cap {
+    transition: translate 220ms var(--nook-snappy);
+  }
+  .cap[data-pressed="true"] {
+    translate: 0 1.5px;
+    transition-duration: 0ms;
+  }
+}
+@media (forced-colors: active) {
+  .cap:not([data-variant="plain"]) {
+    border: 1px solid CanvasText;
+    border-radius: 4px;
+    corner-shape: var(--nook-corner-shape);
+    border-shape: --nook-smooth(4px);
+  }
+  .cap[data-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

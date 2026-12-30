@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select",
+  "title": "Multi-select",
+  "description": "Search a list and add or remove multiple choices.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/select"
+  ],
+  "files": [
+    {
+      "path": "registry/components/multi-select/multi-select.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport { Select, type SelectProps } from \"../../primitives/select/select\";\nexport type MultiSelectProps = Omit<\n  Extract<SelectProps, { multiple: true }>,\n  \"multiple\"\n>;\nexport function MultiSelect(props: MultiSelectProps) {\n  return <Select clearable searchable {...props} multiple={true} />;\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/multi-select/multi-select.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

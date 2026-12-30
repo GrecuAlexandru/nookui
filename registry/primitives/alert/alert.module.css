@@ -1,0 +1,92 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--pad);
+  --tone: var(--nook-text);
+  font-size: var(--fs);
+  line-height: 1.55;
+}
+.alert[data-tone="info"] {
+  --tone: var(--nook-focus);
+}
+.alert[data-tone="success"] {
+  --tone: var(--nook-success);
+}
+.alert[data-tone="danger"] {
+  --tone: var(--nook-danger);
+}
+.alert[data-tone="warning"] {
+  --tone: light-dark(#975100, #ffbc5f);
+}
+.alert[data-variant="soft"] {
+  --smooth-fill: color-mix(in srgb, var(--tone) 9%, var(--nook-surface));
+  --smooth-stroke: transparent;
+}
+.alert[data-variant="solid"] {
+  --smooth-fill: var(--tone);
+  --smooth-stroke: transparent;
+  color: var(--nook-surface);
+}
+.alert[data-variant="outline"] {
+  --smooth-stroke: var(--tone);
+}
+.copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.icon,
+.copy strong {
+  color: var(--tone);
+}
+.icon {
+  margin-top: 2px;
+}
+.alert[data-variant="solid"] :is(.icon, strong, button) {
+  color: inherit;
+}
+.copy strong {
+  font-weight: 550;
+  letter-spacing: -0.012em;
+}
+.alert > button {
+  margin: -5px;
+  font-size: 18px;
+}
+.alert[data-variant="solid"] > button:hover {
+  --smooth-fill: #8884;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alert[data-tone="danger"] .icon {
+    animation: notice 260ms var(--nook-ease);
+  }
+  .alert[data-tone="success"] .icon {
+    animation: confirm var(--nook-confirm);
+  }
+  .icon,
+  .copy strong {
+    transition: color 150ms var(--nook-ease);
+  }
+}
+@keyframes notice {
+  25% {
+    rotate: -9deg;
+  }
+  55% {
+    rotate: 6deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+@keyframes confirm {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}

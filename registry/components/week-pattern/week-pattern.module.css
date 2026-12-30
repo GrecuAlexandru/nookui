@@ -1,0 +1,120 @@
+.root {
+  width: min(100%, var(--nook-week-pattern-width, 380px));
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.head,
+.heading,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.head,
+.heading {
+  justify-content: space-between;
+}
+.head strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.heading {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.head output,
+.heading span + span {
+  color: var(--nook-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.days .day {
+  min-width: 0;
+  min-height: var(--h);
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0;
+  font-size: 13px;
+  --smooth-stroke: var(--nook-border);
+}
+.root .days .day[aria-pressed="true"] {
+  --smooth-stroke: transparent;
+  --smooth-fill: var(--nook-accent);
+  color: var(--nook-on-accent);
+}
+.root .days .day[aria-pressed="false"] {
+  --smooth-fill: var(--nook-surface);
+}
+.days .day[aria-disabled="true"] {
+  cursor: default;
+}
+.day time {
+  font-weight: 550;
+  font-size: var(--fs);
+}
+.day:has(time) span {
+  font-size: 12px;
+  color: var(--nook-muted);
+  font-weight: 400;
+}
+.day[aria-pressed="true"] span {
+  color: inherit;
+}
+.actions {
+  gap: 4px;
+}
+.actions button:last-child {
+  margin-inline-start: auto;
+}
+@container (max-width:290px) {
+  .days {
+    gap: 4px;
+  }
+  .actions {
+    gap: 1px;
+  }
+  .actions button {
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .days .day:not(:active) {
+    transition:
+      color 220ms var(--nook-snappy) var(--delay, 0ms),
+      transform var(--nook-button-return);
+  }
+  .days .day > [data-smooth] {
+    transition:
+      fill 220ms var(--nook-snappy) var(--delay, 0ms),
+      stroke 220ms var(--nook-snappy) var(--delay, 0ms);
+  }
+  .days .day span {
+    transition: color 220ms var(--nook-snappy) var(--delay, 0ms);
+  }
+  .days .day time {
+    transition: translate 300ms var(--nook-smooth) var(--delay, 0ms);
+  }
+  .days .day[aria-pressed="true"] time {
+    translate: 0 -1px;
+  }
+}
+@media (forced-colors: active) {
+  .days .day {
+    border: 1px solid ButtonText;
+  }
+  .root .days .day[aria-pressed="true"] {
+    border: 3px double Highlight;
+    padding-block: 5px;
+  }
+  .root .days .day:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 1px;
+  }
+}

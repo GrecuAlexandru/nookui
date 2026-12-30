@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "Open a modal for a task and return focus to its trigger on close.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/dialog/dialog.tsx",
+      "content": "\"use client\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport { Cancel01Icon } from \"@hugeicons/core-free-icons\";\n\nimport \"../../foundation/tokens.css\";\nimport s from \"../../foundation/dialog.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { usePortalTheme } from \"../../foundation/use-control\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport { Dialog as Base } from \"radix-ui\";\nimport type { ReactNode, ReactElement, ComponentPropsWithRef } from \"react\";\nexport type DialogProps = Omit<\n  ComponentPropsWithRef<typeof Base.Content>,\n  \"title\" | \"children\" | \"asChild\"\n> & {\n  trigger?: ReactElement;\n  title: ReactNode;\n  description?: ReactNode;\n  children?: ReactNode;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (v: boolean) => void;\n  size?: ControlSize | \"full\";\n  theme?: \"light\" | \"dark\";\n  container?: HTMLElement;\n  footer?: ReactNode;\n  backdropClassName?: string;\n  side?: \"center\" | \"left\" | \"right\" | \"top\" | \"bottom\";\n  flush?: boolean;\n  showClose?: boolean;\n  modal?: boolean;\n};\nexport function Dialog({\n  trigger,\n  title,\n  description,\n  children,\n  open,\n  defaultOpen,\n  onOpenChange,\n  size = \"md\",\n  theme,\n  container,\n  className,\n  backdropClassName,\n  footer,\n  side = \"center\",\n  flush = false,\n  showClose = true,\n  modal,\n  ...props\n}: DialogProps) {\n  const [parent, attach] = usePortalTheme();\n  return (\n    <Base.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange}\n      modal={modal}\n    >\n      {trigger && (\n        <Base.Trigger asChild ref={attach}>\n          {trigger}\n        </Base.Trigger>\n      )}\n      <Base.Portal container={container}>\n        <Base.Overlay\n          className={[s.backdrop, backdropClassName].filter(Boolean).join(\" \")}\n          data-drawer={side !== \"center\" || undefined}\n        />\n        <Base.Content\n          {...props}\n          {...(!description && !props[\"aria-describedby\"]\n            ? { \"aria-describedby\": undefined }\n            : {})}\n          data-size={size}\n          data-position={side}\n          data-flush={(flush && side !== \"center\") || undefined}\n          data-nook-theme={theme ?? parent}\n          className={[ui.box, s.panel, className].filter(Boolean).join(\" \")}\n        >\n          <SmoothFace radius={flush && side !== \"center\" ? 0 : 16} />\n          <div className={s.head}>\n            <Base.Title className={s.title}>{title}</Base.Title>\n            {showClose && (\n              <Base.Close aria-label=\"Close\" className={ui.action}>\n                <SmoothFace radius={7} />\n                <HugeiconsIcon\n                  icon={Cancel01Icon}\n                  size={16}\n                  strokeWidth={1.6}\n                  aria-hidden\n                />\n              </Base.Close>\n            )}\n          </div>\n          {description && (\n            <Base.Description className={s.description}>\n              {description}\n            </Base.Description>\n          )}\n          {children && (\n            <div data-nook-scroll=\"\" className={s.body}>\n              {children}\n            </div>\n          )}\n          {footer && <footer className={s.footer}>{footer}</footer>}\n        </Base.Content>\n      </Base.Portal>\n    </Base.Root>\n  );\n}\nexport const DialogClose = Base.Close;\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/dialog/dialog.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

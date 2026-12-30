@@ -1,0 +1,102 @@
+.avatar {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  flex: none;
+  vertical-align: middle;
+  box-sizing: border-box;
+  place-items: center;
+  --smooth-fill: var(--nook-avatar-bg, var(--nook-tint));
+  --smooth-stroke: var(--nook-border);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--nook-text);
+  border-radius: 29%;
+}
+.avatar[data-shape="circle"] {
+  background: var(--smooth-fill);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--smooth-stroke);
+}
+.avatar[data-shape="square"] {
+  border-radius: 3px;
+}
+.avatar[data-ring="true"] {
+  outline: 2px solid var(--nook-control-accent, var(--nook-accent));
+  outline-offset: 2px;
+}
+.content {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.content svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.content img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.status {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: var(--nook-status-neutral);
+  box-shadow: 0 0 0 2px var(--nook-surface);
+}
+.status[data-status="online"] {
+  background: var(--nook-status-success);
+}
+.status[data-status="away"] {
+  background: var(--nook-status-warning);
+}
+.status[data-status="busy"] {
+  background: var(--nook-status-danger);
+}
+.group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  isolation: isolate;
+}
+.member {
+  display: flex;
+  position: relative;
+  transition: transform 220ms var(--nook-snappy);
+}
+.member .avatar {
+  outline: 2px solid var(--nook-surface);
+  outline-offset: 0;
+}
+.member:hover,
+.member:focus-within {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .member:hover,
+  .member:focus-within {
+    transform: translateY(-3px);
+  }
+  .status,
+  .content img {
+    animation: appear 220ms var(--nook-snappy);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}

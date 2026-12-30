@@ -1,0 +1,120 @@
+.root {
+  font: var(--nook-label);
+  font-weight: 460;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  --color: var(--nook-status-neutral);
+  color: var(--nook-text);
+  --d: 9px;
+}
+.root[data-size="sm"] {
+  --d: 7px;
+  font-size: 12px;
+}
+.root[data-size="lg"] {
+  --d: 11px;
+  font-size: 16px;
+}
+.root[data-tone="success"] {
+  --color: var(--nook-status-success);
+}
+.root[data-tone="danger"] {
+  --color: var(--nook-status-danger);
+}
+.root[data-tone="warning"] {
+  --color: var(--nook-status-warning);
+}
+.root[data-tone="info"] {
+  --color: var(--nook-highlight);
+}
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--d);
+  height: var(--d);
+  color: var(--custom, var(--color));
+  border-radius: 50%;
+  background: currentColor;
+  box-sizing: border-box;
+}
+.mark[data-shape="ring"] {
+  border: 2px solid;
+  background: none;
+}
+.mark[data-shape="diamond"] {
+  rotate: 45deg;
+  border-radius: 22%;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(calc(var(--d) * 0.22));
+  scale: 0.9;
+}
+.mark[data-shape="bar"]:before {
+  content: "";
+  width: 57%;
+  height: 1.5px;
+  background: var(--nook-surface);
+}
+.mark[data-shape="moon"] {
+  mask: radial-gradient(circle at 72% 25%, transparent 42%, black 46%);
+}
+.slot {
+  display: inline-flex;
+  width: var(--fit, max-content);
+  overflow: clip;
+  min-width: 0;
+}
+.slot > span {
+  flex: none;
+  white-space: nowrap;
+}
+.label {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-animated="true"] .mark {
+    animation: arrive 220ms var(--nook-snappy);
+  }
+  .root[data-animated="true"] .slot {
+    transition: width 220ms var(--nook-snappy);
+  }
+  .root[data-animated="true"] .label {
+    animation: word 220ms var(--nook-snappy);
+  }
+  .mark[data-pulse="true"]:after {
+    content: "";
+    position: absolute;
+    width: var(--d);
+    height: var(--d);
+    border-radius: inherit;
+    corner-shape: inherit;
+    border-shape: inherit;
+    background: currentColor;
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.32;
+    scale: 0.85;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    scale: 2.15;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    scale: 0.55;
+  }
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+  }
+}

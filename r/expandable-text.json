@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-text",
+  "title": "Expandable Text",
+  "description": "Limit text to a few lines and offer to show more only when it overflows.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/button",
+    "@nookui/foundation",
+    "@nookui/icon-morph"
+  ],
+  "files": [
+    {
+      "path": "registry/components/expandable-text/expandable-text.tsx",
+      "content": "\"use client\";\nimport { InsetButton } from \"../../primitives/button/button\";\nimport { IconMorph } from \"../../primitives/icon-morph/icon-morph\";\nimport { useId, type ComponentPropsWithRef } from \"react\";\n\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport { useLineLimit, useValue } from \"../../foundation/content\";\nimport ui from \"../../foundation/surface.module.css\";\nimport s from \"./expandable-text.module.css\";\nexport type ExpandableTextProps = ComponentPropsWithRef<\"div\"> & {\n  lines?: number;\n  size?: ControlSize;\n  variant?: \"plain\" | \"soft\" | \"outline\";\n  expanded?: boolean;\n  defaultExpanded?: boolean;\n  onExpandedChange?: (open: boolean) => void;\n  moreLabel?: string;\n  lessLabel?: string;\n  disabled?: boolean;\n};\nexport function ExpandableText({\n  children,\n  lines = 3,\n  size = \"md\",\n  variant = \"plain\",\n  expanded,\n  defaultExpanded = false,\n  onExpandedChange,\n  moreLabel = \"Read more\",\n  lessLabel = \"Show less\",\n  disabled,\n  className = \"\",\n  ...props\n}: ExpandableTextProps) {\n  const id = useId(),\n    [open, change] = useValue(expanded, defaultExpanded, onExpandedChange);\n  const { body, heights } = useLineLimit(Math.max(lines, 1));\n  return (\n    <div\n      {...props}\n      className={[ui.box, s.frame, className].join(\" \")}\n      data-size={size}\n      data-variant={variant}\n    >\n      {variant !== \"plain\" && <SmoothFace />}\n      <div\n        className={s.window}\n        id={id}\n        data-cut={!!heights && !open}\n        style={{\n          height: heights ? (open ? heights.full : heights.short) : undefined,\n        }}\n        onFocusCapture={(e) => {\n          if (\n            heights &&\n            !open &&\n            !disabled &&\n            e.target.getBoundingClientRect().bottom >\n              e.currentTarget.getBoundingClientRect().bottom\n          )\n            change(true);\n        }}\n      >\n        <div ref={body} className={s.copy}>\n          {children}\n        </div>\n      </div>\n      {heights && (\n        <InsetButton\n          radius={6}\n          aria-expanded={open}\n          aria-controls={id}\n          disabled={disabled}\n          onClick={() => change(!open)}\n        >\n          {open ? lessLabel : moreLabel}\n          <IconMorph name=\"chevron\" active={open} size={14} />\n        </InsetButton>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/expandable-text/expandable-text.tsx"
+    },
+    {
+      "path": "registry/components/expandable-text/expandable-text.module.css",
+      "content": ".frame {\n  width: min(100%, var(--nook-reading-width, 363px));\n  padding: var(--pad);\n  font: var(--nook-body);\n  font-size: var(--fs);\n  line-height: 1.6;\n}\n.frame[data-variant=\"plain\"] {\n  padding: 0;\n}\n.window {\n  overflow: clip;\n  overflow-wrap: anywhere;\n}\n.copy {\n  display: flow-root;\n  white-space: pre-line;\n}\n.window[data-cut=\"true\"] {\n  mask-image: linear-gradient(black calc(100% - 1lh), #0006);\n}\n.frame button {\n  margin-block-start: 5px;\n  margin-inline-start: -6px;\n  gap: 4px;\n  font-size: min(14px, var(--fs));\n}\n@media (prefers-reduced-motion: no-preference) {\n  .window {\n    transition: height 300ms var(--nook-smooth);\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/expandable-text/expandable-text.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

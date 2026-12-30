@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "line-chart",
+  "title": "Line Chart",
+  "description": "Compare trends across series and see where readings are missing.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/line-chart/line-chart.tsx",
+      "content": "\"use client\";\nimport { ChartFrame } from \"../../foundation/chart\";\nimport {\n  trendDrawing,\n  type SeriesProps,\n  type Trends,\n} from \"../../foundation/chart-series\";\nexport type LineChartProps = SeriesProps & Trends;\nexport function LineChart({\n  series,\n  labels,\n  axes,\n  grid,\n  domain,\n  formatTick,\n  formatLabel,\n  tickCount,\n  curve,\n  dots = \"end\",\n  strokeWidth,\n  area,\n  zero,\n  legend = series.length > 1,\n  ...props\n}: LineChartProps) {\n  return (\n    <ChartFrame\n      legendMarker=\"line\"\n      {...props}\n      keys={series}\n      legend={legend}\n      draw={(plot) =>\n        trendDrawing(plot, labels, series, {\n          axes,\n          grid,\n          domain,\n          formatTick,\n          formatLabel,\n          tickCount,\n          curve,\n          dots,\n          strokeWidth,\n          area,\n          zero,\n        })\n      }\n    />\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/line-chart/line-chart.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

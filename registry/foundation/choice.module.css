@@ -1,0 +1,171 @@
+.root {
+  --choice-accent: var(--nook-choice-accent, var(--nook-highlight-fill));
+  --choice-on: var(--nook-choice-on, var(--nook-on-highlight));
+  /* Marks drawn on a surface need the brighter tone in dark themes. */
+  --choice-ink: var(--nook-choice-accent, var(--nook-highlight));
+  --choice-d: 18px;
+  --choice-fill: var(--choice-accent);
+  --choice-mark: var(--choice-on);
+  --choice-edge: var(--choice-accent);
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 10px;
+  vertical-align: middle;
+  min-height: 32px;
+  min-width: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  font: var(--nook-label);
+  font-family: inherit;
+  color: var(--nook-text);
+  letter-spacing: -0.012em;
+}
+.sm {
+  --choice-d: 16px;
+  font-size: 13px;
+  gap: 8px;
+}
+.lg {
+  --choice-d: 22px;
+  font-size: 15px;
+  gap: 12px;
+}
+.root[data-placement="end"] {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+.control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.native {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+  margin: 0;
+  z-index: 1;
+}
+.native + span {
+  box-sizing: border-box;
+  pointer-events: none;
+  transition:
+    background var(--nook-press) var(--nook-ease),
+    border-color var(--nook-press),
+    transform 65ms var(--nook-ease);
+}
+.native:focus-visible + span {
+  outline: var(--nook-ring);
+  outline-offset: var(--nook-ring-gap);
+}
+.native:focus-visible + span:has(> svg[data-measured]) {
+  outline: none;
+  --smooth-ring: inline;
+}
+.root:active:has(input:enabled) .native:not([role="switch"]) + span {
+  transform: scale(0.97);
+}
+.copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hint {
+  font-weight: 400;
+  font-size: 0.92em;
+  color: var(--nook-muted);
+}
+.hint[role="alert"] {
+  color: var(--nook-danger);
+}
+.root:has(input:disabled) {
+  opacity: var(--nook-disabled);
+  cursor: not-allowed;
+}
+.root .native[aria-invalid="true"] + span {
+  --choice-outline: var(--nook-danger-solid);
+}
+.soft {
+  --choice-fill: color-mix(
+    in srgb,
+    var(--choice-accent) 13%,
+    var(--nook-surface)
+  );
+  --choice-mark: var(--choice-ink);
+  --choice-edge: transparent;
+}
+.outline {
+  --choice-fill: var(--nook-surface);
+  --choice-mark: var(--choice-ink);
+  --choice-edge: var(--choice-ink);
+}
+.card {
+  display: flex;
+  padding: 13px 15px;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+  --smooth-inset: -0.5px;
+  --smooth-stroke: var(--nook-border);
+  --smooth-fill: var(--nook-surface);
+}
+.card:has(input:is(:checked, [type="checkbox"]:indeterminate)) {
+  --smooth-stroke: var(--choice-accent);
+  --smooth-fill: color-mix(
+    in srgb,
+    var(--choice-accent) 4%,
+    var(--nook-surface)
+  );
+}
+.card:has(input[aria-invalid="true"]) {
+  --smooth-stroke: var(--nook-danger-solid);
+}
+@media (hover: hover) {
+  .root:has(input:enabled):hover
+    .native:not(
+      [role="switch"],
+      :checked,
+      [type="checkbox"]:indeterminate,
+      [aria-invalid="true"]
+    )
+    + span {
+    --choice-outline: var(--nook-text);
+  }
+}
+@media (pointer: coarse) {
+  .root {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root:active:has(input:enabled) .native:not([role="switch"]) + span {
+    transform: none;
+  }
+  .native + span {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .card {
+    border-color: ButtonText;
+  }
+  .root .native {
+    opacity: 1;
+    appearance: auto;
+  }
+  .native + span {
+    visibility: hidden;
+  }
+  .native:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

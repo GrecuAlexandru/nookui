@@ -1,0 +1,4 @@
+* text=auto eol=lf
+r/*.json linguist-generated=true
+registry.json linguist-generated=true
+CATALOG.md linguist-generated=true

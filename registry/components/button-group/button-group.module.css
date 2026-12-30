@@ -1,0 +1,128 @@
+.root[data-spaced="false"] > :is(button, a)[data-action] {
+  --btn-hover: transparent;
+}
+.root[data-spaced="false"] > a[data-action]:hover {
+  opacity: 1;
+}
+.root[data-spaced="false"][data-expand] > [data-lit="true"]::before,
+.root[data-spaced="false"][data-expand]
+  > [data-lit="true"]
+  + :is(button, a)::before {
+  opacity: 0;
+}
+.marker,
+.back {
+  position: absolute;
+  pointer-events: none;
+  isolation: isolate;
+  z-index: -1;
+  opacity: 0;
+  --smooth-fill: color-mix(in srgb, currentColor 8%, transparent);
+  --smooth-stroke: transparent;
+}
+.marker {
+  left: 0;
+  top: 0;
+  padding: 3px;
+  box-sizing: border-box;
+}
+.marker > svg {
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+}
+.back {
+  inset: 3px;
+}
+.marker[data-visible],
+[data-lit="true"] .back {
+  opacity: 1;
+}
+.root[data-expand="true"] > :is(button, a)[data-reveal="true"] {
+  --unit: var(--action-height, 38px);
+  min-width: var(--unit);
+  padding-inline: calc((var(--unit) - var(--btn-icon, var(--nook-icon))) / 2);
+  gap: 0;
+  isolation: isolate;
+}
+.root [data-reveal="true"] > span:has(.reveal) {
+  gap: 0;
+}
+.root [data-reveal="true"] > svg:not([data-smooth]) {
+  width: var(--btn-icon, var(--nook-icon));
+  height: var(--btn-icon, var(--nook-icon));
+  flex: none;
+}
+.reveal {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  min-width: 0;
+}
+.reveal > span {
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+}
+.labels {
+  display: grid;
+  min-width: 0;
+}
+.labels > [aria-hidden] {
+  visibility: hidden;
+}
+.word {
+  grid-area: 1/1;
+  display: block;
+}
+.reveal .word {
+  padding-inline: 7px 3px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+[data-lit="true"] .reveal {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+.check {
+  color: var(--nook-check-color, currentColor);
+}
+.root[data-spaced="false"] > button[data-action] {
+  --btn-down: color-mix(in srgb, currentColor 4%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marker,
+  .back,
+  .root > :is(button, a)::before {
+    transition: opacity 220ms var(--nook-snappy);
+  }
+  .marker[data-visible] {
+    transition:
+      opacity 160ms var(--nook-snappy),
+      transform 300ms var(--nook-smooth),
+      width 300ms var(--nook-smooth),
+      height 300ms var(--nook-smooth);
+  }
+  .reveal {
+    transition:
+      grid-template-columns 220ms var(--nook-snappy),
+      opacity 220ms var(--nook-snappy);
+  }
+  .check {
+    animation: stamp var(--nook-confirm);
+  }
+  .word {
+    animation: appear 220ms var(--nook-snappy);
+  }
+}
+@keyframes stamp {
+  from {
+    transform: scale(0.6) rotate(-18deg);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}

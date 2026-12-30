@@ -1,0 +1,111 @@
+.viewport {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+  isolation: isolate;
+}
+.viewport > div {
+  position: relative;
+  min-height: 0;
+}
+.highlight {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  isolation: isolate;
+  pointer-events: none;
+  opacity: 0;
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+}
+.highlight[data-danger="true"] {
+  --smooth-fill: color-mix(
+    in srgb,
+    var(--nook-danger-solid) 9%,
+    var(--nook-surface)
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .highlight {
+    transition: opacity 85ms ease-out;
+  }
+  .highlight[data-glide="true"] {
+    transition:
+      transform 118ms cubic-bezier(0.2, 0.82, 0.22, 1),
+      height 118ms var(--nook-ease),
+      opacity 85ms;
+  }
+  .menu.menu:is([data-state="open"], [data-entering]) {
+    animation: unfold 180ms var(--nook-silk);
+  }
+  .menu.menu:is([data-state="closed"], [data-exiting]) {
+    pointer-events: none;
+    animation: fold 106ms cubic-bezier(0.42, 0, 0.8, 0.55) forwards;
+  }
+  .menu[data-placement="bottom"] {
+    --dy: -5px;
+  }
+  .menu[data-placement="top"] {
+    --dy: 5px;
+  }
+  .menu:is([data-state="open"], [data-entering]) .viewport {
+    animation: content 180ms var(--nook-silk);
+  }
+  .menu
+    :is([role="option"], [role^="menuitem"]):not(
+      [aria-disabled="true"]
+    ):active {
+    transform: scale(0.986);
+  }
+  .menu :is([role="option"], [role^="menuitem"]) {
+    transition:
+      transform var(--nook-press) var(--nook-ease),
+      color var(--nook-press);
+  }
+}
+/* Radix waits for the named exit before releasing modal focus. Keep its
+   completion event if reduced motion turns on partway through dismissal. */
+@media (prefers-reduced-motion: reduce) {
+  .menu.menu[data-state="closed"] {
+    animation: fold 0s forwards;
+    pointer-events: none;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -5px)) scale(0.955, 0.91);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes content {
+  from {
+    opacity: 0.25;
+    transform: translate(var(--dx, 0px), var(--dy, -4px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fold {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -4px)) scale(0.975, 0.96);
+  }
+}
+@media (forced-colors: active) {
+  .highlight {
+    display: none;
+  }
+  .viewport [data-highlighted],
+  .viewport [data-focused] {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+}

@@ -1,0 +1,113 @@
+.root.root {
+  padding-inline: 12px;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.root[data-width="content"] {
+  width: max-content;
+  max-width: 100%;
+}
+.mask {
+  position: absolute;
+  inset: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  --smooth-clip-radius: 9px;
+}
+.track {
+  position: relative;
+  height: 100%;
+  background: color-mix(in srgb, var(--nook-accent) 7%, transparent);
+}
+.grip {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  align-self: stretch;
+  color: var(--nook-muted);
+  font-weight: 470;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: pan-y;
+  overflow-wrap: anywhere;
+}
+.grip svg {
+  flex: none;
+}
+.root[data-active="true"] .grip,
+.grip:hover {
+  color: var(--nook-text);
+}
+.root[data-active="true"] .track {
+  background: color-mix(in srgb, var(--nook-accent) 13%, transparent);
+}
+.root[data-disabled="true"] .grip {
+  cursor: not-allowed;
+}
+.root .amount {
+  width: min(44%, 11em);
+  min-width: 3ch;
+  flex: 0 1 auto;
+  line-height: 1.45;
+  font-weight: 520;
+  overflow: clip;
+}
+.root[data-width="content"] .amount {
+  width: max(4ch, calc(var(--fit, 4ch) + 10px));
+}
+.root .input,
+.value {
+  display: block;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  line-height: 1.45;
+  padding: 0;
+}
+.input[data-editing="false"]:not(:focus) {
+  color: transparent;
+}
+.value {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.input:focus + .value {
+  display: none;
+}
+.units,
+.suffix {
+  flex: none;
+  position: relative;
+  font-size: 12px;
+  color: var(--nook-muted);
+}
+.units button {
+  padding-inline: 6px;
+  min-height: 26px;
+  font-size: 12px;
+}
+.root:has(.units) {
+  padding-inline-end: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root:not([data-active="true"]) .track {
+    transition:
+      width 300ms var(--nook-smooth),
+      background-color 220ms var(--nook-snappy);
+  }
+  .amount {
+    transition: width 300ms var(--nook-smooth);
+  }
+  .grip svg {
+    transition: scale 220ms var(--nook-snappy);
+  }
+  .grip:hover svg,
+  .root[data-active="true"] .grip svg {
+    scale: 1.15 1;
+  }
+}

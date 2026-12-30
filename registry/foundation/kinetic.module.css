@@ -1,0 +1,111 @@
+.text {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  max-inline-size: 100%;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.text[data-size] {
+  font: var(--nook-label);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+.text[data-size="sm"] {
+  font-size: 0.8125rem;
+}
+.text[data-size="lg"] {
+  font-size: 1.0625rem;
+}
+.heading[data-size] {
+  font: var(--nook-heading);
+  letter-spacing: var(--nook-tracking);
+  display: block;
+  margin: 0;
+}
+.heading[data-size="sm"] {
+  font-size: 1rem;
+}
+.heading[data-size="lg"] {
+  font-size: 1.5rem;
+}
+.spoken {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  user-select: none;
+}
+.part {
+  display: inline-block;
+  position: relative;
+  max-inline-size: 100%;
+  vertical-align: baseline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heading[data-waiting]:not([data-partial]) {
+    opacity: 0;
+  }
+  .heading[data-waiting][data-partial] {
+    animation: pending 1ms 1200ms backwards;
+  }
+}
+@keyframes pending {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .appear {
+    animation: appear var(--time) var(--nook-smooth) var(--wait) backwards;
+  }
+  .wipe {
+    animation: wipe var(--time) var(--nook-smooth) var(--wait) backwards;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 0.55em)) scale(var(--zoom, 1));
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(
+      0 calc(100% - var(--nook-inline-start, 0%)) 0 var(--nook-inline-start, 0%)
+    );
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.frame,
+.run {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+}
+.frame {
+  max-inline-size: 100%;
+}
+.run {
+  inline-size: max-content;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    transition: inline-size var(--time, 300ms) var(--nook-smooth);
+  }
+}

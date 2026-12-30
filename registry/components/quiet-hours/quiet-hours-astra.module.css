@@ -1,0 +1,173 @@
+.root {
+  width: min(100%, var(--nook-quiet-hours-width, 360px));
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.caption strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.caption output {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--nook-muted);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.time {
+  container-type: inline-size;
+  min-width: 0;
+}
+.time button[aria-haspopup="dialog"] {
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 149px) {
+  .time button[aria-haspopup="dialog"] {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .time button[aria-haspopup="dialog"] [data-clock] {
+    display: none;
+  }
+}
+.timeline {
+  position: relative;
+  margin: 0 18px;
+  height: 66px;
+  user-select: none;
+}
+.timeline[data-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.track {
+  position: absolute;
+  inset: 13px 0 auto;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 6px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(6px);
+  background: var(--nook-tint);
+}
+.track i {
+  position: absolute;
+  height: 100%;
+  background: var(--nook-accent);
+}
+.track span {
+  position: absolute;
+  inset: 4px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / 24 - 1px),
+    var(--nook-edge) calc(100% / 24 - 1px) calc(100% / 24)
+  );
+  opacity: 0.6;
+}
+.ticks {
+  position: absolute;
+  inset: 46px 0 auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--nook-muted);
+}
+.ticks span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.handle {
+  position: absolute;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 44px;
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+}
+.handle span {
+  position: relative;
+  width: 14px;
+  height: 32px;
+  background: var(--nook-surface);
+  border: 1.5px solid var(--nook-accent);
+  border-radius: 999px;
+  box-shadow: var(--nook-shadow);
+}
+.handle span::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: var(--nook-muted);
+  border-radius: 2px;
+  inset: 0;
+  margin: auto;
+}
+.handle[aria-disabled="true"],
+.handle[aria-readonly="true"] {
+  cursor: default;
+}
+.handle:focus-visible {
+  z-index: 1;
+}
+.handle:focus-visible span {
+  outline: var(--nook-ring);
+  outline-offset: 2px;
+}
+.timeline[data-close="true"] .handle {
+  height: 24px;
+  top: -2px;
+}
+.timeline[data-close="true"] .handle[data-endpoint="end"] {
+  top: 23px;
+}
+.timeline[data-close="true"] .handle span {
+  height: 21px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handle span {
+    transition:
+      box-shadow 220ms var(--nook-snappy),
+      scale 220ms var(--nook-snappy);
+  }
+}
+.handle:not([aria-disabled="true"], [aria-readonly="true"]):is(:hover, :active)
+  span {
+  box-shadow: var(--nook-raised);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handle:not([aria-disabled="true"], [aria-readonly="true"]):hover span {
+    scale: 1.07;
+  }
+  .handle:not([aria-disabled="true"], [aria-readonly="true"]):active span {
+    scale: 1.15 1.06;
+  }
+}
+@media (forced-colors: active) {
+  .track {
+    border: 1px solid CanvasText;
+  }
+  .track i {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .handle span {
+    border-color: CanvasText;
+  }
+}

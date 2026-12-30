@@ -1,0 +1,111 @@
+.root {
+  width: min(100%, var(--nook-dimension-width, 348px));
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.head strong {
+  font-weight: 550;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+}
+.info {
+  font: var(--nook-caption);
+  color: var(--nook-muted);
+}
+.preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 148px;
+  --smooth-fill: var(--nook-canvas);
+  --smooth-stroke: var(--nook-border);
+}
+.preview::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--nook-edge) 36%, transparent) 0.8px,
+      transparent 1px
+    )
+    center / 12px 12px;
+}
+.frame {
+  position: relative;
+  max-width: 76%;
+  border: 1px solid var(--nook-focus);
+  background: color-mix(in srgb, var(--nook-focus) 10%, transparent);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+}
+.frame i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--nook-surface);
+  border: 1px solid var(--nook-focus);
+  box-sizing: border-box;
+}
+.frame i:nth-child(odd) {
+  left: -3.5px;
+}
+.frame i:nth-child(even) {
+  right: -3.5px;
+}
+.frame i:nth-child(-n + 2) {
+  top: -3.5px;
+}
+.frame i:nth-child(n + 3) {
+  bottom: -3.5px;
+}
+.aspect {
+  position: relative;
+  grid-area: 1/1;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--nook-focus);
+  background: var(--nook-canvas);
+  border-radius: 4px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(4px);
+  padding: 1px 5px;
+}
+.preview[data-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.preview[data-compact="true"] .aspect {
+  align-self: end;
+  justify-self: start;
+  margin: 5px 8px;
+}
+.frame {
+  grid-area: 1/1;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+.inputs > div {
+  row-gap: 0;
+}
+.inputs > div > label {
+  margin-bottom: 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    transition:
+      width 300ms var(--nook-smooth),
+      height 300ms var(--nook-smooth);
+  }
+}

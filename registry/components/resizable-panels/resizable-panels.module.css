@@ -1,0 +1,111 @@
+.root {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: var(--nook-panels-height, 208px);
+}
+.pair {
+  display: contents;
+}
+.root[data-vertical="true"] {
+  flex-direction: column;
+}
+.pane {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 0;
+  overflow: hidden;
+  /* A fractional flex share can round the last half of the 1px stroke
+     outside this pane's clip. Leave a half-pixel of room on both sides. */
+  --smooth-inset: 1px;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.root[data-variant="soft"] .pane {
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+}
+.root[data-variant="plain"] .pane {
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+}
+.content {
+  position: absolute;
+  inset: 2px;
+  overflow: auto;
+  padding: calc(var(--space) - 1px);
+  --smooth-clip-radius: 9px;
+}
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  width: 16px;
+  cursor: col-resize;
+  outline: none;
+}
+.handle::before {
+  content: "";
+  width: 4px;
+  height: 29px;
+  border-radius: 4px;
+  background: var(--nook-edge);
+}
+.root[data-vertical="true"] .handle {
+  width: auto;
+  height: 16px;
+  cursor: row-resize;
+}
+.root[data-vertical="true"] .handle::before {
+  width: 29px;
+  height: 4px;
+}
+.handle[aria-disabled="true"] {
+  cursor: default;
+}
+.handle:not([aria-disabled="true"]):is(
+    :hover,
+    :active,
+    :focus-visible
+  )::before {
+  background: var(--nook-accent);
+  scale: 1.15;
+}
+.handle:focus-visible::before {
+  outline: var(--nook-ring);
+  outline-offset: 3px;
+}
+.root[data-moving="true"] {
+  user-select: none;
+}
+@media (pointer: coarse) {
+  .handle {
+    width: 25px;
+  }
+  .root[data-vertical="true"] .handle {
+    height: 25px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-moving="false"] .pane {
+    transition: flex-grow 220ms var(--nook-snappy);
+  }
+  .handle::before {
+    transition:
+      background 220ms var(--nook-snappy),
+      scale 220ms var(--nook-snappy);
+  }
+}
+
+.pane {
+  container-type: inline-size;
+}
+@container (max-width:110px) {
+  .content {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty State",
+  "description": "Explain why a view is empty and offer a next step.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/empty-state/empty-state.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./empty-state.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport type { ComponentPropsWithRef, ReactNode } from \"react\";\nexport type EmptyStateProps = Omit<ComponentPropsWithRef<\"div\">, \"title\"> & {\n  title: ReactNode;\n  description?: ReactNode;\n  icon?: ReactNode;\n  actions?: ReactNode;\n  variant?: \"plain\" | \"outline\" | \"soft\" | \"dashed\";\n  align?: \"start\" | \"center\";\n  size?: ControlSize;\n};\nexport function EmptyState({\n  title,\n  icon,\n  description,\n  actions,\n  children,\n  align = \"center\",\n  size = \"md\",\n  variant = \"plain\",\n  className,\n  ...props\n}: EmptyStateProps) {\n  return (\n    <div\n      {...props}\n      data-variant={variant}\n      data-align={align}\n      data-size={size}\n      className={[ui.box, ui.enter, s.empty, className]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <SmoothFace />\n      {icon && <span className={s.icon}>{icon}</span>}\n      <strong>{title}</strong>\n      {description && <div className={s.copy}>{description}</div>}\n      {children}\n      {actions && <div className={s.actions}>{actions}</div>}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/empty-state/empty-state.tsx"
+    },
+    {
+      "path": "registry/primitives/empty-state/empty-state.module.css",
+      "content": ".empty {\n  display: grid;\n  justify-items: center;\n  gap: 7px;\n  text-align: center;\n  padding: calc(var(--pad) * 1.6);\n  font-size: var(--fs);\n  overflow-wrap: anywhere;\n}\n.empty[data-align=\"start\"] {\n  text-align: start;\n  justify-items: start;\n}\n.empty[data-variant=\"dashed\"] > svg[data-smooth] > path {\n  stroke-dasharray: 5 4;\n}\n.empty strong {\n  font-size: 1.13em;\n  letter-spacing: var(--nook-tracking);\n  font-weight: 560;\n}\n.actions {\n  display: flex;\n  gap: 7px;\n  flex-wrap: wrap;\n  margin-top: 8px;\n}\n.copy,\n.icon {\n  color: var(--nook-muted);\n  max-width: 38ch;\n}\n.icon {\n  margin-bottom: 5px;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  .empty .icon {\n    animation: lift 250ms cubic-bezier(0.2, 0.9, 0.25, 1.18);\n  }\n  .actions {\n    animation: show 175ms 60ms var(--nook-ease) backwards;\n  }\n}\n@keyframes lift {\n  from {\n    opacity: 0;\n    translate: 0 5px;\n    scale: 0.92;\n  }\n}\n@keyframes show {\n  from {\n    opacity: 0;\n    translate: 0 3px;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/empty-state/empty-state.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

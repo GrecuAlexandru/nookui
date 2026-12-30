@@ -1,0 +1,103 @@
+/* A portaled hint on a dialog handle must clear the dialog and backdrop. */
+.bubble[data-variant] {
+  z-index: 112;
+}
+.bubble,
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(280px, var(--radix-tooltip-content-available-width));
+  padding: 7px 11px;
+  font-size: 13px;
+}
+.bubble {
+  --overlay-enter: 140ms var(--nook-swift);
+  --overlay-radius: 9px;
+  corner-shape: var(--nook-corner-shape);
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+.bubble[data-variant="inverse"] {
+  --smooth-fill: var(--nook-text);
+  --smooth-stroke: var(--nook-text);
+  color: var(--nook-surface);
+}
+.bubble[data-size="sm"],
+.label[data-size="sm"] {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.bubble[data-size="lg"],
+.label[data-size="lg"] {
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.bubble[data-variant="inverse"] kbd {
+  --key-ink: currentColor;
+  --key-fill: color-mix(in srgb, var(--nook-surface) 11%, var(--nook-text));
+  --key-stroke: color-mix(in srgb, var(--nook-surface) 25%, var(--nook-text));
+  --key-shadow: var(--key-stroke);
+  color: var(--nook-surface);
+}
+
+/* A group moves one bubble between its triggers. The content box takes its
+   final size at once for collision checks. The frame carries the visible face,
+   so the frame, strip and Radix positioner share one Snappy curve. */
+.bubble.shared {
+  display: block;
+  max-width: none;
+  padding: 0;
+  box-shadow: none;
+}
+.frame,
+.strip,
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.frame {
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  border-radius: var(--overlay-radius);
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(9px);
+  box-shadow: var(--nook-raised);
+}
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  corner-shape: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shared[data-glide] :is(.frame, .strip) {
+    transition:
+      width 220ms var(--nook-snappy),
+      height 220ms var(--nook-snappy),
+      translate 220ms var(--nook-snappy);
+  }
+  :has(> .shared[data-glide]) {
+    transition: transform 220ms var(--nook-snappy);
+  }
+  /* Radix sets the arrow position inline on an unnamed wrapper. */
+  .shared[data-glide] > span:not(.frame) {
+    transition:
+      left 220ms var(--nook-snappy),
+      top 220ms var(--nook-snappy);
+  }
+}
+@media (forced-colors: active) {
+  .bubble.shared {
+    border: 0;
+    background: none;
+  }
+  .frame {
+    box-sizing: border-box;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+}

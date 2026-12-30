@@ -1,0 +1,53 @@
+.group {
+  width: min(100%, var(--nook-input-group-width, 300px));
+  font-size: var(--fs);
+}
+.group .field {
+  gap: 3px;
+  padding-block: 4px;
+}
+.entry {
+  height: calc(var(--h) - 8px);
+  appearance: none;
+}
+.prefix,
+.suffix {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 52%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--nook-muted);
+  font: inherit;
+}
+.prefix:has(button, select) {
+  margin-inline-start: -6px;
+}
+.suffix:has(button, select) {
+  margin-inline-end: -6px;
+}
+.field[data-divided="true"] .prefix {
+  padding-inline-end: 7px;
+  margin-inline-end: 4px;
+  border-inline-end: 1px solid var(--nook-border);
+}
+.field[data-divided="true"] .suffix {
+  padding-inline-start: 7px;
+  margin-inline-start: 4px;
+  border-inline-start: 1px solid var(--nook-border);
+}
+.field select {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: 4px;
+  border: 0;
+  cursor: pointer;
+}
+.field:has(select:focus-visible) > svg[data-smooth] {
+  --smooth-ring: none;
+}
+.field select:focus-visible {
+  outline: var(--nook-ring);
+}

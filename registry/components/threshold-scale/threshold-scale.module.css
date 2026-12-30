@@ -1,0 +1,244 @@
+.root {
+  width: min(100%, var(--nook-threshold-width, 360px));
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.head,
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.head {
+  justify-content: space-between;
+}
+.head strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.head output {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--nook-muted);
+  margin-inline-start: auto;
+}
+.root [data-limit="warning"] {
+  --band: var(--nook-status-warning);
+}
+.root [data-limit="critical"] {
+  --band: var(--nook-danger);
+}
+.scale {
+  position: relative;
+  margin: 8px 18px 0;
+  height: 76px;
+  user-select: none;
+}
+.scale[data-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.rail {
+  position: absolute;
+  inset: 26px 0 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--nook-border);
+  overflow: hidden;
+}
+.rail span {
+  position: absolute;
+  inset: 0 0 0 auto;
+  background: var(--band);
+}
+.rail [data-limit="warning"] {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 3px,
+      rgb(255 255 255/0.38) 3px 5px
+    ),
+    var(--band);
+}
+.reading {
+  position: absolute;
+  top: -6px;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 8px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--nook-text);
+}
+.labels {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--nook-muted);
+}
+.labels span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.handle {
+  position: absolute;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 44px;
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+}
+.handle span {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  background: var(--nook-surface);
+  border: 2px solid var(--nook-accent);
+  border-radius: 50%;
+  box-shadow: var(--nook-shadow);
+  display: grid;
+  place-items: center;
+}
+.handle span::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--band);
+}
+.handle[aria-disabled="true"],
+.handle[aria-readonly="true"] {
+  cursor: default;
+}
+.handle:focus-visible {
+  z-index: 1;
+}
+.handle:focus-visible span {
+  outline: var(--nook-ring);
+  outline-offset: 2px;
+}
+.scale[data-tight="true"] .handle {
+  height: 26px;
+  top: 4px;
+}
+.scale[data-tight="true"] .handle[data-limit="critical"] {
+  top: 31px;
+}
+.scale[data-tight="true"] .handle span::before {
+  content: "";
+  position: absolute;
+  height: 5px;
+  width: 2px;
+  background: var(--nook-accent);
+  top: 22px;
+}
+.scale[data-tight="true"] .handle[data-limit="critical"] span::before {
+  top: -1px;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.caption i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--band);
+}
+.unit {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--nook-muted);
+  pointer-events: none;
+}
+.input,
+.rolling {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  padding-inline-end: 30px;
+  appearance: textfield;
+}
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scale:not(:has(.handle:active)) :is(.handle, .rail span) {
+    transition: left 220ms var(--nook-snappy);
+  }
+  .reading {
+    transition: left 220ms var(--nook-snappy);
+  }
+  .handle span {
+    transition:
+      scale 220ms var(--nook-snappy),
+      box-shadow 220ms var(--nook-snappy);
+  }
+  .handle:not([aria-disabled="true"], [aria-readonly="true"]):is(
+      :hover,
+      :active
+    )
+    span {
+    scale: 1.12;
+  }
+}
+@media (hover: hover) {
+  .handle:not([aria-disabled="true"], [aria-readonly="true"]):hover span {
+    box-shadow: var(--nook-raised);
+  }
+}
+.handle:not([aria-disabled="true"], [aria-readonly="true"]):active span {
+  transition-duration: 0ms;
+  box-shadow: var(--nook-raised);
+}
+@media (forced-colors: active) {
+  .rail {
+    border: 1px solid CanvasText;
+  }
+  .rail [data-limit="warning"] {
+    background: repeating-linear-gradient(
+      115deg,
+      Highlight 0 3px,
+      Canvas 3px 5px
+    );
+  }
+  .rail span {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .handle span {
+    border-color: CanvasText;
+  }
+  .handle span::after,
+  .reading {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+.rolling {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .input:enabled:is(:not(:focus), [data-stepping="true"]) {
+    color: transparent;
+    caret-color: transparent;
+  }
+  .input:enabled:is(:not(:focus), [data-stepping="true"]) ~ .rolling {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+}

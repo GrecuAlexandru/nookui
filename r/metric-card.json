@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-card",
+  "title": "Metric Card",
+  "description": "Show a key number, its change from a baseline and a small trend line.",
+  "dependencies": [
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/components/metric-card/metric-card.tsx",
+      "content": "\"use client\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport {\n  ArrowDownRightIcon,\n  ArrowUpRightIcon,\n  ArrowRightIcon,\n} from \"@hugeicons/core-free-icons\";\nimport { ChartFrame, type ChartProps } from \"../../foundation/chart\";\nimport { percent, present } from \"../../foundation/chart-geometry\";\nimport { trendDrawing } from \"../../foundation/chart-series\";\nimport { RollingValue } from \"../../foundation/rolling-value\";\nimport s from \"../../foundation/chart.module.css\";\nimport type { ReactNode } from \"react\";\nexport type MetricCardProps = ChartProps & {\n  value: number | null;\n  previous?: number;\n  context?: ReactNode;\n  trend?: readonly (number | null)[];\n  labels?: readonly string[];\n  change?: \"absolute\" | \"percent\";\n  favorable?: \"increase\" | \"decrease\" | \"neutral\";\n  formatChange?: (delta: number, previous: number) => string;\n};\nexport function MetricCard({\n  value,\n  previous,\n  context,\n  trend = [],\n  labels,\n  change = \"percent\",\n  favorable = \"increase\",\n  formatChange,\n  size = \"md\",\n  height,\n  ...props\n}: MetricCardProps) {\n  const delta = present(previous) && present(value) ? value - previous : 0;\n  const good = favorable === \"increase\" ? delta > 0 : delta < 0;\n  const color =\n    delta === 0 || favorable === \"neutral\"\n      ? \"var(--nook-muted)\"\n      : good\n        ? \"var(--nook-success)\"\n        : \"var(--nook-danger)\";\n  const line = { key: \"trend\", label: props.label, values: trend };\n  return (\n    <ChartFrame\n      {...props}\n      size={size}\n      legend={false}\n      keys={[line]}\n      height={height ?? { sm: 32, md: 42, lg: 56 }[size]}\n      draw={(plot) => {\n        const drawing = trend.some(present)\n          ? trendDrawing(\n              plot,\n              trend.map((_, i) => labels?.[i] ?? String(i + 1)),\n              [line],\n              { area: true, axes: false, grid: false },\n            )\n          : {};\n        const diff = present(previous)\n          ? (formatChange?.(delta, previous) ??\n            (delta > 0 ? \"+\" : \"\") +\n              (change === \"percent\" && previous !== 0\n                ? percent(delta / Math.abs(previous))\n                : plot.format(delta)))\n          : null;\n        return {\n          ...drawing,\n          empty: !present(value),\n          top: (\n            <div className={s.row}>\n              <div className={s.readout}>\n                {present(value) && (\n                  <strong>\n                    <RollingValue value={value} text={plot.format(value)} />\n                  </strong>\n                )}\n              </div>\n              {diff !== null && (\n                <span\n                  className={s.change}\n                  key={Math.sign(delta)}\n                  style={{ color }}\n                >\n                  <HugeiconsIcon\n                    icon={\n                      delta > 0\n                        ? ArrowUpRightIcon\n                        : delta < 0\n                          ? ArrowDownRightIcon\n                          : ArrowRightIcon\n                    }\n                    size={15}\n                    strokeWidth={1.8}\n                    aria-hidden\n                  />\n                  <RollingValue value={delta} text={diff} />\n                </span>\n              )}\n            </div>\n          ),\n          bottom: context && <div className={s.muted}>{context}</div>,\n        };\n      }}\n    />\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/metric-card/metric-card.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,43 @@
+.source
+  :is(
+    [data-token="keyword"],
+    [data-token="operator"],
+    [data-token="tag"],
+    [data-token="name"],
+    [data-token="meta"]
+  ) {
+  color: var(--nook-code-keyword, light-dark(#7d3699, #d6a1ee));
+}
+.source
+  :is(
+    [data-token="title"],
+    [data-token="built_in"],
+    [data-token="attr"],
+    [data-token="type"],
+    [data-token="selector-tag"],
+    [data-token="selector-class"]
+  ) {
+  color: var(--nook-code-name, var(--nook-focus));
+}
+.source
+  :is(
+    [data-token="string"],
+    [data-token="regexp"],
+    [data-token="attribute"],
+    [data-token="addition"],
+    [data-token="symbol"]
+  ) {
+  color: var(--nook-code-string, var(--nook-success));
+}
+.source
+  :is(
+    [data-token="number"],
+    [data-token="literal"],
+    [data-token="variable"],
+    [data-token="deletion"]
+  ) {
+  color: var(--nook-code-literal, light-dark(#9a4315, #ffbb84));
+}
+.source :is([data-token="comment"], [data-token="quote"]) {
+  color: var(--nook-code-comment, var(--nook-muted));
+}

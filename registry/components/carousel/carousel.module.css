@@ -1,0 +1,93 @@
+.frame {
+  width: min(100%, var(--nook-carousel-width, 384px));
+  font: var(--nook-label);
+  font-size: var(--fs);
+}
+.window {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+}
+.window:active {
+  cursor: grabbing;
+}
+.window:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 2px;
+  border-radius: 10px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(10px);
+}
+.frame[data-axis="vertical"] .window {
+  touch-action: pan-x pinch-zoom;
+}
+.track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 3px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.face {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.face img {
+  -webkit-user-drag: none;
+}
+.frame[data-axis="horizontal"] .track,
+.frame[data-axis="horizontal"] .face {
+  scale: var(--nook-mirror, none);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-block-start: 6px;
+  flex-wrap: wrap;
+}
+.frame[data-axis="horizontal"]
+  .controls
+  > button:nth-child(-n + 3)
+  svg:not([data-smooth]) {
+  scale: var(--nook-mirror, none);
+}
+.dots {
+  display: flex;
+  align-items: center;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.dots button {
+  min-width: 19px;
+  padding: 2px;
+}
+.dots span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--nook-edge);
+  border-radius: 8px;
+}
+.dots [aria-current="true"] span {
+  width: 15px;
+  background: var(--nook-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dots span {
+    transition:
+      width 220ms var(--nook-snappy),
+      background-color 220ms var(--nook-snappy);
+  }
+}

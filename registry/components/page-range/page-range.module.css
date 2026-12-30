@@ -1,0 +1,103 @@
+.root {
+  width: min(100%, var(--nook-page-range-width, 360px));
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.line,
+.tools,
+.browse {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.line label {
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.line span,
+.browse {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--nook-muted);
+  overflow-wrap: anywhere;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  padding-bottom: 6px;
+}
+.grid[data-readonly="true"] .page:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.grid .page {
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  min-height: 60px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding: 6px 2px;
+}
+.root .grid .page[aria-pressed="false"] {
+  --smooth-fill: var(--nook-surface);
+}
+.root .grid .page[aria-pressed="true"] {
+  --smooth-fill: var(--nook-control-accent, var(--nook-accent));
+  color: var(--nook-control-on, var(--nook-on-accent));
+  --smooth-stroke: transparent;
+}
+.page svg:not([data-smooth]) {
+  opacity: 0.76;
+}
+.page[aria-pressed="true"] svg:not([data-smooth]) {
+  opacity: 1;
+}
+.page:focus-visible {
+  outline-offset: 1px;
+}
+.browse {
+  gap: 4px;
+  direction: ltr;
+}
+.grid[data-long="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@container (max-width:304px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid .page svg:not([data-smooth]) {
+    transition:
+      opacity 220ms var(--nook-snappy) var(--delay, 0ms),
+      translate 300ms var(--nook-smooth) var(--delay, 0ms);
+  }
+  .page[aria-pressed="true"] svg:not([data-smooth]) {
+    translate: 0 -2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid .page:not(:active) {
+    transition:
+      color 220ms var(--nook-snappy) var(--delay, 0ms),
+      transform var(--nook-button-return);
+  }
+  .grid .page > [data-smooth] {
+    transition:
+      fill 220ms var(--nook-snappy) var(--delay, 0ms),
+      stroke 220ms var(--nook-snappy) var(--delay, 0ms);
+  }
+}
+@media (forced-colors: active) {
+  .page[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}

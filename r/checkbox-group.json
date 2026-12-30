@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group",
+  "title": "Checkbox Group",
+  "description": "Select several options and set a limit on how many can be checked.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/checkbox",
+    "@nookui/fieldset"
+  ],
+  "files": [
+    {
+      "path": "registry/components/checkbox-group/checkbox-group.tsx",
+      "content": "\"use client\";\nimport { useLayoutEffect, useRef, type ReactNode } from \"react\";\nimport {\n  Checkbox,\n  type CheckboxProps,\n} from \"../../primitives/checkbox/checkbox\";\nimport {\n  Fieldset,\n  type FieldsetProps,\n} from \"../../primitives/fieldset/fieldset\";\nimport { useControl } from \"../../foundation/use-control\";\nimport { groupSelection } from \"./model\";\nimport s from \"./checkbox-group.module.css\";\nexport type CheckboxOption = {\n  value: string;\n  label: ReactNode;\n  description?: ReactNode;\n  disabled?: boolean;\n};\nexport type CheckboxGroupProps = Omit<\n  FieldsetProps,\n  \"children\" | \"onChange\" | \"defaultValue\" | \"value\"\n> & {\n  options: readonly CheckboxOption[];\n  value?: readonly string[];\n  defaultValue?: readonly string[];\n  onChange?: (values: string[]) => void;\n  min?: number;\n  max?: number;\n  readOnly?: boolean;\n  selectAll?: ReactNode;\n  emptyMessage?: ReactNode;\n  optionVariant?: CheckboxProps[\"variant\"];\n  shape?: CheckboxProps[\"shape\"];\n  placement?: CheckboxProps[\"placement\"];\n};\nexport function CheckboxGroup({\n  options,\n  value,\n  defaultValue = [],\n  onChange,\n  ref,\n  readOnly,\n  min = 0,\n  max = Infinity,\n  selectAll,\n  optionVariant,\n  shape,\n  placement,\n  name,\n  emptyMessage = \"No options\",\n  ...props\n}: CheckboxGroupProps) {\n  const [ids, set, group] = useControl(value, defaultValue, ref);\n  const first = useRef<HTMLInputElement>(null);\n  const available = options.filter((o) => !o.disabled).map((o) => o.value);\n  const { all, mixed, next, blocked } = groupSelection(ids, available, max);\n  const count = options.filter(\n    (o) => !o.disabled && ids.includes(o.value),\n  ).length;\n  const firstValue = available[0];\n  const limit = ids.length >= max;\n  useLayoutEffect(() => {\n    const node = first.current;\n    node?.setCustomValidity(\n      count < min\n        ? \"Select at least \" + min + (min === 1 ? \" option.\" : \" options.\")\n        : count > max\n          ? \"Select at most \" + max + \" options.\"\n          : \"\",\n    );\n    return () => node?.setCustomValidity(\"\");\n  }, [count, min, max, firstValue]);\n  const common = {\n    size: props.size,\n    shape,\n    placement,\n    readOnly,\n    \"aria-readonly\": readOnly,\n    onClick: readOnly ? (e: React.MouseEvent) => e.preventDefault() : undefined,\n  };\n  function change(values: string[]) {\n    if (!readOnly) {\n      set(values);\n      onChange?.(values);\n    }\n  }\n  return (\n    <Fieldset {...props} ref={group}>\n      {selectAll && (\n        <Checkbox\n          {...common}\n          label={selectAll}\n          rootClassName={s.all}\n          disabled={props.disabled || blocked}\n          checked={all}\n          indeterminate={mixed}\n          onChange={() => change(next)}\n        />\n      )}\n      {!options.length && (\n        <span role=\"status\" className={s.empty}>\n          {emptyMessage}\n        </span>\n      )}\n      {options.map((o) => {\n        const checked = ids.includes(o.value);\n        return (\n          <Checkbox\n            {...common}\n            {...o}\n            key={o.value}\n            name={name}\n            ref={o.value === available[0] ? first : undefined}\n            variant={optionVariant}\n            checked={checked}\n            disabled={props.disabled || o.disabled || (!checked && limit)}\n            aria-invalid={!!props.error}\n            onChange={() =>\n              change(\n                checked\n                  ? ids.filter((id) => id !== o.value)\n                  : [...ids, o.value],\n              )\n            }\n          />\n        );\n      })}\n    </Fieldset>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/checkbox-group/checkbox-group.tsx"
+    },
+    {
+      "path": "registry/components/checkbox-group/checkbox-group.module.css",
+      "content": ".all {\n  font-weight: 600;\n}\n.empty {\n  font: var(--nook-caption);\n  color: var(--nook-muted);\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/checkbox-group/checkbox-group.module.css"
+    },
+    {
+      "path": "registry/components/checkbox-group/model.ts",
+      "content": "export function groupSelection(\n  selected: readonly string[],\n  enabled: readonly string[],\n  limit = Infinity,\n) {\n  const values = new Set(selected);\n  const active = enabled.filter((id) => values.has(id));\n  const all = active.length === enabled.length && !!enabled.length;\n  const next = all\n    ? selected.filter((id) => !enabled.includes(id))\n    : [...new Set([...selected, ...enabled])];\n  return {\n    all,\n    mixed: !!active.length && !all,\n    next,\n    blocked: !enabled.length || (!all && next.length > limit),\n  };\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/checkbox-group/model.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

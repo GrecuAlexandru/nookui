@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy Button",
+  "description": "Copy text to the clipboard and offer a retry if copying fails.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/button",
+    "@nookui/icon-morph"
+  ],
+  "files": [
+    {
+      "path": "registry/components/copy-button/copy-button.tsx",
+      "content": "\"use client\";\nimport { Button, type ButtonProps } from \"../../primitives/button/button\";\nimport { IconMorph } from \"../../primitives/icon-morph/icon-morph\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport { AlertCircleIcon } from \"@hugeicons/core-free-icons\";\nimport { useTask } from \"../../foundation/use-task\";\nimport s from \"../../foundation/action.module.css\";\nexport type CopyButtonProps = Omit<\n  ButtonProps,\n  \"value\" | \"children\" | \"onCopy\"\n> & {\n  value: string;\n  label?: string;\n  copiedLabel?: string;\n  errorLabel?: string;\n  resetAfter?: number;\n  showIcon?: boolean;\n  onCopied?: (value: string) => void;\n  onCopyError?: (error: unknown) => void;\n  writeText?: (value: string) => Promise<void>;\n};\nexport function CopyButton({\n  value,\n  label = \"Copy\",\n  copiedLabel = \"Copied\",\n  errorLabel = \"Retry copy\",\n  resetAfter,\n  iconOnly,\n  showIcon = true,\n  writeText = (text) => navigator.clipboard.writeText(text),\n  onCopied,\n  onCopyError,\n  onClick,\n  variant = \"secondary\",\n  ...props\n}: CopyButtonProps) {\n  const { phase, run } = useTask(resetAfter);\n  const success = phase === \"success\",\n    error = phase === \"error\",\n    text = success ? copiedLabel : error ? errorLabel : label;\n  return (\n    <Button\n      variant={error ? \"destructiveSoft\" : variant}\n      aria-label={text}\n      {...props}\n      className={[s.copy, props.className].filter(Boolean).join(\" \")}\n      iconOnly={iconOnly}\n      aria-busy={phase === \"pending\" || props.loading}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented)\n          void run(\n            () => writeText(value),\n            () => onCopied?.(value),\n            onCopyError,\n          );\n      }}\n    >\n      <span className={s.reserve}>\n        {!iconOnly && (\n          <span aria-hidden>\n            {showIcon && (\n              <span\n                style={{\n                  display: \"inline-block\",\n                  width: \"calc(var(--btn-icon) + 7px)\",\n                }}\n              />\n            )}\n            {copiedLabel}\n          </span>\n        )}\n        <span className={s.phase}>\n          {(showIcon || iconOnly) &&\n            (error ? (\n              <HugeiconsIcon aria-hidden icon={AlertCircleIcon} />\n            ) : (\n              <IconMorph\n                name=\"copy\"\n                active={success}\n                style={{ width: \"var(--btn-icon)\", height: \"var(--btn-icon)\" }}\n              />\n            ))}\n          {!iconOnly && (\n            <span key={text} className={s.phase}>\n              {text}\n            </span>\n          )}\n        </span>\n      </span>\n      <span role=\"status\" className={s.sr}>\n        {success ? copiedLabel : error ? errorLabel : \"\"}\n      </span>\n    </Button>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/copy-button/copy-button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

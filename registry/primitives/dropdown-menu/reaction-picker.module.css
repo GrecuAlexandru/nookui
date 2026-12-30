@@ -1,0 +1,83 @@
+.picker {
+  --nook-menu-width: max-content;
+}
+.picker [data-menu-items] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 22px;
+}
+.picker [data-glide],
+.picker [data-menu-mark] {
+  display: none;
+}
+.picker.picker [data-menu-items] > [role^="menuitem"] {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  transform: none;
+  animation: none;
+}
+.choice {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  width: 36px;
+  height: 36px;
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+}
+.choice > svg:not([data-smooth]) {
+  width: 19px;
+  height: 19px;
+}
+.picker [aria-checked="true"] .choice {
+  --smooth-fill: var(--nook-accent);
+  color: var(--nook-on-accent);
+}
+.picker [data-highlighted]:not([aria-checked="true"]) .choice {
+  --smooth-fill: var(--nook-tint);
+}
+.picker [data-menu-label] {
+  position: absolute;
+  inset: auto 0 2px;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  line-height: 16px;
+  font-size: 12px;
+  color: var(--nook-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.picker [data-highlighted] [data-menu-label],
+.picker:not(:has([data-highlighted]))
+  [role^="menuitem"]:first-child
+  [data-menu-label] {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .choice {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice {
+    transition: transform var(--nook-button-return);
+  }
+  .choice > svg:not([data-smooth]) {
+    transition: scale 220ms var(--nook-snappy);
+  }
+  .picker [data-highlighted] .choice > svg:not([data-smooth]) {
+    scale: 1.12;
+  }
+  .picker [role^="menuitem"]:active .choice {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0s;
+  }
+}

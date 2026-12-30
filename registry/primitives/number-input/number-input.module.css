@@ -1,0 +1,69 @@
+.field {
+  font-variant-numeric: tabular-nums;
+}
+.field[data-controls="split"] {
+  gap: 2px;
+}
+.field[data-controls="split"] .value {
+  text-align: center;
+  font-size: calc(var(--fs) + 2px);
+  font-weight: 550;
+}
+.value {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  padding-inline: 5px;
+}
+.value > input {
+  display: block;
+  text-align: inherit;
+  line-height: 1.35;
+}
+.display {
+  position: absolute;
+  inset: 0 5px;
+  line-height: 1.35;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: clip;
+  visibility: hidden;
+}
+.label[data-scrub="true"] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.step {
+  padding-inline: 4px;
+}
+.step > svg:not([data-smooth]) {
+  color: var(--nook-muted);
+}
+.step:not(:disabled):hover > svg:not([data-smooth]) {
+  color: var(--nook-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .value[data-rolling="true"] > input {
+    color: transparent;
+    caret-color: transparent;
+  }
+  .value[data-rolling="true"] > input::selection {
+    background: transparent;
+  }
+  .value[data-rolling="true"] .display {
+    visibility: visible;
+  }
+  .step > svg:not([data-smooth]) {
+    transition: color var(--nook-press);
+  }
+}
+@media (forced-colors: active) {
+  .value[data-rolling="true"] > input {
+    color: FieldText;
+    caret-color: auto;
+  }
+  .value .display {
+    display: none;
+  }
+}

@@ -1,0 +1,16 @@
+/* A resize changes every cell's path and position. Move the plot once. */
+.calendar.calendar [data-entered] svg :is(path, text, g) {
+  transition: none;
+}
+/* Keep the travelling indicator inside the rail. The outer viewport still
+   scrolls when the years themselves are wider than the available space. */
+.years > [role="radiogroup"] {
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+.calendar [data-scrollable] > svg {
+  max-width: none;
+}
+.calendar.still [data-entered="true"] > div > svg {
+  animation: none;
+}

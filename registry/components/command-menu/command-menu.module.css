@@ -1,0 +1,71 @@
+.commands {
+  gap: 10px;
+  --nook-control-on: var(--nook-text);
+}
+.results {
+  max-height: min(320px, 50dvh);
+  overflow: auto;
+}
+.item [role="option"] {
+  font-weight: 400;
+  line-height: 1.4;
+  gap: 10px;
+}
+.item [role="option"]:focus-visible {
+  outline-offset: -2px;
+}
+.item [role="option"] > svg {
+  color: var(--nook-muted);
+}
+.item [data-active="true"] > svg {
+  color: var(--nook-text);
+}
+.group {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--nook-muted);
+  padding: 9px 10px 5px;
+}
+.label {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.shortcut {
+  margin-inline-start: auto;
+  color: var(--nook-muted);
+}
+.status {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 400;
+  color: var(--nook-muted);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    animation: appear 220ms var(--nook-snappy) backwards;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@media (forced-colors: active) {
+  .item [data-active="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+.searchHint {
+  position: absolute;
+  inset-inline-end: 10px;
+  color: var(--nook-muted);
+  pointer-events: none;
+}

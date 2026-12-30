@@ -1,0 +1,92 @@
+.root,
+.frame {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.root {
+  --confirm-height: 38px;
+}
+.root[data-size="sm"] {
+  --confirm-height: 32px;
+}
+.root[data-size="lg"] {
+  --confirm-height: 44px;
+}
+@media (pointer: coarse) {
+  .root:is([data-size="md"], [data-size="sm"]) {
+    --confirm-height: 48px;
+  }
+  .root[data-size="lg"] {
+    --confirm-height: 52px;
+  }
+}
+.row,
+.row > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  font: var(--nook-label);
+  color: var(--nook-text);
+}
+.row > span {
+  padding-inline: 5px;
+}
+.row > button,
+.row > span {
+  min-height: calc(var(--confirm-height) - 6px);
+  box-sizing: border-box;
+}
+.row > button {
+  padding-inline: 12px;
+}
+.row [role="alert"] {
+  color: var(--nook-danger);
+}
+.row [role="status"] > svg {
+  color: var(--nook-success);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row {
+    animation: reveal 220ms var(--nook-snappy);
+  }
+  .row [role="status"] > svg {
+    animation: complete var(--nook-confirm);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@keyframes complete {
+  from {
+    scale: 0.32;
+    rotate: -24deg;
+  }
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  padding: 3px;
+  box-sizing: border-box;
+  min-height: var(--confirm-height);
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.root[data-phase="idle"][data-danger="true"] .frame {
+  --smooth-fill: color-mix(
+    in srgb,
+    var(--nook-danger-solid) 10%,
+    var(--nook-surface)
+  );
+  --smooth-stroke: transparent;
+}
+.root:is([data-phase="pending"], [data-phase="success"]) .row > span {
+  padding-inline: 11px;
+}

@@ -1,0 +1,46 @@
+.card {
+  width: var(--nook-detail-width, 325px);
+  max-width: 100%;
+  padding: 5px;
+}
+.card .trigger {
+  gap: 10px;
+  padding: calc(var(--pad) - 3px);
+  font-size: var(--fs);
+}
+.trigger > svg {
+  flex: none;
+}
+.trigger > span:not([data-morph]) {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.trigger strong {
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.trigger > span:not([data-morph]) span,
+.body {
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-size: calc(var(--fs) - 1px);
+}
+.body {
+  margin-inline: calc(var(--pad) - 3px);
+  padding-block: 12px;
+  border-top: 1px solid var(--nook-border);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.body footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: width 300ms var(--nook-smooth);
+  }
+}

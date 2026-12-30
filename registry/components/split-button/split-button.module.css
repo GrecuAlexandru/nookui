@@ -1,0 +1,62 @@
+.root {
+  vertical-align: middle;
+}
+/* Both transparent halves sit on the shared face, not the page surface. */
+.root > button > svg[data-smooth] > g > use[fill] {
+  fill: var(--smooth-fill);
+}
+.root > .trigger {
+  flex: none;
+}
+.root > .trigger[aria-expanded="true"] {
+  --btn-fill: color-mix(in srgb, currentColor 14%, transparent);
+}
+.root > .trigger::before {
+  transition: opacity 220ms var(--nook-snappy);
+}
+.root > button.trigger[data-menu][aria-expanded="true"]::before {
+  opacity: 0;
+}
+.root > .trigger span > svg {
+  stroke-width: 1.9;
+}
+.menu:not(:has([data-highlighted]))
+  [role="menuitemradio"][data-state="checked"] {
+  --smooth-fill: var(--nook-tint);
+}
+.root > .main {
+  min-width: 0;
+}
+.measure {
+  padding-inline-start: calc(var(--btn-icon) + 7px);
+}
+.menu {
+  --nook-menu-width: 262px;
+}
+.menu [role="menuitemradio"] > svg:not([data-smooth]) {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.menu [role="menuitemradio"] > span:last-child:not(:only-child):has(svg) {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root > .trigger::before {
+    transition: none;
+  }
+}
+
+/* Extend each Smooth face one corner beyond the joint. The button edge
+   clips it square while keyboard focus can still paint its complete ring. */
+.root > button:not(:focus-visible) {
+  border-radius: 0;
+  overflow: clip;
+}
+.root > button:not(:focus-visible) > svg[data-smooth] {
+  width: calc(100% + 10px);
+  inset-inline: 1px auto;
+}
+.root > button.trigger:not(:focus-visible) > svg[data-smooth] {
+  inset-inline: auto 1px;
+}

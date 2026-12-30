@@ -1,0 +1,72 @@
+.bar.bar {
+  gap: 5px;
+}
+.bar > button {
+  --btn-height: var(--tool);
+  --btn-icon: 15px;
+  max-width: 100%;
+  padding-inline: 9px;
+  font-weight: 500;
+  font-size: 0.94em;
+  line-height: 18px;
+}
+.bar > button > span {
+  gap: 5px;
+  align-items: center;
+}
+.bar .clear {
+  color: var(--nook-muted);
+}
+.bar .clear:hover {
+  color: var(--nook-text);
+}
+@media (pointer: coarse) {
+  .bar > button {
+    --btn-height: 44px;
+  }
+}
+.chip > span > span {
+  color: var(--nook-muted);
+  font-weight: 400;
+}
+.chip svg:not([data-smooth]) {
+  color: var(--nook-muted);
+  width: 14px;
+  height: 14px;
+}
+.fields {
+  max-height: min(300px, 48dvh);
+  overflow-y: auto;
+  padding: 3px;
+}
+.fields fieldset {
+  margin: 6px 0 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+  display: grid;
+  gap: 1px;
+}
+.fields legend {
+  padding: 0 0 2px;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  font-size: 12px;
+}
+.fields fieldset + fieldset {
+  margin-top: 9px;
+  padding-top: 0;
+}
+.panel.panel[data-size] {
+  --nook-popover-width: 242px;
+}
+.panel > div[data-nook-scroll] {
+  padding: 10px;
+}
+.fields label {
+  flex: 1;
+  font-size: 13px;
+}
+.fields:only-child fieldset:first-child {
+  margin-top: 0;
+}

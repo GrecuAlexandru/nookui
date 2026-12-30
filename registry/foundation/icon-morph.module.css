@@ -1,0 +1,102 @@
+.root {
+  display: inline-grid;
+  vertical-align: middle;
+  flex-shrink: 0;
+  place-items: center;
+  --turn: 180deg;
+}
+.root > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  grid-area: 1/1;
+}
+.root svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.root[data-active="false"] > span:nth-child(2),
+.root[data-active="true"] > span:first-child:not(:only-child) {
+  opacity: 0;
+  transform: scale(0.58) rotate(-22deg);
+}
+.root[data-active="true"] > span:first-child:not(:only-child) {
+  transform: scale(0.58) rotate(22deg);
+}
+[data-state="open"]
+  > .root[data-disclosure][data-morph="expand"]
+  > span:first-child {
+  opacity: 0;
+  transform: scale(0.58) rotate(22deg);
+}
+[data-state="open"]
+  > .root[data-disclosure][data-morph="expand"]
+  > span:last-child {
+  opacity: 1;
+  transform: none;
+}
+.root[data-morph="menu"] path {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.root[data-morph="menu"][data-active="true"] path:first-child {
+  transform: rotate(45deg) translateY(29.167%);
+}
+.root[data-morph="menu"][data-active="true"] path:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+.root[data-morph="menu"][data-active="true"] path:last-child {
+  transform: rotate(-45deg) translateY(-29.167%);
+}
+.root[data-morph="plus"] path {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.root[data-morph="plus"][data-active="true"] path:first-child {
+  transform: translate(6%, -2%) rotate(43deg) scaleY(0.95);
+}
+.root[data-morph="plus"][data-active="true"] path:last-child {
+  transform: translate(-25.5%, 11.2%) rotate(45deg) scaleX(0.42);
+}
+:is([data-state="open"], [aria-expanded="true"])
+  > .root[data-disclosure][data-morph="chevron"]
+  > span,
+button:is([data-state="open"], [aria-expanded="true"])
+  > span
+  > .root[data-disclosure][data-morph="chevron"]
+  > span,
+.root[data-morph="chevron"][data-active="true"] > span {
+  transform: rotate(var(--turn));
+}
+.root[data-morph="heart"] svg {
+  fill: currentColor;
+  fill-opacity: 0;
+}
+.root[data-morph="heart"][data-active="true"] svg {
+  fill-opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root > span,
+  .root:is([data-morph="menu"], [data-morph="plus"]) path,
+  .root[data-morph="heart"] svg {
+    transition:
+      transform var(--speed) var(--nook-snappy),
+      opacity var(--speed) var(--nook-snappy),
+      fill-opacity var(--speed) var(--nook-snappy);
+  }
+  .root[data-active="true"][data-morph="copy"] > span:last-child {
+    animation: check var(--nook-confirm);
+  }
+}
+@keyframes check {
+  from {
+    scale: 0.68;
+  }
+  to {
+    scale: 1;
+  }
+}

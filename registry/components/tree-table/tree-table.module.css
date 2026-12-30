@@ -1,0 +1,113 @@
+.frame {
+  width: min(100%, var(--nook-tree-table-width, 442px));
+  padding: 4px;
+  font: var(--nook-label);
+  font-size: var(--fs);
+  font-weight: 420;
+  font-variant-numeric: tabular-nums;
+}
+.scroll {
+  overflow: auto;
+  --smooth-clip-radius: 7px;
+  overscroll-behavior: contain;
+}
+.grid {
+  min-width: min-content;
+}
+.row,
+.head {
+  display: grid;
+  align-items: center;
+  min-height: var(--h);
+  position: relative;
+  isolation: isolate;
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+}
+.row > div,
+.head > div {
+  min-width: 0;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+.row > div:first-of-type:not(.check),
+.check + div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.row > .check,
+.head > .check {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.head {
+  font: var(--nook-caption);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--nook-surface);
+  z-index: 1;
+  color: var(--nook-muted);
+  border-bottom: 1px solid var(--nook-border);
+}
+.head > [aria-sort] {
+  color: var(--nook-highlight);
+}
+.head > [aria-sort],
+.row > [data-sorted] {
+  align-self: stretch;
+  align-content: center;
+  background-image: linear-gradient(
+    var(--nook-highlight-soft),
+    var(--nook-highlight-soft)
+  );
+}
+.head button {
+  padding: 2px 3px;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+  margin-inline: -3px;
+}
+.head button > :is(svg:not([data-smooth]), [data-morph]) {
+  flex: none;
+}
+.frame[data-variant="striped"] [role="presentation"]:nth-child(odd) .row {
+  --smooth-fill: var(--nook-canvas);
+}
+.row[aria-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.frame .row:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+  border-radius: 6px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(6px);
+}
+.frame
+  .grid
+  .row:is(:hover, [aria-selected="true"]):not([aria-disabled="true"]) {
+  --smooth-fill: var(--nook-tint);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .head button > :is(svg:not([data-smooth]), [data-morph]) {
+    animation: sort 220ms var(--nook-snappy);
+  }
+  .row {
+    transition: scale var(--nook-button-return);
+  }
+  .row:not([aria-disabled="true"]):active {
+    scale: var(--nook-button-scale);
+    transition-duration: 0ms;
+  }
+}
+@keyframes sort {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}

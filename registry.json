@@ -1,0 +1,4112 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nookui",
+  "homepage": "https://github.com/GrecuAlexandru/nookui",
+  "items": [
+    {
+      "name": "foundation",
+      "title": "Foundations",
+      "description": "Shared theme tokens, motion presets and Smooth geometry.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/foundation/tokens.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/tokens.css"
+        },
+        {
+          "path": "registry/foundation/icon-morph.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/icon-morph.tsx"
+        },
+        {
+          "path": "registry/foundation/icon-morph.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/icon-morph.module.css"
+        },
+        {
+          "path": "registry/foundation/syntax.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/syntax.ts"
+        },
+        {
+          "path": "registry/foundation/diff-preview.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/diff-preview.tsx"
+        },
+        {
+          "path": "registry/foundation/diff-preview.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/diff-preview.module.css"
+        },
+        {
+          "path": "registry/foundation/syntax.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/syntax.module.css"
+        },
+        {
+          "path": "registry/foundation/kinetic.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/kinetic.ts"
+        },
+        {
+          "path": "registry/foundation/kinetic.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/kinetic.module.css"
+        },
+        {
+          "path": "registry/foundation/use-text-width.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/use-text-width.ts"
+        },
+        {
+          "path": "registry/foundation/content.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/content.tsx"
+        },
+        {
+          "path": "registry/foundation/content.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/content.module.css"
+        },
+        {
+          "path": "registry/foundation/chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/chart.tsx"
+        },
+        {
+          "path": "registry/foundation/chart-geometry.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/chart-geometry.ts"
+        },
+        {
+          "path": "registry/foundation/chart.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/chart.module.css"
+        },
+        {
+          "path": "registry/foundation/chart-series.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/chart-series.tsx"
+        },
+        {
+          "path": "registry/foundation/workflow.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/workflow.module.css"
+        },
+        {
+          "path": "registry/foundation/editing.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/editing.module.css"
+        },
+        {
+          "path": "registry/foundation/suggestions.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/suggestions.tsx"
+        },
+        {
+          "path": "registry/foundation/suggestions.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/suggestions.module.css"
+        },
+        {
+          "path": "registry/foundation/action.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/action.module.css"
+        },
+        {
+          "path": "registry/foundation/action-label.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/action-label.tsx"
+        },
+        {
+          "path": "registry/foundation/keycap.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/keycap.tsx"
+        },
+        {
+          "path": "registry/foundation/keycap.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/keycap.module.css"
+        },
+        {
+          "path": "registry/foundation/selection-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/selection-menu.tsx"
+        },
+        {
+          "path": "registry/foundation/selection-menu.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/selection-menu.module.css"
+        },
+        {
+          "path": "registry/foundation/use-task.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/use-task.ts"
+        },
+        {
+          "path": "registry/foundation/use-hold.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/use-hold.ts"
+        },
+        {
+          "path": "registry/foundation/feedback.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/feedback.tsx"
+        },
+        {
+          "path": "registry/foundation/feedback.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/feedback.module.css"
+        },
+        {
+          "path": "registry/foundation/motion.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/motion.ts"
+        },
+        {
+          "path": "registry/foundation/use-progress.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/use-progress.ts"
+        },
+        {
+          "path": "registry/foundation/rolling-value.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/rolling-value.tsx"
+        },
+        {
+          "path": "registry/foundation/rolling-value.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/rolling-value.module.css"
+        },
+        {
+          "path": "registry/foundation/rail.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/rail.module.css"
+        },
+        {
+          "path": "registry/foundation/surface.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/surface.module.css"
+        },
+        {
+          "path": "registry/foundation/use-control.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/use-control.ts"
+        },
+        {
+          "path": "registry/foundation/overlay.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/overlay.module.css"
+        },
+        {
+          "path": "registry/foundation/dialog.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/dialog.module.css"
+        },
+        {
+          "path": "registry/foundation/date-field.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/date-field.module.css"
+        },
+        {
+          "path": "registry/foundation/menu-motion.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/menu-motion.module.css"
+        },
+        {
+          "path": "registry/foundation/menu-motion.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/menu-motion.tsx"
+        },
+        {
+          "path": "registry/foundation/scroll-edges.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/scroll-edges.ts"
+        },
+        {
+          "path": "registry/foundation/smooth.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/smooth.ts"
+        },
+        {
+          "path": "registry/foundation/smooth.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/smooth.module.css"
+        },
+        {
+          "path": "registry/foundation/smooth-face.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/smooth-face.tsx"
+        },
+        {
+          "path": "registry/foundation/slider-overlay.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/slider-overlay.tsx"
+        },
+        {
+          "path": "registry/foundation/slider-overlay.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/slider-overlay.module.css"
+        },
+        {
+          "path": "registry/foundation/field.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/field.module.css"
+        },
+        {
+          "path": "registry/foundation/field.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/field.ts"
+        },
+        {
+          "path": "registry/foundation/fit-width.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/fit-width.ts"
+        },
+        {
+          "path": "registry/foundation/choice.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/choice.module.css"
+        },
+        {
+          "path": "registry/foundation/choice.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/choice.tsx"
+        },
+        {
+          "path": "registry/foundation/check-mark.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/check-mark.tsx"
+        },
+        {
+          "path": "registry/foundation/check-mark.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/foundation/check-mark.module.css"
+        }
+      ],
+      "type": "registry:item"
+    },
+    {
+      "name": "orb-avatar",
+      "title": "Orb Avatar",
+      "description": "Identify people with colored glass orbs and optional activity icons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/orb-avatar/orb-avatar-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/orb-avatar/orb-avatar-astra.tsx"
+        },
+        {
+          "path": "registry/primitives/orb-avatar/orb-avatar.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/orb-avatar/orb-avatar.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "spacing-editor",
+      "title": "Spacing Editor",
+      "description": "Adjust the spacing on each side and see the CSS shorthand.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/components/spacing-editor/spacing-editor-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/spacing-editor/spacing-editor-astra.tsx"
+        },
+        {
+          "path": "registry/components/spacing-editor/spacing-editor.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/spacing-editor/spacing-editor.module.css"
+        },
+        {
+          "path": "registry/components/spacing-editor/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/spacing-editor/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "threshold-scale",
+      "title": "Threshold Scale",
+      "description": "Set warning and critical levels and see where a percentage falls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/threshold-scale/threshold-scale-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/threshold-scale/threshold-scale-astra.tsx"
+        },
+        {
+          "path": "registry/components/threshold-scale/threshold-scale.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/threshold-scale/threshold-scale.module.css"
+        },
+        {
+          "path": "registry/components/threshold-scale/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/threshold-scale/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "transfer-list",
+      "title": "Transfer List",
+      "description": "Move selected items between two searchable lists.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/checkbox",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/transfer-list/transfer-list-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/transfer-list/transfer-list-astra.tsx"
+        },
+        {
+          "path": "registry/components/transfer-list/transfer-list.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/transfer-list/transfer-list.module.css"
+        },
+        {
+          "path": "registry/components/transfer-list/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/transfer-list/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "change-review",
+      "title": "Change Review",
+      "description": "Compare each field with its original value and keep or revert the edit.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/checkbox",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/change-review/change-review-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/change-review/change-review-astra.tsx"
+        },
+        {
+          "path": "registry/components/change-review/change-review.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/change-review/change-review.module.css"
+        },
+        {
+          "path": "registry/components/change-review/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/change-review/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "priority-matrix",
+      "title": "Priority Matrix",
+      "description": "Rate an option by placing it on an impact and effort grid.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/priority-matrix/priority-matrix-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/priority-matrix/priority-matrix-astra.tsx"
+        },
+        {
+          "path": "registry/components/priority-matrix/priority-matrix.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/priority-matrix/priority-matrix.module.css"
+        },
+        {
+          "path": "registry/components/priority-matrix/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/priority-matrix/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "week-pattern",
+      "title": "Week Pattern",
+      "description": "Set a repeating two-week schedule and preview it on actual dates.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/week-pattern/week-pattern-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/week-pattern/week-pattern-astra.tsx"
+        },
+        {
+          "path": "registry/components/week-pattern/week-pattern.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/week-pattern/week-pattern.module.css"
+        },
+        {
+          "path": "registry/components/week-pattern/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/week-pattern/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "page-range",
+      "title": "Page Range",
+      "description": "Check page selections like 1, 3–5 against the document length.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/page-range/page-range-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/page-range/page-range-astra.tsx"
+        },
+        {
+          "path": "registry/components/page-range/page-range.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/page-range/page-range.module.css"
+        },
+        {
+          "path": "registry/components/page-range/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/page-range/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "focal-point",
+      "title": "Focal Point",
+      "description": "Mark the subject of a photo and preview how different crops frame it.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/focal-point/focal-point-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/focal-point/focal-point-astra.tsx"
+        },
+        {
+          "path": "registry/components/focal-point/focal-point.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/focal-point/focal-point.module.css"
+        },
+        {
+          "path": "registry/components/focal-point/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/focal-point/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "quiet-hours",
+      "title": "Quiet Hours",
+      "description": "Drag the start and end of a daily quiet period, even across midnight.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "@internationalized/date"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/time-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/components/quiet-hours/quiet-hours-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/quiet-hours/quiet-hours-astra.tsx"
+        },
+        {
+          "path": "registry/components/quiet-hours/quiet-hours-astra.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/quiet-hours/quiet-hours-astra.module.css"
+        },
+        {
+          "path": "registry/components/quiet-hours/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/quiet-hours/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dimension-input",
+      "title": "Dimension Input",
+      "description": "Set width and height separately or lock the aspect ratio.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/number-input",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/dimension-input/dimension-input-astra.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/dimension-input/dimension-input-astra.tsx"
+        },
+        {
+          "path": "registry/components/dimension-input/dimension-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/dimension-input/dimension-input.module.css"
+        },
+        {
+          "path": "registry/components/dimension-input/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/dimension-input/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Trigger an action and keep the button’s width while loading.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/button/button.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/button/button.tsx"
+        },
+        {
+          "path": "registry/primitives/button/button.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/button/button.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "title": "Text input",
+      "description": "Enter a single line of text, such as a name, email or URL.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/input/input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/input/input.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Write multiple lines in a field that can grow and count characters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/textarea/textarea.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/textarea/textarea.tsx"
+        },
+        {
+          "path": "registry/primitives/textarea/textarea.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/textarea/textarea.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Mark an option as checked, unchecked or partially selected.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/checkbox/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/checkbox/checkbox.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "Turn a setting on or off with a labeled toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/switch/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/switch/switch.tsx"
+        },
+        {
+          "path": "registry/primitives/switch/switch.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/switch/switch.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio group",
+      "description": "Choose one option from a group of native radio buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/radio-group/radio-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/radio-group/radio-group.tsx"
+        },
+        {
+          "path": "registry/primitives/radio-group/radio-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/radio-group/radio-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "Choose one or more options from a dropdown with optional search.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/select/select.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/select/select.tsx"
+        },
+        {
+          "path": "registry/primitives/select/select.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/select/select.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "segmented-control",
+      "title": "Segmented Control",
+      "description": "Choose one or more options from a strip of connected controls.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/segmented-control/segmented-control.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/segmented-control/segmented-control.tsx"
+        },
+        {
+          "path": "registry/primitives/segmented-control/segmented-control.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/segmented-control/segmented-control.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Drag one handle to set a value or two to select a range.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/slider/slider.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/slider/slider.tsx"
+        },
+        {
+          "path": "registry/primitives/slider/slider.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/slider/slider.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Switch between related panels using horizontal or vertical tabs.",
+      "dependencies": [
+        "radix-ui",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/tabs/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tabs/tabs.tsx"
+        },
+        {
+          "path": "registry/primitives/tabs/tabs.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tabs/tabs.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "Label a status, show a count or add a removable tag.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/badge/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/badge/badge.tsx"
+        },
+        {
+          "path": "registry/primitives/badge/badge.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/badge/badge.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "Show a profile image with fallback initials and a presence indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/avatar/avatar.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/avatar/avatar.tsx"
+        },
+        {
+          "path": "registry/primitives/avatar/avatar.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/avatar/avatar.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Explain a control on hover or focus with an optional shortcut hint.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/tooltip/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tooltip/tooltip.tsx"
+        },
+        {
+          "path": "registry/primitives/tooltip/hints.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tooltip/hints.ts"
+        },
+        {
+          "path": "registry/primitives/tooltip/tooltip.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tooltip/tooltip.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "description": "Open a menu of actions with submenus and checkable options.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/dropdown-menu/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/primitives/dropdown-menu/dropdown-menu.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/dropdown-menu/dropdown-menu.module.css"
+        },
+        {
+          "path": "registry/primitives/dropdown-menu/reaction-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/dropdown-menu/reaction-picker.tsx"
+        },
+        {
+          "path": "registry/primitives/dropdown-menu/reaction-picker.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/dropdown-menu/reaction-picker.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Type to narrow grouped suggestions and choose one match.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/combobox/combobox.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/combobox/combobox.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "multi-select",
+      "title": "Multi-select",
+      "description": "Search a list and add or remove multiple choices.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/multi-select/multi-select.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/multi-select/multi-select.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "number-input",
+      "title": "Number Input",
+      "description": "Type a number or step through values within a set range.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/number-input/number-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/number-input/number-input.tsx"
+        },
+        {
+          "path": "registry/primitives/number-input/number-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/number-input/number-input.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "otp-input",
+      "title": "OTP Input",
+      "description": "Type, paste or autofill a one-time code in grouped or masked cells.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/otp-input/otp-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/otp-input/otp-input.tsx"
+        },
+        {
+          "path": "registry/primitives/otp-input/otp-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/otp-input/otp-input.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "password-input",
+      "title": "Password Input",
+      "description": "Enter a password and toggle whether the characters are visible.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/password-input/password-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/password-input/password-input.tsx"
+        },
+        {
+          "path": "registry/components/password-input/password-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/password-input/password-input.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "search-input",
+      "title": "Search Input",
+      "description": "Enter or clear a query in a field with a loading indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/spinner",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/search-input/search-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/search-input/search-input.tsx"
+        },
+        {
+          "path": "registry/components/search-input/search-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/search-input/search-input.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tag-input",
+      "title": "Tag Input",
+      "description": "Type or paste tags, edit them in place and remove individual entries.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/components/tag-input/tag-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/tag-input/tag-input.tsx"
+        },
+        {
+          "path": "registry/components/tag-input/tag-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/tag-input/tag-input.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "file-upload",
+      "title": "File Upload",
+      "description": "Choose or drop local files and check them before upload.",
+      "dependencies": [
+        "motion",
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/file-upload/file-upload.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/file-upload/file-upload.tsx"
+        },
+        {
+          "path": "registry/primitives/file-upload/file-upload.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/file-upload/file-upload.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "description": "Pick one date from a month grid that marks unavailable days.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "@internationalized/date",
+        "react-aria-components",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/calendar/calendar.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/calendar/calendar.tsx"
+        },
+        {
+          "path": "registry/primitives/calendar/picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/calendar/picker.tsx"
+        },
+        {
+          "path": "registry/primitives/calendar/calendar.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/calendar/calendar.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "description": "Type a date or choose one from a pop-up calendar.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/calendar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/date-picker/date-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/date-picker/date-picker.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "date-range-picker",
+      "title": "Date Range Picker",
+      "description": "Check the day count before applying a calendar range.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/calendar",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/date-range-picker/date-range-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/date-range-picker/date-range-picker.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "time-picker",
+      "title": "Time Picker",
+      "description": "Type a time or choose from a list at regular intervals.",
+      "dependencies": [
+        "@internationalized/date",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/time-picker/time-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/time-picker/time-picker.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "Open a modal for a task and return focus to its trigger on close.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/dialog/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/dialog/dialog.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "Ask for confirmation in a modal that puts focus on Cancel first.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/alert-dialog/alert-dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/alert-dialog/alert-dialog.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Open a panel of controls that stays anchored to its trigger.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/popover/popover.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/popover/popover.tsx"
+        },
+        {
+          "path": "registry/primitives/popover/popover.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/popover/popover.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "Slide a panel in from any edge to show details or actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/components/drawer/drawer.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/drawer/drawer.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "description": "Right-click or long-press an item to see actions for it.",
+      "dependencies": [
+        "radix-ui",
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/context-menu/context-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/context-menu/context-menu.tsx"
+        },
+        {
+          "path": "registry/primitives/context-menu/context-menu.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/context-menu/context-menu.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "description": "Find an action by typing its name or browsing command groups.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/dialog",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/command-menu/command-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/command-menu/command-menu.tsx"
+        },
+        {
+          "path": "registry/components/command-menu/command-menu.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/command-menu/command-menu.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Show a brief notification with an optional action and swipe to dismiss.",
+      "dependencies": [
+        "radix-ui",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/toast/toast.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/toast/toast.tsx"
+        },
+        {
+          "path": "registry/primitives/toast/toast.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/toast/toast.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Show a status or error message beside the content it affects.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/alert/alert.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/alert/alert.tsx"
+        },
+        {
+          "path": "registry/primitives/alert/alert.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/alert/alert.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "animated-counter",
+      "title": "Animated Counter",
+      "description": "Roll digits up or down as a formatted number changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/animated-counter/animated-counter.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/animated-counter/animated-counter.tsx"
+        },
+        {
+          "path": "registry/primitives/animated-counter/animated-counter.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/animated-counter/animated-counter.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "Show task progress in a bar, even when the total is unknown.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/progress/progress.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/progress/progress.tsx"
+        },
+        {
+          "path": "registry/primitives/progress/progress.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/progress/progress.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "circular-progress",
+      "title": "Circular Progress",
+      "description": "Show completion as a ring that can spin while the total is unknown.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/circular-progress/circular-progress.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/circular-progress/circular-progress.tsx"
+        },
+        {
+          "path": "registry/primitives/circular-progress/circular-progress.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/circular-progress/circular-progress.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "Indicate loading with a rotating ring, bouncing dots or moving bars.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/spinner/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/spinner/spinner.tsx"
+        },
+        {
+          "path": "registry/primitives/spinner/spinner.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/spinner/spinner.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Reserve space for text, images or blocks while content loads.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/skeleton/skeleton.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/skeleton/skeleton.tsx"
+        },
+        {
+          "path": "registry/primitives/skeleton/skeleton.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/skeleton/skeleton.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "breadcrumbs",
+      "title": "Breadcrumbs",
+      "description": "Show the path to the current page with links back to each level.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/breadcrumbs/breadcrumbs.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/breadcrumbs/breadcrumbs.tsx"
+        },
+        {
+          "path": "registry/primitives/breadcrumbs/breadcrumbs.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/breadcrumbs/breadcrumbs.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Move between nearby pages or jump to the first or last page.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/pagination/pagination.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/pagination/pagination.tsx"
+        },
+        {
+          "path": "registry/primitives/pagination/pagination.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/pagination/pagination.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "description": "Move through steps and spot errors or unfinished tasks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/stepper/stepper.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/stepper/stepper.tsx"
+        },
+        {
+          "path": "registry/primitives/stepper/stepper.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/stepper/stepper.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "description": "Group links in flyout menus and highlight the current page.",
+      "dependencies": [
+        "radix-ui",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/navigation-menu/navigation-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/navigation-menu/navigation-menu.tsx"
+        },
+        {
+          "path": "registry/primitives/navigation-menu/navigation-menu.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/navigation-menu/navigation-menu.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "Group navigation links in a sidebar that collapses to icons.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/sidebar/sidebar.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/sidebar/sidebar.tsx"
+        },
+        {
+          "path": "registry/primitives/sidebar/sidebar.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/sidebar/sidebar.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Expand one section at a time or keep several open for comparison.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/accordion/accordion.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/accordion/accordion.tsx"
+        },
+        {
+          "path": "registry/primitives/accordion/accordion.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/accordion/accordion.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "description": "Show or hide a single section with a custom trigger.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/collapsible/collapsible.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/collapsible/collapsible.tsx"
+        },
+        {
+          "path": "registry/primitives/collapsible/collapsible.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/collapsible/collapsible.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "Organize related content in a panel with optional media and actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/card/card.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/card/card.tsx"
+        },
+        {
+          "path": "registry/primitives/card/card.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/card/card.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "description": "Divide content with a horizontal or vertical line and an optional label.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/separator/separator.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/separator/separator.tsx"
+        },
+        {
+          "path": "registry/primitives/separator/separator.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/separator/separator.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "Sort columns and select rows in a table with sticky headers.",
+      "dependencies": [
+        "motion",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/table/table.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/table/table.tsx"
+        },
+        {
+          "path": "registry/primitives/table/table.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/table/table.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "empty-state",
+      "title": "Empty State",
+      "description": "Explain why a view is empty and offer a next step.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/empty-state/empty-state.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/empty-state/empty-state.tsx"
+        },
+        {
+          "path": "registry/primitives/empty-state/empty-state.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/empty-state/empty-state.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "description": "Scroll a bounded region horizontally or vertically with custom scrollbars.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/scroll-area/scroll-area.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/scroll-area/scroll-area.tsx"
+        },
+        {
+          "path": "registry/primitives/scroll-area/scroll-area.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/scroll-area/scroll-area.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "copy-button",
+      "title": "Copy Button",
+      "description": "Copy text to the clipboard and offer a retry if copying fails.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/icon-morph"
+      ],
+      "files": [
+        {
+          "path": "registry/components/copy-button/copy-button.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/copy-button/copy-button.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "description": "Group actions and tuck extra buttons into an overflow menu.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/dropdown-menu",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/button-group/button-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/button-group/button-group.tsx"
+        },
+        {
+          "path": "registry/components/button-group/button-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/button-group/button-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "split-button",
+      "title": "Split Button",
+      "description": "Put a primary action beside a separate menu of alternatives.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/dropdown-menu",
+        "GrecuAlexandru/nookui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/split-button/split-button.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/split-button/split-button.tsx"
+        },
+        {
+          "path": "registry/components/split-button/split-button.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/split-button/split-button.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "action-button",
+      "title": "Action Button",
+      "description": "Show when an action is pending, succeeds or needs a retry.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/action-button/action-button.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/action-button/action-button.tsx"
+        },
+        {
+          "path": "registry/components/action-button/action-button.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/action-button/action-button.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "action-swap",
+      "title": "Action Swap",
+      "description": "Cycle a button through actions such as Play and Pause.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/action-swap/action-swap.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/action-swap/action-swap.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "floating-button-group",
+      "title": "Floating Button Group",
+      "description": "Keep related actions and shortcut hints together in a floating toolbar.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/floating-button-group/floating-button-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/floating-button-group/floating-button-group.tsx"
+        },
+        {
+          "path": "registry/components/floating-button-group/floating-button-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/floating-button-group/floating-button-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "hold-to-confirm",
+      "title": "Hold to Confirm",
+      "description": "Hold to confirm an action or release early to cancel.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/hold-to-confirm/hold-to-confirm.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/hold-to-confirm/hold-to-confirm.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "confirm-morph",
+      "title": "Confirm Morph",
+      "description": "Expand a button into an inline confirmation with optional undo.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/confirm-morph/confirm-morph.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/confirm-morph/confirm-morph.tsx"
+        },
+        {
+          "path": "registry/components/confirm-morph/confirm-morph.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/confirm-morph/confirm-morph.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "description": "Turn one or more related actions on or off in a button group.",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/toggle-group/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/toggle-group/toggle-group.tsx"
+        },
+        {
+          "path": "registry/primitives/toggle-group/toggle-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/toggle-group/toggle-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "chip-group",
+      "title": "Chip Group",
+      "description": "Toggle filters in a row of chips that wraps or hides extra options.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/chip-group/chip-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/chip-group/chip-group.tsx"
+        },
+        {
+          "path": "registry/components/chip-group/chip-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/chip-group/chip-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "radio-cards",
+      "title": "Radio Cards",
+      "description": "Compare options such as pricing plans and select one card.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/radio-cards/radio-cards.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/radio-cards/radio-cards.tsx"
+        },
+        {
+          "path": "registry/components/radio-cards/radio-cards.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/radio-cards/radio-cards.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar-group",
+      "title": "Avatar Group",
+      "description": "Stack profile photos and open a list of the remaining people.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/avatar",
+        "GrecuAlexandru/nookui/popover",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/avatar-group/avatar-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/avatar-group/avatar-group.tsx"
+        },
+        {
+          "path": "registry/components/avatar-group/avatar-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/avatar-group/avatar-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "status-dot",
+      "title": "Status Dot",
+      "description": "Pair a colored indicator with a label to show availability.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/status-dot/status-dot.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/status-dot/status-dot.tsx"
+        },
+        {
+          "path": "registry/primitives/status-dot/status-dot.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/status-dot/status-dot.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "theme-switch",
+      "title": "Theme Switch",
+      "description": "Choose a light or dark theme with an animated toggle.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/theme-switch/theme-switch.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/theme-switch/theme-switch.tsx"
+        },
+        {
+          "path": "registry/components/theme-switch/theme-switch.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/theme-switch/theme-switch.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "billing-toggle",
+      "title": "Billing Toggle",
+      "description": "Switch billing periods to compare prices and savings.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/segmented-control",
+        "GrecuAlexandru/nookui/animated-counter"
+      ],
+      "files": [
+        {
+          "path": "registry/components/billing-toggle/billing-toggle.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/billing-toggle/billing-toggle.tsx"
+        },
+        {
+          "path": "registry/components/billing-toggle/billing-toggle.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/billing-toggle/billing-toggle.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "reactions",
+      "title": "Reactions",
+      "description": "Add an emoji or toggle your reaction to update the count.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/tooltip",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/dropdown-menu",
+        "GrecuAlexandru/nookui/animated-counter"
+      ],
+      "files": [
+        {
+          "path": "registry/components/reactions/reactions.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/reactions/reactions.tsx"
+        },
+        {
+          "path": "registry/components/reactions/reactions.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/reactions/reactions.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "rating",
+      "title": "Rating",
+      "description": "Preview and select a rating in whole or fractional steps.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/rating/rating.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/rating/rating.tsx"
+        },
+        {
+          "path": "registry/primitives/rating/rating.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/rating/rating.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "form-field",
+      "title": "Form Field",
+      "description": "Connect a field to its label, help text, character count and errors.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/form-field/form-field.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/form-field/form-field.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "inline-edit",
+      "title": "Inline Edit",
+      "description": "Edit text in place and show validation or save errors beside it.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/inline-edit/inline-edit.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/inline-edit/inline-edit.module.css"
+        },
+        {
+          "path": "registry/components/inline-edit/inline-edit.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/inline-edit/inline-edit.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "password-strength",
+      "title": "Password Strength",
+      "description": "Show which password rules are met and update a strength meter.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/icon-morph"
+      ],
+      "files": [
+        {
+          "path": "registry/components/password-strength/password-strength.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/password-strength/password-strength.module.css"
+        },
+        {
+          "path": "registry/components/password-strength/password-strength.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/password-strength/password-strength.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "phone-input",
+      "title": "Phone Input",
+      "description": "Choose a country and format the phone number as you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/morph-select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/phone-input/phone-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/phone-input/phone-input.module.css"
+        },
+        {
+          "path": "registry/components/phone-input/phone-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/phone-input/phone-input.tsx"
+        },
+        {
+          "path": "registry/components/phone-input/phone.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/phone-input/phone.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "money-input",
+      "title": "Money Input",
+      "description": "Enter an amount in local number format and choose its currency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/morph-select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/money-input/money-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/money-input/money-input.module.css"
+        },
+        {
+          "path": "registry/components/money-input/money-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/money-input/money-input.tsx"
+        },
+        {
+          "path": "registry/components/money-input/money.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/money-input/money.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "mention-input",
+      "title": "Mention Input",
+      "description": "Suggest people and channels as you type and track mentions in the text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/textarea",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/mention-input/mention-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/mention-input/mention-input.module.css"
+        },
+        {
+          "path": "registry/components/mention-input/mention-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/mention-input/mention-input.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "expanding-search",
+      "title": "Expanding Search",
+      "description": "Expand a search field to browse recent items and filter results.",
+      "dependencies": [
+        "motion",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/expanding-search/expanding-search.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/expanding-search/expanding-search.module.css"
+        },
+        {
+          "path": "registry/components/expanding-search/expanding-search.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/expanding-search/expanding-search.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "morph-select",
+      "title": "Morph Select",
+      "description": "Expand the current choice into a searchable list of alternatives.",
+      "dependencies": [
+        "radix-ui",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/morph-select/morph-select.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/morph-select/morph-select.module.css"
+        },
+        {
+          "path": "registry/primitives/morph-select/morph-select.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/morph-select/morph-select.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "color-picker",
+      "title": "Color Picker",
+      "description": "Choose a color, adjust opacity and keep swatches for reuse.",
+      "dependencies": [
+        "react-aria-components",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/tooltip",
+        "GrecuAlexandru/nookui/popover",
+        "GrecuAlexandru/nookui/slider",
+        "GrecuAlexandru/nookui/morph-select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/color-picker/color-picker.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/color-picker/color-picker.module.css"
+        },
+        {
+          "path": "registry/components/color-picker/color-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/color-picker/color-picker.tsx"
+        },
+        {
+          "path": "registry/components/color-picker/formats.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/color-picker/formats.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "shortcut-recorder",
+      "title": "Shortcut Recorder",
+      "description": "Record a keyboard shortcut and flag conflicts with existing bindings.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/components/shortcut-recorder/shortcut-recorder.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/shortcut-recorder/shortcut-recorder.module.css"
+        },
+        {
+          "path": "registry/components/shortcut-recorder/shortcut-recorder.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/shortcut-recorder/shortcut-recorder.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "signature-pad",
+      "title": "Signature Pad",
+      "description": "Draw a signature, undo strokes and export it as SVG or PNG.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/signature-pad/ink.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/signature-pad/ink.ts"
+        },
+        {
+          "path": "registry/components/signature-pad/signature-pad.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/signature-pad/signature-pad.module.css"
+        },
+        {
+          "path": "registry/components/signature-pad/signature-pad.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/signature-pad/signature-pad.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "scrub-input",
+      "title": "Scrub Input",
+      "description": "Drag to adjust a value or type a number or expression with units.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/morph-select",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/scrub-input/math.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/scrub-input/math.ts"
+        },
+        {
+          "path": "registry/components/scrub-input/scrub-input.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/scrub-input/scrub-input.module.css"
+        },
+        {
+          "path": "registry/components/scrub-input/scrub-input.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/scrub-input/scrub-input.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "elastic-slider",
+      "title": "Elastic Slider",
+      "description": "Adjust a value on a track that stretches at either limit.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/slider",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/elastic-slider/elastic-slider.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/elastic-slider/elastic-slider.module.css"
+        },
+        {
+          "path": "registry/components/elastic-slider/elastic-slider.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/elastic-slider/elastic-slider.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "ruler-slider",
+      "title": "Ruler Slider",
+      "description": "Slide a graduated scale under a fixed marker to pick a precise value.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/ruler-slider/ruler-slider.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/ruler-slider/ruler-slider.module.css"
+        },
+        {
+          "path": "registry/primitives/ruler-slider/ruler-slider.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/ruler-slider/ruler-slider.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "range-histogram-slider",
+      "title": "Range Histogram Slider",
+      "description": "Set a range over a histogram and see how many values fall inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/range-histogram-slider/bins.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/range-histogram-slider/bins.ts"
+        },
+        {
+          "path": "registry/components/range-histogram-slider/range-histogram-slider.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/range-histogram-slider/range-histogram-slider.module.css"
+        },
+        {
+          "path": "registry/components/range-histogram-slider/range-histogram-slider.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/range-histogram-slider/range-histogram-slider.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "rich-text-editor",
+      "title": "Rich Text Editor",
+      "description": "Format text and get HTML, Markdown and plain text.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/form-field",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/kbd",
+        "GrecuAlexandru/nookui/dropdown-menu",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/rich-text-editor/format.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/rich-text-editor/format.ts"
+        },
+        {
+          "path": "registry/components/rich-text-editor/rich-text-editor.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/rich-text-editor/rich-text-editor.module.css"
+        },
+        {
+          "path": "registry/components/rich-text-editor/rich-text-editor.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/rich-text-editor/rich-text-editor.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "bottom-sheet",
+      "title": "Bottom Sheet",
+      "description": "Drag a bottom panel between preset heights or use the arrow keys.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/tooltip",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/components/bottom-sheet/bottom-sheet.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/bottom-sheet/bottom-sheet.tsx"
+        },
+        {
+          "path": "registry/components/bottom-sheet/bottom-sheet.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/bottom-sheet/bottom-sheet.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "description": "Preview details on hover or focus and pin them with a click or tap.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/hover-card/hover-card.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/hover-card/hover-card.tsx"
+        },
+        {
+          "path": "registry/components/hover-card/hover-card.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/hover-card/hover-card.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "user-menu",
+      "title": "User Menu",
+      "description": "Switch accounts, update your status and choose a theme from one menu.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/avatar",
+        "GrecuAlexandru/nookui/dropdown-menu",
+        "GrecuAlexandru/nookui/status-dot",
+        "GrecuAlexandru/nookui/icon-morph"
+      ],
+      "files": [
+        {
+          "path": "registry/components/user-menu/user-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/user-menu/user-menu.tsx"
+        },
+        {
+          "path": "registry/components/user-menu/user-menu.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/user-menu/user-menu.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toast-stack",
+      "title": "Toast Stack",
+      "description": "Queue notifications in a stack that expands for individual actions.",
+      "dependencies": [
+        "radix-ui",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/toast-stack/toast-stack.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/toast-stack/toast-stack.tsx"
+        },
+        {
+          "path": "registry/components/toast-stack/toast-stack.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/toast-stack/toast-stack.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "notification-center",
+      "title": "Notification Center",
+      "description": "Filter an inbox by unread messages and dismiss items as you go.",
+      "dependencies": [
+        "motion",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/popover",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/segmented-control",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/avatar",
+        "GrecuAlexandru/nookui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/notification-center/notification-center.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/notification-center/notification-center.tsx"
+        },
+        {
+          "path": "registry/components/notification-center/notification-center.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/notification-center/notification-center.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "announcement-bar",
+      "title": "Announcement Bar",
+      "description": "Rotate notices in a banner that readers can pause or dismiss.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/announcement-bar/announcement-bar.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/announcement-bar/announcement-bar.tsx"
+        },
+        {
+          "path": "registry/components/announcement-bar/announcement-bar.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/announcement-bar/announcement-bar.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "cookie-consent",
+      "title": "Cookie Consent",
+      "description": "Review cookie categories and choose which optional ones to allow.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/cookie-consent/cookie-consent.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/cookie-consent/cookie-consent.tsx"
+        },
+        {
+          "path": "registry/components/cookie-consent/cookie-consent.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/cookie-consent/cookie-consent.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "onboarding-checklist",
+      "title": "Onboarding Checklist",
+      "description": "Show setup tasks, track completions and open the next action.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/checkbox",
+        "GrecuAlexandru/nookui/progress",
+        "GrecuAlexandru/nookui/circular-progress"
+      ],
+      "files": [
+        {
+          "path": "registry/components/onboarding-checklist/onboarding-checklist.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/onboarding-checklist/onboarding-checklist.tsx"
+        },
+        {
+          "path": "registry/components/onboarding-checklist/onboarding-checklist.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/onboarding-checklist/onboarding-checklist.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "swipe-actions",
+      "title": "Swipe Actions",
+      "description": "Swipe a row to reveal actions or choose them from a menu.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/swipe-actions/swipe-actions.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/swipe-actions/swipe-actions.tsx"
+        },
+        {
+          "path": "registry/components/swipe-actions/swipe-actions.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/swipe-actions/swipe-actions.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "filter-toolbar",
+      "title": "Filter Toolbar",
+      "description": "Search filter groups and remove active filters one chip at a time.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/popover",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/checkbox",
+        "GrecuAlexandru/nookui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/filter-toolbar/filter-toolbar.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/filter-toolbar/filter-toolbar.tsx"
+        },
+        {
+          "path": "registry/components/filter-toolbar/filter-toolbar.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/filter-toolbar/filter-toolbar.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "reorderable-list",
+      "title": "Reorderable List",
+      "description": "Drag rows or use the keyboard to reorder a list around fixed items.",
+      "dependencies": [
+        "motion",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/reorderable-list/reorderable-list.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/reorderable-list/reorderable-list.tsx"
+        },
+        {
+          "path": "registry/components/reorderable-list/reorderable-list.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/reorderable-list/reorderable-list.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "resizable-panels",
+      "title": "Resizable Panels",
+      "description": "Drag a divider or use the keyboard to resize and collapse panes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/resizable-panels/resizable-panels.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/resizable-panels/resizable-panels.tsx"
+        },
+        {
+          "path": "registry/components/resizable-panels/resizable-panels.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/resizable-panels/resizable-panels.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "description": "Highlight syntax and key lines, then copy the full source.",
+      "dependencies": [
+        "lowlight",
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/code-block/code-block.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/blocks/code-block/code-block.tsx"
+        },
+        {
+          "path": "registry/blocks/code-block/code-block.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/blocks/code-block/code-block.module.css"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "json-viewer",
+      "title": "JSON Viewer",
+      "description": "Search nested JSON and copy a value or its path.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/tooltip",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/tree-view",
+        "GrecuAlexandru/nookui/copy-button",
+        "GrecuAlexandru/nookui/search-input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/json-viewer/json-viewer.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/blocks/json-viewer/json-viewer.tsx"
+        },
+        {
+          "path": "registry/blocks/json-viewer/json-viewer.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/blocks/json-viewer/json-viewer.module.css"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "activity-heatmap",
+      "title": "Activity Heatmap",
+      "description": "Switch years, compare daily activity by color and select a day for its count.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/components/activity-heatmap/activity-heatmap.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/activity-heatmap/activity-heatmap.tsx"
+        },
+        {
+          "path": "registry/components/activity-heatmap/activity-heatmap.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/activity-heatmap/activity-heatmap.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "bar-chart",
+      "title": "Bar Chart",
+      "description": "Compare categories with grouped or stacked bars above and below zero.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/bar-chart/bar-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/bar-chart/bar-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "brush-chart",
+      "title": "Brush Chart",
+      "description": "Drag across a chart overview to zoom in on a range of data.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/brush-chart/brush-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/brush-chart/brush-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "card-stack",
+      "title": "Card Stack",
+      "description": "Swipe through a shortlist and undo the last decision.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/card-stack/card-stack.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/card-stack/card-stack.tsx"
+        },
+        {
+          "path": "registry/components/card-stack/card-stack.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/card-stack/card-stack.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "Swipe through slides or pause and resume automatic playback.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/carousel/carousel.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/carousel/carousel.tsx"
+        },
+        {
+          "path": "registry/components/carousel/carousel.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/carousel/carousel.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "chat-thread",
+      "title": "Chat Thread",
+      "description": "Group messages by sender and retry failed deliveries in place.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/avatar",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/textarea",
+        "GrecuAlexandru/nookui/dropdown-menu",
+        "GrecuAlexandru/nookui/animated-counter",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/chat-thread/chat-thread.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/chat-thread/chat-thread.tsx"
+        },
+        {
+          "path": "registry/components/chat-thread/chat-thread.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/chat-thread/chat-thread.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox-group",
+      "title": "Checkbox Group",
+      "description": "Select several options and set a limit on how many can be checked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/checkbox",
+        "GrecuAlexandru/nookui/fieldset"
+      ],
+      "files": [
+        {
+          "path": "registry/components/checkbox-group/checkbox-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/checkbox-group/checkbox-group.tsx"
+        },
+        {
+          "path": "registry/components/checkbox-group/checkbox-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/checkbox-group/checkbox-group.module.css"
+        },
+        {
+          "path": "registry/components/checkbox-group/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/checkbox-group/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "data-grid",
+      "title": "Data Grid",
+      "description": "Navigate cells, resize columns, sort and edit values in place.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/input",
+        "GrecuAlexandru/nookui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/data-grid/data-grid.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/data-grid/data-grid.tsx"
+        },
+        {
+          "path": "registry/components/data-grid/data-grid.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/data-grid/data-grid.module.css"
+        },
+        {
+          "path": "registry/components/data-grid/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/data-grid/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "date-time-picker",
+      "title": "Date & Time Picker",
+      "description": "Choose a calendar date and local time together in one popover.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@internationalized/date",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/calendar",
+        "GrecuAlexandru/nookui/time-picker",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/date-time-picker/date-time-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/date-time-picker/date-time-picker.tsx"
+        },
+        {
+          "path": "registry/components/date-time-picker/date-time-picker.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/date-time-picker/date-time-picker.module.css"
+        },
+        {
+          "path": "registry/components/date-time-picker/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/date-time-picker/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "donut-chart",
+      "title": "Donut Chart",
+      "description": "Inspect each slice’s value or percentage inside the ring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/donut-chart/donut-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/donut-chart/donut-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "expandable-card",
+      "title": "Expandable Card",
+      "description": "Open a card’s details in place or in a dialog.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/components/expandable-card/expandable-card.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/expandable-card/expandable-card.tsx"
+        },
+        {
+          "path": "registry/components/expandable-card/expandable-card.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/expandable-card/expandable-card.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "expandable-text",
+      "title": "Expandable Text",
+      "description": "Limit text to a few lines and offer to show more only when it overflows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph"
+      ],
+      "files": [
+        {
+          "path": "registry/components/expandable-text/expandable-text.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/expandable-text/expandable-text.tsx"
+        },
+        {
+          "path": "registry/components/expandable-text/expandable-text.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/expandable-text/expandable-text.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "gauge",
+      "title": "Gauge",
+      "description": "Read a value against a target and warning thresholds on a dial.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/gauge/gauge.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/gauge/gauge.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "in-view-title",
+      "title": "In-view Title",
+      "description": "Reveal a heading as it scrolls into view.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/text-reveal"
+      ],
+      "files": [
+        {
+          "path": "registry/components/in-view-title/in-view-title.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/in-view-title/in-view-title.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "line-chart",
+      "title": "Line Chart",
+      "description": "Compare trends across series and see where readings are missing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/line-chart/line-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/line-chart/line-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "metric-card",
+      "title": "Metric Card",
+      "description": "Show a key number, its change from a baseline and a small trend line.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/metric-card/metric-card.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/metric-card/metric-card.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "ridgeline-chart",
+      "title": "Ridgeline Chart",
+      "description": "Compare the shapes of distributions as overlapping density curves.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ridgeline-chart/ridgeline-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/ridgeline-chart/ridgeline-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "slope-chart",
+      "title": "Slope Chart",
+      "description": "Compare rank or value changes between two labeled periods.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/slope-chart/slope-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/slope-chart/slope-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "description": "Show a trend in a small space and inspect individual values.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/sparkline/sparkline.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/sparkline/sparkline.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "streamgraph",
+      "title": "Streamgraph",
+      "description": "Compare how several series change over time as flowing, stacked bands.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/streamgraph/streamgraph.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/streamgraph/streamgraph.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "time-zone-select",
+      "title": "Time Zone Select",
+      "description": "Find a time zone by city and see its UTC offset for a given date.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/time-zone-select/time-zone-select.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/time-zone-select/time-zone-select.tsx"
+        },
+        {
+          "path": "registry/components/time-zone-select/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/components/time-zone-select/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "timeline",
+      "title": "Timeline",
+      "description": "Group events by day and expand an entry to read its details.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/tooltip",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph"
+      ],
+      "files": [
+        {
+          "path": "registry/components/timeline/timeline.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/timeline/timeline.tsx"
+        },
+        {
+          "path": "registry/components/timeline/timeline.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/timeline/timeline.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tree-select",
+      "title": "Tree Select",
+      "description": "Search or expand a hierarchy to choose one item from a dropdown.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/tree-view",
+        "GrecuAlexandru/nookui/popover",
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/tree-select/tree-select.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/tree-select/tree-select.tsx"
+        },
+        {
+          "path": "registry/components/tree-select/tree-select.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/tree-select/tree-select.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tree-table",
+      "title": "Tree Table",
+      "description": "Expand nested rows, sort within groups and select entire branches.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/button",
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/icon-morph",
+        "GrecuAlexandru/nookui/tree-view",
+        "GrecuAlexandru/nookui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/components/tree-table/tree-table.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/tree-table/tree-table.tsx"
+        },
+        {
+          "path": "registry/components/tree-table/tree-table.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/components/tree-table/tree-table.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "treemap",
+      "title": "Treemap",
+      "description": "Explore nested categories as tiles sized by their share of the total.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation",
+        "GrecuAlexandru/nookui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/treemap/treemap.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/treemap/treemap.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "usage-meter",
+      "title": "Usage Meter",
+      "description": "See how much of a quota remains and which categories use it most.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/usage-meter/usage-meter.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/usage-meter/usage-meter.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "waffle-chart",
+      "title": "Waffle Chart",
+      "description": "Compare category shares in a grid where each square counts equally.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/components/waffle-chart/waffle-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/components/waffle-chart/waffle-chart.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "countdown",
+      "title": "Countdown",
+      "description": "Show the time left until a deadline and announce when it arrives.",
+      "dependencies": [
+        "@internationalized/date",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/countdown/countdown.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/countdown/countdown.tsx"
+        },
+        {
+          "path": "registry/primitives/countdown/countdown.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/countdown/countdown.module.css"
+        },
+        {
+          "path": "registry/primitives/countdown/deadline.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/countdown/deadline.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "description-list",
+      "title": "Description List",
+      "description": "Pair labels with values in a responsive list of details.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/description-list/description-list.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/description-list/description-list.tsx"
+        },
+        {
+          "path": "registry/primitives/description-list/description-list.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/description-list/description-list.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "fieldset",
+      "title": "Fieldset",
+      "description": "Group related form controls under one legend with shared feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/fieldset/fieldset.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/fieldset/fieldset.tsx"
+        },
+        {
+          "path": "registry/primitives/fieldset/fieldset.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/fieldset/fieldset.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "description": "Check submissions and focus the first invalid field.",
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/form/form.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/form/form.tsx"
+        },
+        {
+          "path": "registry/primitives/form/form.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/form/form.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "icon-morph",
+      "title": "Icon Morph",
+      "description": "Animate an icon between paired states such as Play and Pause.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/icon-morph/icon-morph.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/icon-morph/icon-morph.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "image-compare",
+      "title": "Image Compare",
+      "description": "Drag a divider across two images to compare before and after.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/image-compare/image-compare.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/image-compare/image-compare.tsx"
+        },
+        {
+          "path": "registry/primitives/image-compare/image-compare.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/image-compare/image-compare.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "description": "Pair a text field with a unit, selector or action inside one border.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/input-group/input-group.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/input-group/input-group.tsx"
+        },
+        {
+          "path": "registry/primitives/input-group/input-group.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/input-group/input-group.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "kbd",
+      "title": "Keyboard Key",
+      "description": "Show a shortcut using Mac or PC keys and highlight them as you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/kbd/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/kbd/kbd.tsx"
+        },
+        {
+          "path": "registry/primitives/kbd/kbd.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/kbd/kbd.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "listbox",
+      "title": "Listbox",
+      "description": "Choose one or more options from a list that stays visible.",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/listbox/listbox.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/listbox/listbox.tsx"
+        },
+        {
+          "path": "registry/primitives/listbox/listbox.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/listbox/listbox.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "skip-link",
+      "title": "Skip Link",
+      "description": "Let keyboard users skip repeated navigation and jump to main content.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/skip-link/skip-link.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/skip-link/skip-link.tsx"
+        },
+        {
+          "path": "registry/primitives/skip-link/skip-link.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/skip-link/skip-link.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "slot-text",
+      "title": "Slot Text",
+      "description": "Roll letters and digits like reels when a label or value changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/slot-text/slot-text.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/slot-text/slot-text.tsx"
+        },
+        {
+          "path": "registry/primitives/slot-text/slot-text.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/slot-text/slot-text.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "text-morph",
+      "title": "Text Morph",
+      "description": "Keep shared words or letters in place while a label changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/text-morph/text-morph.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/text-morph/text-morph.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "text-reveal",
+      "title": "Text Reveal",
+      "description": "Reveal text one line, word or character at a time.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/text-reveal/text-reveal.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/text-reveal/text-reveal.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "text-shimmer",
+      "title": "Text Shimmer",
+      "description": "Sweep a highlight across a status label while work is in progress.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/text-shimmer/text-shimmer.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/text-shimmer/text-shimmer.tsx"
+        },
+        {
+          "path": "registry/primitives/text-shimmer/text-shimmer.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/text-shimmer/text-shimmer.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tree-view",
+      "title": "Tree View",
+      "description": "Expand branches or type a name to find a file or category.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/tree-view/tree-view.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tree-view/tree-view.tsx"
+        },
+        {
+          "path": "registry/primitives/tree-view/tree-view.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/tree-view/tree-view.module.css"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "virtual-list",
+      "title": "Virtual List",
+      "description": "Render just the rows in and around the visible area.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/virtual-list/virtual-list.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/virtual-list/virtual-list.tsx"
+        },
+        {
+          "path": "registry/primitives/virtual-list/virtual-list.module.css",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/virtual-list/virtual-list.module.css"
+        },
+        {
+          "path": "registry/primitives/virtual-list/model.ts",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/virtual-list/model.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "wave-text",
+      "title": "Wave Text",
+      "description": "Send a ripple through words or letters from the pointer position.",
+      "dependencies": [],
+      "registryDependencies": [
+        "GrecuAlexandru/nookui/foundation"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/wave-text/wave-text.tsx",
+          "type": "registry:file",
+          "target": "@components/nookui/primitives/wave-text/wave-text.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    }
+  ]
+}

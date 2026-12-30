@@ -1,0 +1,66 @@
+.line {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+  gap: 10px;
+  --style: solid;
+  --w: 1px;
+}
+.line[data-size="sm"] {
+  font-size: 11px;
+  gap: 6px;
+}
+.line[data-size="lg"] {
+  font-size: 14px;
+  --w: 2px;
+}
+.line[data-variant="dashed"] {
+  --style: dashed;
+}
+.line[data-variant="dotted"] {
+  --style: dotted;
+}
+.line::before,
+.line:not(:empty)::after {
+  content: "";
+  flex: 1;
+  border-top: var(--w) var(--style) var(--nook-border);
+}
+.line[data-orientation="vertical"] {
+  min-height: 1em;
+  flex-direction: column;
+}
+.line[data-orientation="vertical"]::before,
+.line[data-orientation="vertical"]:not(:empty)::after {
+  border: 0;
+  border-left: var(--w) var(--style) var(--nook-border);
+}
+.line:not(:empty)[data-align="start"]::before,
+.line:not(:empty)[data-align="end"]::after {
+  flex: 0.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line::before,
+  .line::after {
+    animation: reveal 180ms var(--nook-ease);
+  }
+  .line[data-orientation="vertical"]::before,
+  .line[data-orientation="vertical"]::after {
+    animation-name: vertical;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0.88);
+  }
+}
+@keyframes vertical {
+  from {
+    opacity: 0;
+    transform: scaleY(0.88);
+  }
+}

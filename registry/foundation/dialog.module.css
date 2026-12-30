@@ -1,0 +1,204 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgb(8 10 16/0.18);
+}
+.backdrop[data-drawer] {
+  background: rgb(8 10 16/0.38);
+  backdrop-filter: blur(3px);
+}
+.panel[data-position] {
+  --smooth-fill: var(--nook-surface-raised);
+}
+.panel {
+  position: fixed;
+  z-index: 111;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: min(var(--nook-dialog-width, 440px), calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 16px;
+  corner-shape: var(--nook-corner-shape);
+  box-shadow: var(--nook-raised);
+  font: var(--nook-body);
+  font-size: 14px;
+  outline: none;
+  overflow-wrap: anywhere;
+  --dx: 0px;
+  --dy: 10px;
+}
+.panel:not([data-flush]) {
+  border-shape: --nook-smooth(16px);
+}
+.panel[data-size="sm"] {
+  --nook-dialog-width: 360px;
+  padding: 16px;
+}
+.panel[data-size="lg"] {
+  --nook-dialog-width: 640px;
+  padding: 26px;
+}
+.panel[data-size="full"] {
+  --nook-dialog-width: 100vw;
+  height: calc(100dvh - 28px);
+}
+.panel:is([data-position="left"], [data-position="right"]) {
+  inset: 12px auto auto 12px;
+  translate: none;
+  height: calc(100dvh - 24px);
+  --dx: calc(-100% - 12px);
+  --dy: 0px;
+}
+.panel[data-position="right"] {
+  left: auto;
+  right: 12px;
+  --dx: calc(100% + 12px);
+}
+.panel:is([data-position="top"], [data-position="bottom"]) {
+  inset: auto 12px 12px;
+  translate: none;
+  width: auto;
+  --dy: calc(100% + 12px);
+}
+.panel[data-position="top"] {
+  top: 12px;
+  bottom: auto;
+  --dy: calc(-100% - 12px);
+}
+
+.panel[data-flush] {
+  border-radius: 0;
+  --smooth-inset: 0px;
+  max-height: 100dvh;
+  --smooth-stroke: transparent;
+}
+.panel[data-flush]:is([data-position="left"], [data-position="right"]) {
+  width: min(var(--nook-dialog-width, 440px), 100vw);
+  height: 100dvh;
+  top: 0;
+}
+.panel[data-flush][data-position="left"] {
+  left: 0;
+  --dx: -100%;
+}
+.panel[data-flush][data-position="right"] {
+  right: 0;
+  --dx: 100%;
+}
+.panel[data-flush][data-position="top"] {
+  inset: 0 0 auto;
+  --dy: -100%;
+}
+.panel[data-flush][data-position="bottom"] {
+  inset: auto 0 0;
+  --dy: 100%;
+}
+.panel[data-flush][data-size="full"] {
+  height: 100dvh;
+}
+.head,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.title {
+  font: var(--nook-heading);
+  letter-spacing: -0.026em;
+  font-size: 18px;
+  font-weight: 560;
+  margin: 0;
+}
+.description {
+  color: var(--nook-muted);
+  margin: 0;
+}
+.body {
+  overflow: auto;
+  min-height: 0;
+  padding: 5px;
+  margin: -5px;
+}
+.footer {
+  margin-top: auto;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.head button {
+  color: var(--nook-muted);
+}
+.head button:hover {
+  color: var(--nook-text);
+}
+.panel[data-state="closed"] {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    animation: fade 180ms ease-out;
+  }
+  .backdrop[data-state="closed"] {
+    animation: out 155ms ease-in forwards;
+  }
+  .panel {
+    animation: enter 280ms var(--nook-glide);
+  }
+  .panel[data-state="closed"] {
+    animation: leave 125ms ease-in forwards;
+  }
+  .panel:not([data-position="center"]) {
+    animation: slide 305ms cubic-bezier(0.18, 0.86, 0.24, 1);
+  }
+  .panel:not([data-position="center"])[data-state="closed"] {
+    animation: away 185ms cubic-bezier(0.53, 0, 0.82, 0.4) forwards;
+  }
+  .panel[data-state="open"] .footer {
+    animation: actions 180ms 40ms var(--nook-ease) backwards;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dy)) scale(0.965);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes away {
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes actions {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

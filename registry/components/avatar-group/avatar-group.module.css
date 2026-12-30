@@ -1,0 +1,115 @@
+.group {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+  isolation: isolate;
+  padding-inline-start: var(--overlap);
+  row-gap: 8px;
+}
+.member {
+  all: unset;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  cursor: default;
+  margin-inline-start: calc(-1 * var(--overlap));
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--nook-surface);
+}
+.group[data-reverse="true"] {
+  flex-direction: row-reverse;
+}
+.group[data-shape="rounded"] .member {
+  border-radius: 30%;
+}
+.group[data-shape="square"] .member {
+  border-radius: 4px;
+}
+button.member {
+  cursor: pointer;
+}
+.member [data-status] {
+  inset-inline-end: auto;
+  inset-inline-start: 50%;
+  translate: -50% 20%;
+}
+.member:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+.member:focus-visible,
+.list button:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 2px;
+}
+.member.more {
+  width: var(--d);
+  height: var(--d);
+  font: var(--nook-label);
+  font-size: calc(var(--d) * 0.35);
+  font-weight: 550;
+  --smooth-fill: var(--nook-tint);
+  color: var(--nook-text);
+}
+.group[data-shape="circle"] .more {
+  background: var(--nook-tint);
+}
+.list {
+  display: grid;
+  gap: 8px;
+  padding: 5px;
+  max-height: 230px;
+  overflow: auto;
+}
+.list > * {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: var(--nook-label);
+}
+.list button {
+  cursor: pointer;
+}
+.names {
+  margin-inline-start: 12px;
+  font: var(--nook-label);
+  color: var(--nook-muted);
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  span.member {
+    transition:
+      translate 220ms var(--nook-snappy),
+      scale 220ms var(--nook-snappy);
+  }
+  .member:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    translate: 0 -3px;
+  }
+  span.member:is(:hover, :focus-visible) {
+    scale: 1.045;
+  }
+  button.member {
+    transition:
+      translate 220ms var(--nook-snappy),
+      transform var(--nook-button-return);
+  }
+  .list button {
+    transition: transform var(--nook-button-return);
+  }
+  button.member:enabled:active,
+  .list button:enabled:active {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0s;
+  }
+  .list > * {
+    animation: appear 180ms var(--nook-silk);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

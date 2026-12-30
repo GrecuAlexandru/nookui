@@ -1,0 +1,41 @@
+.field {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 7px;
+  min-height: calc(var(--h) + 4px);
+}
+.field input {
+  padding-inline: 3px;
+  line-height: 1.45;
+}
+.wrap,
+.chip {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+.field .tag {
+  --smooth-fill: color-mix(in srgb, var(--tone) 5%, var(--nook-surface));
+  --smooth-stroke: color-mix(in srgb, var(--tone) 9%, var(--nook-surface));
+  font-weight: 400;
+  min-height: calc(var(--h) + 4px);
+  padding-inline: 10px 7px;
+  gap: 5px;
+  animation: none;
+}
+.tag button {
+  margin: 0;
+  color: var(--ink);
+}
+.tag button svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1;
+}
+.tag button:hover {
+  color: var(--nook-text);
+}
+.field .tag:has(button:focus-visible) {
+  --smooth-fill: color-mix(in srgb, var(--nook-focus) 10%, var(--nook-surface));
+  --smooth-stroke: var(--nook-focus);
+}

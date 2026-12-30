@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-morph",
+  "title": "Text Morph",
+  "description": "Keep shared words or letters in place while a label changes.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/text-morph/text-morph.tsx",
+      "content": "\"use client\";\nimport { type CSSProperties } from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { spring, useReducedMotion } from \"../../foundation/motion\";\nimport {\n  cadence,\n  identify,\n  units,\n  type MotionTextProps,\n} from \"../../foundation/kinetic\";\nimport { useTextWidth } from \"../../foundation/use-text-width\";\nimport \"../../foundation/tokens.css\";\nimport s from \"../../foundation/kinetic.module.css\";\nexport type TextMorphProps = MotionTextProps & {\n  unit?: \"letter\" | \"word\";\n  direction?: \"up\" | \"down\" | \"fade\";\n  announce?: boolean;\n};\nexport function TextMorph({\n  children,\n  size,\n  unit = \"letter\",\n  direction = \"up\",\n  duration = 300,\n  stagger = 12,\n  announce = false,\n  className,\n  ...props\n}: TextMorphProps) {\n  const reduce = useReducedMotion() || duration <= 0;\n  const run = useTextWidth();\n  const glyphs = identify(units(children, unit));\n  const distance =\n    direction === \"fade\" ? \"0em\" : direction === \"up\" ? \".32em\" : \"-.32em\";\n  const travel = spring(Math.max(1, duration) / 1000, 0);\n  return (\n    <span\n      {...props}\n      className={[s.text, className].filter(Boolean).join(\" \")}\n      data-size={size}\n    >\n      <span className={s.spoken} aria-live={announce ? \"polite\" : undefined}>\n        {children}\n      </span>\n      <span\n        aria-hidden\n        className={s.frame}\n        style={{ \"--time\": Math.max(0, duration) + \"ms\" } as CSSProperties}\n      >\n        <span ref={run} className={s.run}>\n          {reduce ? (\n            children\n          ) : (\n            <AnimatePresence initial={false} mode=\"popLayout\">\n              {glyphs.map(({ text, key }, index) => (\n                <motion.span\n                  key={key}\n                  layout=\"position\"\n                  className={s.part}\n                  initial={{ opacity: 0, y: distance }}\n                  animate={{ opacity: 1, y: \"0em\" }}\n                  exit={{\n                    opacity: 0,\n                    y: -parseFloat(distance) + \"em\",\n                    transition: { duration: Math.min(duration / 2000, 0.14) },\n                  }}\n                  transition={{\n                    layout: travel,\n                    default: {\n                      ...travel,\n                      delay: cadence(index, glyphs.length, stagger, 100) / 1000,\n                    },\n                  }}\n                >\n                  {text}\n                </motion.span>\n              ))}\n            </AnimatePresence>\n          )}\n        </span>\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/text-morph/text-morph.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

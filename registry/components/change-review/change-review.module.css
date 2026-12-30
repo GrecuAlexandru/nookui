@@ -1,0 +1,126 @@
+.root {
+  width: min(100%, var(--nook-change-review-width, 380px));
+  gap: 12px;
+  container-type: inline-size;
+}
+.line,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.line {
+  justify-content: space-between;
+}
+.line strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.line output {
+  color: var(--nook-muted);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.list {
+  border-block: 1px solid var(--nook-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.list .row {
+  padding: 10px 0;
+  min-height: 56px;
+}
+.row + .row {
+  border-top: 1px solid var(--nook-border);
+}
+.row > span:last-child {
+  flex: 1;
+}
+.root[data-readonly="true"] .row:has(input:disabled) {
+  opacity: 1;
+  cursor: default;
+}
+.change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: 10px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--nook-muted);
+}
+.pair bdi {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-align: start;
+  font-size: 0.96em;
+}
+.pair svg {
+  justify-self: center;
+}
+.pair bdi[data-chosen="true"] {
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 1.08em;
+  color: var(--nook-text);
+}
+.description {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+@container (max-width:290px) {
+  .change {
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .pair {
+    gap: 5px;
+  }
+}
+.change[data-long="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.change[data-long="true"] .pair {
+  gap: 7px;
+}
+.change[data-long="true"] .pair bdi {
+  overflow-wrap: anywhere;
+}
+@container (max-width:325px) {
+  .change[data-long="true"] .pair {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 2px 6px;
+  }
+  .change[data-long="true"] .pair bdi:first-child {
+    grid-column: 2;
+  }
+  .change[data-long="true"] .pair svg {
+    grid-area: 2/1;
+  }
+  .change[data-long="true"] .pair bdi:last-child {
+    grid-area: 2/2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pair bdi {
+    transition:
+      color 220ms var(--nook-snappy),
+      font-weight 220ms var(--nook-snappy);
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chip-group",
+  "title": "Chip Group",
+  "description": "Toggle filters in a row of chips that wraps or hides extra options.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/button",
+    "@nookui/foundation",
+    "@nookui/icon-morph",
+    "@nookui/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/components/chip-group/chip-group.tsx",
+      "content": "\"use client\";\nimport { ButtonBase } from \"../../primitives/button/button\";\nimport { IconMorph } from \"../../primitives/icon-morph/icon-morph\";\nimport { useState, useRef } from \"react\";\nimport {\n  ToggleGroup,\n  type ToggleGroupProps,\n} from \"../../primitives/toggle-group/toggle-group\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport { Tick02Icon } from \"@hugeicons/core-free-icons\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport s from \"./chip-group.module.css\";\nexport type ChipGroupProps = ToggleGroupProps & {\n  showCheck?: boolean;\n  maxVisible?: number;\n  collapseLabel?: string;\n  expandLabel?: (count: number) => string;\n};\nexport function ChipGroup({\n  showCheck = true,\n  maxVisible = Infinity,\n  collapseLabel = \"Less\",\n  expandLabel = (n) => \"+\" + n + \" more\",\n  options,\n  variant = \"outline\",\n  ...props\n}: ChipGroupProps) {\n  const [expanded, show] = useState(false),\n    wrap = useRef<HTMLDivElement>(null);\n  const limit = Math.max(1, Math.floor(maxVisible)),\n    hidden = options.length - limit;\n  return (\n    <div className={s.wrap} ref={wrap}>\n      <ToggleGroup\n        {...props}\n        wrap\n        variant={variant}\n        options={(expanded ? options : options.slice(0, limit)).map((o) =>\n          !showCheck || o.icon\n            ? o\n            : {\n                ...o,\n                icon: (\n                  <span aria-hidden className={s.check}>\n                    <HugeiconsIcon\n                      icon={Tick02Icon}\n                      size={14}\n                      strokeWidth={2}\n                    />\n                  </span>\n                ),\n              },\n        )}\n      />\n      {hidden > 0 && (\n        <ButtonBase\n          className={s.more}\n          aria-expanded={expanded}\n          disabled={props.disabled}\n          onClick={() => {\n            show(!expanded);\n            if (!expanded)\n              requestAnimationFrame(() =>\n                wrap.current\n                  ?.querySelectorAll<HTMLButtonElement>(\"[data-state]\")\n                  .item(limit)\n                  ?.focus(),\n              );\n          }}\n        >\n          <SmoothFace radius={8} />\n          {expanded ? collapseLabel : expandLabel(hidden)}\n          <IconMorph name=\"chevron\" active={expanded} size={14} />\n        </ButtonBase>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/chip-group/chip-group.tsx"
+    },
+    {
+      "path": "registry/components/chip-group/chip-group.module.css",
+      "content": ".wrap {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  max-width: 100%;\n  gap: 6px;\n}\n.wrap > div {\n  gap: 6px;\n}\n.wrap [data-state] {\n  padding-inline: 11px;\n  min-height: calc(var(--h) - 4px);\n}\n.more {\n  all: unset;\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  gap: 3px;\n  align-items: center;\n  color: var(--nook-muted);\n  font: var(--nook-label);\n  font-size: 13px;\n  padding: 8px;\n  cursor: pointer;\n}\n.more:enabled:hover {\n  --smooth-fill: var(--nook-tint);\n}\n.more:focus-visible {\n  --smooth-ring: inline;\n}\n.more:disabled {\n  opacity: var(--nook-disabled);\n}\n@media (pointer: coarse) {\n  .wrap [data-state],\n  .more {\n    min-height: 40px;\n  }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .more {\n    transition: transform var(--nook-button-return);\n  }\n  .more:enabled:not([aria-disabled=\"true\"]):active {\n    transform: scale(var(--nook-button-scale));\n    transition-duration: 0s;\n  }\n  .wrap [data-state] {\n    animation: enter 220ms var(--nook-snappy);\n  }\n}\n@keyframes enter {\n  from {\n    opacity: 0;\n    translate: 0 3px;\n  }\n}\n\n.check {\n  display: inline-grid;\n  width: 0;\n  opacity: 0;\n  overflow: clip;\n  align-items: center;\n  margin-inline-end: -6px;\n}\n.wrap [data-state=\"on\"] .check {\n  width: 14px;\n  opacity: 1;\n  margin-inline-end: 0;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .check {\n    transition:\n      width 220ms var(--nook-snappy),\n      margin 220ms var(--nook-snappy),\n      opacity 140ms var(--nook-snappy);\n  }\n  .wrap [data-state=\"on\"] .check svg {\n    animation: mark 220ms var(--nook-snappy);\n  }\n}\n@keyframes mark {\n  from {\n    rotate: -30deg;\n    scale: 0.5;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/chip-group/chip-group.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

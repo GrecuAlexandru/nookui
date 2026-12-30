@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Write multiple lines in a field that can grow and count characters.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/textarea/textarea.tsx",
+      "content": "\"use client\";\nimport {\n  useId,\n  useState,\n  useRef,\n  useEffect,\n  useImperativeHandle,\n  type ComponentPropsWithRef,\n} from \"react\";\nimport \"../../foundation/tokens.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport surface from \"../../foundation/surface.module.css\";\nimport type { ControlSize, FieldVariant } from \"../../foundation/field\";\nimport field from \"../../foundation/field.module.css\";\nimport s from \"./textarea.module.css\";\nexport type TextareaProps = ComponentPropsWithRef<\"textarea\"> & {\n  /** In a compound field the parent supplies the face, sizing and focus border. */\n  variant?: FieldVariant | \"inset\";\n  size?: ControlSize;\n  autoGrow?: boolean;\n  maxRows?: number;\n  resize?: \"vertical\" | \"none\";\n  showCount?: boolean;\n};\nexport function Textarea({\n  variant = \"outline\",\n  size = \"md\",\n  rows = 3,\n  maxRows,\n  resize = \"vertical\",\n  autoGrow = false,\n  showCount = false,\n  ref,\n  className,\n  onChange,\n  style,\n  \"aria-describedby\": describedBy,\n  ...props\n}: TextareaProps) {\n  const id = useId();\n  const node = useRef<HTMLTextAreaElement>(null);\n  useImperativeHandle(ref, () => node.current!, []);\n  const [length, setLength] = useState(String(props.defaultValue ?? \"\").length);\n  useEffect(() => {\n    const control = node.current;\n    const form = control?.form;\n    if (!control || !form || !showCount) return;\n    const reset = () => queueMicrotask(() => setLength(control.value.length));\n    form.addEventListener(\"reset\", reset);\n    return () => form.removeEventListener(\"reset\", reset);\n  }, [showCount, props.form]);\n  const count = props.value === undefined ? length : String(props.value).length;\n  const inset = variant === \"inset\";\n  const editor = (\n    <textarea\n      data-nook-scroll=\"\"\n      {...props}\n      ref={node}\n      rows={rows}\n      aria-describedby={\n        [describedBy, showCount ? id : null].filter(Boolean).join(\" \") ||\n        undefined\n      }\n      className={[\n        inset ? surface.input : field.input,\n        !inset && field[variant],\n        !inset && field[size],\n        !inset && s.area,\n        autoGrow && s.grow,\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      style={{\n        resize: autoGrow ? \"none\" : resize,\n        minHeight: autoGrow ? \"calc(\" + rows + \"lh + 22px)\" : undefined,\n        maxHeight: maxRows\n          ? \"calc(\" + Math.max(rows, maxRows) + \"lh + 22px)\"\n          : undefined,\n        ...style,\n      }}\n      onChange={(event) => {\n        if (showCount) setLength(event.currentTarget.value.length);\n        onChange?.(event);\n      }}\n    />\n  );\n  if (inset && !showCount) return editor;\n  return (\n    <span className={s.root}>\n      {inset ? (\n        editor\n      ) : (\n        <span className={field.frame}>\n          {editor}\n          <SmoothFace className={field.face} ringClassName={field.ring} />\n        </span>\n      )}\n      {showCount && (\n        <span id={id} className={s.count}>\n          {count}\n          {props.maxLength != null ? \" / \" + props.maxLength : null}\n        </span>\n      )}\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/textarea/textarea.tsx"
+    },
+    {
+      "path": "registry/primitives/textarea/textarea.module.css",
+      "content": ".root {\n  display: grid;\n  min-width: 0;\n  gap: 6px;\n}\n.area {\n  padding-block: 10px;\n  font-family: inherit;\n  line-height: 1.5;\n  overflow: auto;\n}\n.grow {\n  field-sizing: content;\n  resize: none;\n}\n.count {\n  text-align: end;\n  color: var(--nook-muted);\n  font: var(--nook-caption);\n  font-family: inherit;\n  font-variant-numeric: tabular-nums;\n}\n@supports not (field-sizing: content) {\n  .area.grow {\n    resize: vertical !important;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/textarea/textarea.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

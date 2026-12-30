@@ -1,0 +1,79 @@
+.surface {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 1px 5px;
+  gap: 2px;
+  box-sizing: border-box;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.surface[data-width="content"] {
+  width: max-content;
+}
+.surface[data-invalid="true"] {
+  --smooth-stroke: var(--nook-danger-solid);
+}
+.surface[data-recording="true"] {
+  --smooth-stroke: var(--nook-accent);
+  --smooth-fill: color-mix(in srgb, var(--nook-tint) 48%, var(--nook-surface));
+}
+.record.record {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  justify-content: start;
+  --btn-hover: transparent;
+  --btn-down: transparent;
+  font-weight: 450;
+}
+.action.action {
+  --btn-height: 28px;
+  --btn-icon: 15px;
+  flex: none;
+  color: var(--nook-muted);
+}
+.action.action:hover {
+  color: var(--nook-text);
+}
+.keyArea,
+.keyArea > span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.record > span > span {
+  overflow-clip-margin: 3px;
+}
+.wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.wait::before {
+  content: "";
+  width: 2px;
+  height: 15px;
+  background: var(--nook-accent);
+  border-radius: 1px;
+}
+@media (pointer: coarse) {
+  .action.action {
+    --btn-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wait::before {
+    animation: blink 1.1s steps(2) infinite;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

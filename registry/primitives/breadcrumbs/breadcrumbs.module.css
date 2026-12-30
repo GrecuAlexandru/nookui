@@ -1,0 +1,103 @@
+.root {
+  max-width: 100%;
+}
+.root ol,
+.root li,
+.root a,
+.root li > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.root ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  column-gap: 3px;
+  row-gap: 2px;
+  font-size: calc(var(--fs) - 1px);
+  font-weight: 420;
+  line-height: 1.45;
+  color: var(--nook-muted);
+}
+.root li {
+  min-width: 0;
+  max-width: 100%;
+  gap: 3px;
+}
+.root li > :is(a, span:not(.separator)) {
+  position: relative;
+  isolation: isolate;
+  padding: 4px 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+  border-shape: --nook-smooth(7px);
+  corner-shape: var(--nook-corner-shape);
+}
+.separator {
+  color: color-mix(in srgb, var(--nook-muted) 46%, transparent);
+  flex: none;
+}
+.separator svg {
+  scale: var(--nook-mirror, none);
+}
+.root .more {
+  padding: 2px 4px;
+  min-width: 26px;
+  min-height: 26px;
+  color: inherit;
+}
+.root .link {
+  color: inherit;
+  text-decoration: none;
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+  transition:
+    color var(--nook-press),
+    scale var(--nook-button-return);
+}
+.root .link:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -1px;
+}
+.root .link:is(:hover, :focus-visible),
+.root .more:hover {
+  color: var(--nook-text);
+  --smooth-fill: var(--nook-tint);
+}
+.root [aria-current] {
+  font-weight: 550;
+  color: var(--nook-accent);
+}
+@media (pointer: coarse) {
+  .root .more,
+  .root li > a,
+  .root li > span:not(.separator) {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root .link:active {
+    transition-duration: 0s;
+    scale: var(--nook-button-scale);
+  }
+  .separator {
+    transition: translate 160ms var(--nook-ease);
+  }
+  .root li:has(a:is(:hover, :focus-visible)) + li .separator {
+    translate: calc(var(--nook-inline-sign, 1) * 1.5px) 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root ol[data-expanded="true"] li:not(:first-child, :last-child) {
+    animation: unfold 175ms var(--nook-ease);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}

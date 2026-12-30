@@ -1,0 +1,81 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  --smooth-clip-radius: 11px;
+}
+.front.front {
+  padding-block: calc(var(--space) * 0.65);
+  touch-action: pan-y;
+  user-select: none;
+  translate: calc(var(--nook-inline-sign, 1) * var(--offset)) 0;
+  cursor: grab;
+}
+
+.front[data-moving="true"] {
+  cursor: grabbing;
+}
+.base {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  max-width: calc(100% - 38px);
+  display: flex;
+  gap: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.base[data-side="trailing"] {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+.base[inert] {
+  overflow: clip;
+}
+.base button {
+  padding: 0;
+  flex: 1 0 0;
+  min-width: 44px;
+  overflow: clip;
+  font-weight: 510;
+  font-size: 12px;
+  line-height: 16px;
+}
+.base[inert] button {
+  min-width: 0;
+}
+.base button > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: none;
+  width: var(--slot-width);
+  opacity: min(1, var(--reveal) * 1.5);
+}
+.base button > span > svg {
+  width: 18px;
+  height: 18px;
+}
+.caption {
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Scale the glyph and caption together. The button alone follows the
+     available reveal width so the label never compresses horizontally. */
+  .base button > span {
+    scale: calc(0.6 + var(--reveal) * 0.4);
+  }
+  .root:not(:has([data-moving="true"])) .base button > span {
+    transition:
+      scale 220ms var(--nook-snappy),
+      opacity 120ms var(--nook-ease);
+  }
+  .front[data-moving="false"] {
+    transition: translate 220ms var(--nook-snappy);
+  }
+  .root:not(:has([data-moving="true"])) .base {
+    transition: width 220ms var(--nook-snappy);
+  }
+}

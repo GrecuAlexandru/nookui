@@ -1,0 +1,198 @@
+.card.card {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  max-width: var(--nook-consent-width, 320px);
+  container-type: inline-size;
+}
+.card.card:not([data-variant="plain"]) {
+  padding: calc(var(--space) + 2px);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.head > svg {
+  flex: none;
+}
+.head strong {
+  font-size: 1.04em;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+.head button {
+  padding-inline: 6px;
+  min-height: 26px;
+  margin-inline-end: -5px;
+  color: var(--nook-muted);
+  font-size: 12px;
+  font-weight: 470;
+}
+.head button:hover {
+  color: var(--nook-text);
+}
+.intro {
+  color: var(--nook-muted);
+  font-size: 0.94em;
+  line-height: 1.5;
+  margin-top: -6px;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+.actions button {
+  flex: 1 1 92px;
+  padding-inline: 8px;
+  font-size: 0.95em;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.label small {
+  font-size: 11px;
+  color: var(--nook-muted);
+  font-weight: 420;
+}
+.option {
+  border-top: 1px solid var(--nook-border);
+  padding: 10px 0;
+}
+.option:last-child {
+  padding-bottom: 1px;
+}
+.option > label {
+  width: 100%;
+  font-size: 0.95em;
+}
+.option > label:has(:disabled) {
+  opacity: 1;
+}
+.option > label:has(:disabled) > span:first-child {
+  opacity: 0.55;
+}
+.options {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  opacity: 0;
+  margin-block-start: -8px;
+}
+.options[data-expanded="true"] {
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 1;
+  margin-block-start: 0;
+}
+.options > div {
+  min-height: 0;
+  max-height: min(46dvh, var(--nook-consent-list-height, 300px));
+  overflow: hidden;
+  padding-inline: 5px;
+  margin-inline: -5px;
+}
+.options[data-expanded="true"] > div {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.card:is([data-variant="bar"], [data-variant="floating"]) {
+  width: min(100%, var(--nook-consent-width, 378px));
+  max-width: 100%;
+  border-radius: 16px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(16px);
+  box-shadow: var(--nook-raised);
+}
+.card[data-variant="bar"][data-summary="true"] {
+  width: min(100%, var(--nook-consent-width, 820px));
+}
+.card[data-summary="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.card[data-summary="true"] .intro {
+  margin: 0;
+}
+.card[data-summary="true"] .options {
+  display: none;
+}
+.card[data-summary="true"] .actions {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.card[data-summary="true"] .actions button:first-child {
+  color: var(--nook-muted);
+  font-weight: 500;
+}
+.card:is([data-variant="bar"], [data-variant="floating"])[data-summary="false"]
+  .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.card:is([data-variant="bar"], [data-variant="floating"])[data-summary="false"]
+  .actions
+  > :last-child {
+  grid-column: 1 / -1;
+}
+.reopen.reopen {
+  --btn-height: 44px;
+  --btn-icon: 21px;
+}
+@container (min-width: 565px) {
+  .card[data-summary="true"] .intro {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .card[data-summary="true"] .actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@container (max-width: 315px) {
+  .card[data-summary="true"] .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card[data-summary="true"] .actions > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-variant="bar"] {
+    transition: width 220ms var(--nook-snappy);
+  }
+  .options {
+    transition:
+      grid-template-rows 220ms var(--nook-snappy),
+      opacity 180ms var(--nook-silk),
+      margin 220ms var(--nook-snappy);
+  }
+}
+
+@container (max-width:230px) {
+  .head {
+    gap: 6px;
+  }
+  .head strong {
+    font-size: 13px;
+  }
+  .head button {
+    font-size: 12px;
+    padding-inline: 2px;
+    margin: 0;
+  }
+}
+@container (max-width:205px) {
+  .head > svg {
+    display: none;
+  }
+}

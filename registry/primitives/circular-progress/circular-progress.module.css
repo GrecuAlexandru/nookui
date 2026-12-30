@@ -1,0 +1,130 @@
+.root {
+  --accent: var(--nook-control-accent, var(--nook-accent));
+  --track: color-mix(in srgb, var(--accent) 12%, var(--nook-surface));
+  font-variant-numeric: tabular-nums;
+}
+.root[data-tone="neutral"] {
+  --accent: var(--nook-accent);
+}
+.root[data-tone="success"] {
+  --accent: var(--nook-success);
+}
+.root[data-tone="danger"] {
+  --accent: var(--nook-danger-solid);
+}
+.root[data-tone="info"] {
+  --accent: var(--nook-focus);
+}
+
+.root.root {
+  width: fit-content;
+  justify-items: center;
+  gap: 7px;
+}
+.ring {
+  position: relative;
+  font-weight: 520;
+  --arc: 100;
+  --start: -90deg;
+}
+.ring[data-gauge="true"] {
+  --arc: 75;
+  --start: 135deg;
+}
+.ring > svg {
+  position: absolute;
+  inset: 0;
+  rotate: var(--start);
+}
+.track,
+.fill {
+  stroke-dasharray: var(--arc) 100;
+}
+.track {
+  stroke: var(--track);
+}
+.fill {
+  stroke: var(--accent);
+  stroke-dashoffset: calc(var(--arc) * (1 - var(--progress) * 0.01));
+}
+.ring[data-empty="true"] .fill {
+  opacity: 0;
+}
+.center {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.readout {
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.unit {
+  font-size: 0.68em;
+  color: var(--nook-muted);
+  margin-inline-start: 0.08em;
+}
+.label {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--nook-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track,
+  .fill {
+    transition: stroke 180ms var(--nook-ease);
+  }
+  .label {
+    animation: label 155ms var(--nook-ease);
+  }
+  .root:not([data-tone="danger"]) .ring[data-complete="true"] .readout {
+    animation: settle var(--nook-confirm);
+  }
+  .root[data-busy="true"] .ring > svg {
+    animation: rotate 1.2s linear infinite;
+  }
+  .root[data-busy="true"] .fill {
+    animation: sweep 1.45s ease-in-out infinite;
+  }
+}
+@keyframes label {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@keyframes settle {
+  from {
+    scale: 0.9;
+  }
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sweep {
+  0% {
+    stroke-dasharray: 6 94;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 70 30;
+    stroke-dashoffset: -10;
+  }
+  100% {
+    stroke-dasharray: 6 94;
+    stroke-dashoffset: -100;
+  }
+}
+@media (forced-colors: active) {
+  .track {
+    stroke: GrayText;
+  }
+  .fill {
+    forced-color-adjust: none;
+    stroke: Highlight;
+  }
+}

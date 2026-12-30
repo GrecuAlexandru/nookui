@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "title": "Description List",
+  "description": "Pair labels with values in a responsive list of details.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/description-list/description-list.tsx",
+      "content": "import type { ComponentPropsWithRef, ReactNode } from \"react\";\nimport \"../../foundation/tokens.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport s from \"./description-list.module.css\";\nexport type DescriptionItem = {\n  id: string;\n  term: ReactNode;\n  value: ReactNode;\n  icon?: ReactNode;\n  description?: ReactNode;\n};\nexport type DescriptionListProps = Omit<\n  ComponentPropsWithRef<\"dl\">,\n  \"children\"\n> & {\n  items: readonly DescriptionItem[];\n  size?: ControlSize;\n  orientation?: \"auto\" | \"vertical\" | \"horizontal\";\n  variant?: \"plain\" | \"outline\" | \"soft\";\n  align?: \"start\" | \"end\";\n  divided?: boolean;\n  columns?: 1 | 2 | 3;\n  fallback?: ReactNode;\n};\nexport function DescriptionList({\n  items,\n  size = \"md\",\n  orientation = \"auto\",\n  variant = \"plain\",\n  align = \"start\",\n  divided = false,\n  columns = 1,\n  fallback = \"—\",\n  className,\n  ...props\n}: DescriptionListProps) {\n  return (\n    <div\n      className={ui.box + \" \" + s.box}\n      data-size={size}\n      data-variant={variant}\n    >\n      {variant !== \"plain\" && <SmoothFace />}\n      <dl\n        {...props}\n        className={[s.list, className].filter(Boolean).join(\" \")}\n        data-orientation={orientation}\n        data-align={align}\n        data-divided={divided}\n        data-columns={columns}\n      >\n        {items.map(({ id, term, value, icon, description }) => (\n          <div key={id} className={s.pair}>\n            <dt>\n              {icon}\n              {term}\n            </dt>\n            <dd>\n              {value ?? fallback}\n              {description && <small>{description}</small>}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/description-list/description-list.tsx"
+    },
+    {
+      "path": "registry/primitives/description-list/description-list.module.css",
+      "content": ".box {\n  width: min(100%, var(--nook-details-width, 322px));\n  container-type: inline-size;\n}\n.box:has([data-columns=\"2\"], [data-columns=\"3\"]) {\n  width: min(100%, var(--nook-details-width, 560px));\n}\n.box:not([data-variant=\"plain\"]) {\n  padding: 0 var(--pad);\n}\n.list {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  column-gap: var(--pad);\n  margin: 0;\n  font: var(--nook-label);\n  font-size: var(--fs);\n  overflow-wrap: anywhere;\n}\n.pair {\n  display: grid;\n  grid-template-columns: var(--nook-term-width, 38%) minmax(0, 1fr);\n  gap: 10px;\n  padding-block: calc(var(--pad) * 0.76);\n  align-items: baseline;\n}\n.pair dt {\n  color: var(--nook-muted);\n  font-weight: 400;\n  display: flex;\n  gap: 7px;\n  align-items: center;\n}\n.pair dt svg {\n  flex: none;\n}\n.pair dd {\n  margin: 0;\n}\n.pair small {\n  display: block;\n  color: var(--nook-muted);\n  font: var(--nook-caption);\n  margin-top: 3px;\n}\n.list[data-align=\"end\"] dd {\n  text-align: end;\n}\n.list[data-divided=\"true\"] .pair + .pair {\n  border-block-start: 1px solid var(--nook-border);\n}\n.list[data-orientation=\"vertical\"] .pair {\n  grid-template-columns: minmax(0, 1fr);\n  gap: 3px;\n}\n@container (max-width:235px) {\n  .list[data-orientation=\"auto\"] .pair {\n    grid-template-columns: minmax(0, 1fr);\n    gap: 3px;\n  }\n  .list[data-orientation=\"auto\"] dd {\n    text-align: start;\n  }\n}\n@container (min-width:350px) {\n  .list:is([data-columns=\"2\"], [data-columns=\"3\"]) {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .list:is([data-columns=\"2\"], [data-columns=\"3\"]) .pair:nth-child(2) {\n    border-block-start: none;\n  }\n  .list[data-orientation=\"auto\"]:is([data-columns=\"2\"], [data-columns=\"3\"])\n    .pair {\n    grid-template-columns: minmax(0, 1fr);\n    gap: 3px;\n  }\n}\n@container (min-width:490px) {\n  .list[data-columns=\"3\"] {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n  .list[data-columns=\"3\"] .pair:nth-child(3) {\n    border-block-start: none;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/description-list/description-list.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

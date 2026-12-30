@@ -1,0 +1,163 @@
+.frame {
+  container-type: inline-size;
+  width: min(100%, var(--nook-grid-width, 428px));
+  padding: 1px;
+}
+.scroll {
+  overflow: auto;
+  scroll-padding-block-start: var(--h);
+}
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  table-layout: fixed;
+  font: var(--nook-label);
+  font-size: var(--fs);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.table[aria-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.table :is(th, td) {
+  height: var(--h);
+  box-sizing: border-box;
+  padding: 5px 10px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.table th {
+  background: var(--nook-surface);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--nook-muted);
+  font-size: 0.92em;
+  border-bottom: 1px solid var(--nook-border);
+}
+.table td {
+  font-weight: 400;
+  transition: background-color var(--nook-press);
+}
+.table tr + tr td {
+  border-block-start: 1px solid var(--nook-border);
+}
+.frame[data-variant="striped"] tbody tr:nth-child(even) td {
+  background-color: var(--nook-tint);
+}
+.frame[data-variant="grid"] :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--nook-border);
+}
+.table tr:hover td,
+.table tr:focus-within td {
+  background-color: color-mix(in srgb, var(--nook-accent) 4%, transparent);
+}
+.table :is(td, th):focus {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+}
+.table td[data-editing="true"] {
+  padding: 4px 6px;
+}
+.sort.sort {
+  min-height: calc(var(--h) - 12px);
+  max-width: calc(100% + 10px);
+  min-width: 0;
+  margin-inline: -5px;
+  padding: 2px 5px;
+  color: inherit;
+  gap: 4px;
+  font: inherit;
+}
+.sort > :is(svg:not([data-smooth]), [data-morph]) {
+  flex: none;
+}
+@container (max-width:316px) {
+  .table :is(th, td) {
+    padding-inline: 7px;
+  }
+  .table th {
+    font-size: 12px;
+  }
+  .sort.sort {
+    gap: 2px;
+  }
+  .table .handle {
+    width: 9px;
+  }
+}
+.table th[aria-sort] {
+  color: var(--nook-highlight);
+}
+/* Layer the tint over striped, hovered and sticky backgrounds. */
+.table :is(th[aria-sort], td[data-sorted]) {
+  background-image: linear-gradient(
+    var(--nook-highlight-soft),
+    var(--nook-highlight-soft)
+  );
+}
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 10px;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.handle::after {
+  content: "";
+  height: 42%;
+  width: 1px;
+  background: var(--nook-border);
+  transition: background-color var(--nook-press);
+}
+.handle:is(:hover, :active)::after {
+  background: var(--nook-focus);
+  width: 2px;
+}
+@media (pointer: coarse) {
+  .table .handle {
+    width: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sort > :is(svg:not([data-smooth]), [data-morph]) {
+    animation: sort 220ms var(--nook-snappy);
+  }
+  .frame[data-dragging="false"] col {
+    transition: width 220ms var(--nook-snappy);
+  }
+}
+@keyframes sort {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+.frame[data-density="compact"] :is(th, td) {
+  height: calc(var(--h) - 6px);
+  padding-block: 2px;
+}
+.frame[data-density="relaxed"] :is(th, td) {
+  height: calc(var(--h) + 10px);
+}
+.frame[data-dragging="true"] {
+  cursor: col-resize;
+  user-select: none;
+}
+.handle:active::after {
+  height: 80%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handle::after {
+    transition:
+      height 220ms var(--nook-snappy),
+      background-color var(--nook-press);
+  }
+}

@@ -1,0 +1,183 @@
+.calendar {
+  width: min(100%, calc(var(--h) * 7 + 44px));
+  padding: 12px;
+  font-size: var(--fs);
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 0 9px;
+  padding-inline-start: 5px;
+}
+.header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs, 14px);
+  line-height: 1.35;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+.header button {
+  padding: 0;
+  color: var(--nook-muted);
+}
+.header button:enabled:hover {
+  color: var(--nook-text);
+}
+.header button {
+  scale: var(--nook-mirror, none);
+}
+.viewport {
+  overflow: clip;
+  overflow-clip-margin: 2px;
+  line-height: 1.4;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.grid {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font: inherit;
+}
+.grid th {
+  font-weight: 400;
+  color: var(--nook-muted);
+  font-size: 12px;
+  padding: 4px 0 8px;
+}
+.grid td {
+  padding: 2px;
+}
+.day,
+.extra span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: var(--fs, 14px);
+}
+.day {
+  cursor: pointer;
+  isolation: isolate;
+  --smooth-fill: transparent;
+  --smooth-stroke: transparent;
+  border-radius: 9px;
+  outline: none;
+}
+.extra {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.extra span {
+  margin: 2px;
+}
+.extra,
+.day[data-outside-month] {
+  color: var(--nook-muted);
+  opacity: 0.62;
+  pointer-events: none;
+}
+.day[data-today]::after {
+  content: "";
+  position: absolute;
+  bottom: 9%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.day[data-hovered]:not([data-disabled], [data-unavailable]),
+.day[data-selected] {
+  --smooth-fill: var(--nook-tint);
+}
+.day:has(.selection) {
+  --smooth-fill: transparent;
+  color: var(--nook-control-on, var(--nook-on-accent));
+}
+.selection {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+  --smooth-fill: var(--nook-control-accent, var(--nook-accent));
+  --smooth-stroke: transparent;
+}
+.number {
+  position: relative;
+  pointer-events: none;
+}
+.day[data-focus-visible] {
+  outline: var(--nook-ring);
+  outline-offset: -1px;
+}
+.day:is([data-disabled], [data-unavailable]):not([data-outside-month]) {
+  opacity: var(--nook-disabled);
+  cursor: not-allowed;
+}
+.day[data-unavailable] {
+  text-decoration: line-through;
+}
+.day[data-invalid] {
+  --smooth-stroke: var(--nook-danger-solid);
+}
+/* Keep the hit targets still. The month and selection move independently. */
+.header button:enabled:is(:active, [data-pressed]) {
+  transform: none;
+}
+.day {
+  transition: color var(--nook-press);
+}
+@media (forced-colors: active) {
+  .day[data-selected] {
+    outline: 1px solid Highlight;
+    color: Highlight;
+  }
+  .day:has(.selection) {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Connect the two endpoints across the gaps between grid cells. */
+.viewport[data-range="true"]
+  .day[data-selected]:not([data-outside-month])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -2px;
+  background: color-mix(in srgb, var(--nook-accent) 9%, var(--nook-surface));
+}
+.viewport[data-range="true"] .day[data-selected] {
+  --smooth-fill: transparent;
+}
+.viewport[data-range="true"] .day[data-selected][data-selection-start]::before {
+  inset-inline-start: 50%;
+}
+.viewport[data-range="true"] .day[data-selected][data-selection-end]::before {
+  inset-inline-end: 50%;
+}
+.viewport[data-range="true"]
+  .day[data-selected][data-selection-start][data-selection-end]::before {
+  display: none;
+}
+.viewport[data-range="true"] td:first-child .day::before {
+  border-start-start-radius: 8px;
+  border-end-start-radius: 8px;
+}
+.viewport[data-range="true"] td:last-child .day::before {
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewport[data-preview="true"] .day[data-selected]::before {
+    animation: paint 100ms var(--nook-ease);
+  }
+}
+@keyframes paint {
+  from {
+    opacity: 0;
+  }
+}

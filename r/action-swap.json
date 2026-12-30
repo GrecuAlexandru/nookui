@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap",
+  "title": "Action Swap",
+  "description": "Cycle a button through actions such as Play and Pause.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/button",
+    "@nookui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/components/action-swap/action-swap.tsx",
+      "content": "\"use client\";\nimport { useEffect, type ReactNode } from \"react\";\nimport {\n  Button,\n  type ButtonProps,\n  type ButtonVariant,\n} from \"../../primitives/button/button\";\nimport { Spinner } from \"../../primitives/spinner/spinner\";\nimport { useTask } from \"../../foundation/use-task\";\nimport { useControl } from \"../../foundation/use-control\";\nimport { ActionLabel } from \"../../foundation/action-label\";\nimport s from \"../../foundation/action.module.css\";\nexport type SwapState = {\n  value: string;\n  label: string;\n  icon?: ReactNode;\n  variant?: ButtonVariant;\n  pendingLabel?: string;\n  returnAfter?: number;\n};\nexport type ActionSwapProps = Omit<\n  ButtonProps,\n  \"value\" | \"defaultValue\" | \"onChange\" | \"children\"\n> & {\n  states: readonly SwapState[];\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  onAction?: (next: SwapState, current: SwapState) => unknown;\n  onActionError?: (error: unknown) => void;\n  errorLabel?: string;\n};\nexport function ActionSwap({\n  states,\n  value,\n  defaultValue,\n  onChange,\n  onAction,\n  onActionError,\n  errorLabel = \"Try again\",\n  ref,\n  iconOnly,\n  variant,\n  onClick,\n  ...props\n}: ActionSwapProps) {\n  const [active, set, node] = useControl<string, HTMLButtonElement>(\n    value,\n    defaultValue ?? states[0]?.value ?? \"\",\n    ref,\n  );\n  const index = Math.max(\n      0,\n      states.findIndex((x) => x.value === active),\n    ),\n    current = states[index],\n    next = states[(index + 1) % states.length],\n    first = states[0]?.value;\n  const { phase, run } = useTask(0);\n  const duration = current?.returnAfter;\n  useEffect(() => {\n    if (!duration || !first || active === first || phase === \"pending\") return;\n    const id = setTimeout(() => {\n      set(first);\n      onChange?.(first);\n    }, duration);\n    return () => clearTimeout(id);\n  }, [duration, first, active, set, onChange, phase]);\n  if (!next || !current) return null;\n  const pending = phase === \"pending\",\n    error = phase === \"error\",\n    text = pending\n      ? (next.pendingLabel ?? \"Working\")\n      : error\n        ? errorLabel\n        : current.label;\n  return (\n    <Button\n      aria-label={text}\n      {...props}\n      className={[s.task, props.className].filter(Boolean).join(\" \")}\n      ref={node}\n      variant={error ? \"destructiveSoft\" : (current.variant ?? variant)}\n      iconOnly={iconOnly}\n      aria-busy={pending || props.loading}\n      aria-disabled={pending || props[\"aria-disabled\"]}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented)\n          void run(\n            () => onAction?.(next, current),\n            () => {\n              set(next.value);\n              onChange?.(next.value);\n            },\n            onActionError,\n          );\n      }}\n    >\n      <ActionLabel phase={phase + text}>\n        {pending ? <Spinner size={14} aria-hidden /> : current.icon}\n        {!iconOnly && text}\n      </ActionLabel>\n      <span className={s.sr} role=\"status\">\n        {text}\n      </span>\n    </Button>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/action-swap/action-swap.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

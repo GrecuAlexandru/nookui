@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Pair a text field with a unit, selector or action inside one border.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/input-group/input-group.tsx",
+      "content": "\"use client\";\nimport { useId, type ComponentPropsWithRef, type ReactNode } from \"react\";\nimport \"../../foundation/tokens.css\";\nimport { Feedback } from \"../../foundation/feedback\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport s from \"./input-group.module.css\";\nexport type InputGroupProps = Omit<\n  ComponentPropsWithRef<\"input\">,\n  \"size\" | \"prefix\" | \"children\"\n> & {\n  size?: ControlSize;\n  label?: ReactNode;\n  description?: ReactNode;\n  error?: ReactNode;\n  prefix?: ReactNode;\n  suffix?: ReactNode;\n  variant?: \"outline\" | \"soft\" | \"ghost\" | \"surface\" | \"underlined\";\n  divided?: boolean;\n  rootClassName?: string;\n};\nexport function InputGroup({\n  size = \"md\",\n  variant = \"outline\",\n  label,\n  prefix,\n  suffix,\n  description,\n  error,\n  className,\n  rootClassName,\n  divided,\n  id,\n  ...props\n}: InputGroupProps) {\n  const uid = useId(),\n    hint = uid + \"-hint\",\n    note = error || description;\n  return (\n    <div\n      className={[ui.stack, s.group, rootClassName].filter(Boolean).join(\" \")}\n      data-size={size}\n      data-invalid={!!error || props[\"aria-invalid\"]}\n      data-disabled={props.disabled}\n    >\n      {label && <label htmlFor={id ?? uid}>{label}</label>}\n      <div\n        className={ui.field + \" \" + s.field}\n        data-variant={variant}\n        data-divided={divided}\n      >\n        <SmoothFace />\n        {prefix != null && <span className={s.prefix}>{prefix}</span>}\n        <input\n          {...props}\n          className={[ui.input, s.entry, className].filter(Boolean).join(\" \")}\n          id={id ?? uid}\n          aria-invalid={!!error || props[\"aria-invalid\"]}\n          aria-describedby={\n            [props[\"aria-describedby\"], note && hint]\n              .filter(Boolean)\n              .join(\" \") || undefined\n          }\n        />\n        {suffix != null && <span className={s.suffix}>{suffix}</span>}\n      </div>\n      <Feedback error={error}>\n        {note && (\n          <span\n            id={hint}\n            role={error ? \"alert\" : undefined}\n            className={error ? ui.error : ui.hint}\n          >\n            {note}\n          </span>\n        )}\n      </Feedback>\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/input-group/input-group.tsx"
+    },
+    {
+      "path": "registry/primitives/input-group/input-group.module.css",
+      "content": ".group {\n  width: min(100%, var(--nook-input-group-width, 300px));\n  font-size: var(--fs);\n}\n.group .field {\n  gap: 3px;\n  padding-block: 4px;\n}\n.entry {\n  height: calc(var(--h) - 8px);\n  appearance: none;\n}\n.prefix,\n.suffix {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  max-width: 52%;\n  min-width: 0;\n  overflow-wrap: anywhere;\n  color: var(--nook-muted);\n  font: inherit;\n}\n.prefix:has(button, select) {\n  margin-inline-start: -6px;\n}\n.suffix:has(button, select) {\n  margin-inline-end: -6px;\n}\n.field[data-divided=\"true\"] .prefix {\n  padding-inline-end: 7px;\n  margin-inline-end: 4px;\n  border-inline-end: 1px solid var(--nook-border);\n}\n.field[data-divided=\"true\"] .suffix {\n  padding-inline-start: 7px;\n  margin-inline-start: 4px;\n  border-inline-start: 1px solid var(--nook-border);\n}\n.field select {\n  color: inherit;\n  background: transparent;\n  font: inherit;\n  padding: 4px;\n  border: 0;\n  cursor: pointer;\n}\n.field:has(select:focus-visible) > svg[data-smooth] {\n  --smooth-ring: none;\n}\n.field select:focus-visible {\n  outline: var(--nook-ring);\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/input-group/input-group.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

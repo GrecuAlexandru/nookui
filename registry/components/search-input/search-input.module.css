@@ -1,0 +1,67 @@
+.end {
+  position: absolute;
+  align-self: center;
+  inset-inline-end: 5px;
+  color: var(--nook-muted);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.end kbd {
+  margin-inline-end: 4px;
+  pointer-events: none;
+}
+.search::-webkit-search-cancel-button {
+  display: none;
+}
+.spin {
+  margin-inline: 8px;
+}
+
+.end .clear {
+  --btn-height: clamp(24px, calc(var(--h) - 10px), 32px);
+  --btn-icon: 17px;
+  color: var(--nook-muted);
+}
+.clear:enabled:hover {
+  color: var(--nook-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .end kbd {
+    animation: reveal 220ms var(--nook-snappy);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.76) rotate(-25deg);
+    filter: blur(1px);
+  }
+}
+
+.end > * {
+  grid-area: 1/1;
+}
+.end .clear[inert] {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  scale: 0.76;
+  rotate: -24deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .end .clear {
+    transition:
+      opacity 220ms var(--nook-snappy),
+      scale 220ms var(--nook-snappy),
+      rotate 220ms var(--nook-snappy),
+      visibility 0s,
+      transform var(--nook-button-return);
+  }
+  .end .clear[inert] {
+    transition-delay: 0s, 0s, 0s, 220ms, 0s;
+  }
+  .end .clear:active {
+    transition-duration: 0s;
+  }
+}

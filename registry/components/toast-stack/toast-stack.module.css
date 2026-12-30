@@ -1,0 +1,105 @@
+.viewport {
+  display: flex;
+  flex-direction: column-reverse;
+  position: relative;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  min-width: 0;
+  isolation: isolate;
+  max-width: min(100%, var(--nook-toast-width, 304px));
+}
+.viewport:not([data-position="inline"]) {
+  position: fixed;
+  z-index: 150;
+  max-width: none;
+  width: min(var(--nook-toast-width, 304px) + 16px, 100vw - 16px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 8px;
+}
+.viewport[data-position^="top"] {
+  top: 8px;
+  flex-direction: column;
+}
+.viewport[data-position^="bottom"] {
+  bottom: 8px;
+}
+.viewport[data-position$="right"] {
+  right: 8px;
+}
+.viewport[data-position$="left"] {
+  left: 8px;
+}
+/* Leave a narrow strip visible behind the front toast. Keep one flex
+   layout so entering and leaving the stack both interpolate. */
+.viewport:empty {
+  padding: 0;
+  pointer-events: none;
+}
+.viewport[data-expanded="false"]:not(:hover, :focus-within) {
+  gap: 0;
+}
+.viewport[data-expanded="false"]:not(:hover, :focus-within)
+  .toast:not([data-depth="0"]) {
+  height: 54px;
+  min-height: 0;
+  overflow: visible;
+  scale: calc(1 - min(var(--depth), 4) * 0.045);
+  margin-bottom: -46px;
+  transform-origin: center top;
+}
+.viewport[data-expanded="false"][data-position^="top"]:not(
+    :hover,
+    :focus-within
+  )
+  .toast:not([data-depth="0"]) {
+  margin: -46px 0 0;
+  transform-origin: center bottom;
+}
+.viewport[data-expanded="false"]:not(:hover, :focus-within)
+  .toast:not([data-depth="0"])
+  > :not([data-smooth]) {
+  opacity: 0;
+  pointer-events: none;
+}
+.toast.toast {
+  flex: none;
+  touch-action: pan-y;
+  user-select: none;
+  outline-offset: 2px;
+}
+.toast[data-swipe="move"] {
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+.toast[data-swipe="end"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewport {
+    transition: gap 300ms var(--nook-smooth);
+  }
+  .toast > :not([data-smooth]) {
+    transition: opacity 180ms var(--nook-silk);
+  }
+  .toast {
+    interpolate-size: allow-keywords;
+    animation: land 350ms var(--nook-snappy);
+    transition:
+      scale 300ms var(--nook-smooth),
+      margin 300ms var(--nook-smooth),
+      height 300ms var(--nook-smooth),
+      opacity 180ms var(--nook-silk);
+  }
+  .toast[data-swipe="cancel"] {
+    transition: transform 220ms var(--nook-snappy);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}

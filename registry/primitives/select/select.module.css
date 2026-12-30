@@ -1,0 +1,210 @@
+.outer,
+.root {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nook-text);
+}
+.outer .trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.trigger > [data-morph] {
+  flex: none;
+}
+.trigger:has(.search) {
+  padding-inline-end: 4px;
+  cursor: text;
+}
+.trigger:has(+ svg + .clear) .value,
+.trigger:has(+ svg + .clear) .search {
+  padding-inline-end: 24px;
+}
+button.trigger:focus-within + svg,
+.root[data-open] button.trigger + svg {
+  --input-ring: inline;
+}
+.root[data-disabled] {
+  cursor: not-allowed;
+}
+.root[data-disabled] .trigger {
+  cursor: not-allowed;
+}
+.root[data-disabled] .trigger:has(.search) {
+  opacity: var(--nook-disabled);
+}
+.value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.search::placeholder,
+.value[data-placeholder] {
+  color: var(--nook-muted);
+}
+.arrow,
+.clear,
+.chips button {
+  position: relative;
+  isolation: isolate;
+  --smooth-fill: transparent;
+  --smooth-stroke: var(--smooth-fill);
+  --smooth-inset: 0.5px;
+}
+.arrow,
+.clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  background: none;
+  color: var(--nook-muted);
+  border: 0;
+  border-radius: 6px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(6px);
+  padding: 0;
+}
+.clear {
+  position: absolute;
+  inset-inline-end: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+}
+.arrow:hover,
+.clear:hover {
+  --smooth-fill: var(--nook-tint);
+}
+.root[data-open] .arrow > [data-morph="chevron"] > span {
+  transform: rotate(180deg);
+}
+.hint,
+.heading,
+.empty {
+  display: block;
+  color: var(--nook-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.heading,
+.empty {
+  padding: 9px;
+}
+.heading {
+  font-size: 12px;
+  font-weight: 600;
+}
+.hint[role="alert"] {
+  color: var(--nook-danger);
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border-shape: --nook-smooth(7px);
+  corner-shape: var(--nook-corner-shape);
+  font: inherit;
+  font-weight: 400;
+  font-size: 13px;
+  background: none;
+  --smooth-fill: var(--nook-tint);
+  color: var(--nook-text);
+}
+.chips button:disabled {
+  opacity: var(--nook-disabled);
+  cursor: not-allowed;
+}
+@media (forced-colors: none) {
+  :is(.arrow, .clear, .chips button):focus-visible:has(> svg[data-measured]) {
+    --smooth-ring: inline;
+    outline: none;
+  }
+}
+@media (forced-colors: active) {
+  .trigger:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .changed {
+    display: inline-block;
+    animation: replace 220ms var(--nook-snappy);
+  }
+  .chips button {
+    animation: replace 220ms var(--nook-snappy);
+  }
+}
+@keyframes replace {
+  from {
+    opacity: 0;
+    transform: translateY(0.22em);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .arrow,
+    .clear,
+    .chips button,
+    button.trigger,
+    button.trigger + svg[data-smooth]
+  ) {
+    transition: scale var(--nook-button-return);
+  }
+  button.trigger:enabled:is(:active, [data-pressed]) + svg[data-smooth],
+  :is(.arrow, .clear, .chips button, button.trigger):enabled:is(
+      :active,
+      [data-pressed]
+    ) {
+    scale: var(--nook-button-scale);
+    transition-duration: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .empty {
+    animation: chip 170ms var(--nook-ease);
+  }
+}
+@keyframes chip {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.97);
+  }
+}
+
+/* React Aria puts invalid on Select itself, not on its button. */
+.root[data-invalid] .trigger + svg[data-smooth] {
+  --stroke: var(--nook-danger-solid);
+  --nook-focus: var(--nook-danger-solid);
+}

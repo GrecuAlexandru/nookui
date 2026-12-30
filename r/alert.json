@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "Show a status or error message beside the content it affects.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/alert/alert.tsx",
+      "content": "\"use client\";\nimport { CloseMark } from \"../../foundation/feedback\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./alert.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport { type ControlSize } from \"../../foundation/field\";\nimport ui from \"../../foundation/surface.module.css\";\nimport type { ComponentPropsWithRef, ReactNode } from \"react\";\nexport type AlertProps = Omit<ComponentPropsWithRef<\"div\">, \"title\"> & {\n  title?: ReactNode;\n  icon?: ReactNode;\n  action?: ReactNode;\n  onDismiss?: () => void;\n  tone?: \"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\";\n  variant?: \"soft\" | \"solid\" | \"outline\" | \"surface\";\n  size?: ControlSize;\n};\nexport function Alert({\n  title,\n  icon,\n  children,\n  action,\n  onDismiss,\n  tone = \"neutral\",\n  variant = \"soft\",\n  size = \"md\",\n  className,\n  ...props\n}: AlertProps) {\n  return (\n    <div\n      role={tone === \"danger\" ? \"alert\" : \"status\"}\n      {...props}\n      className={[ui.box, ui.enter, s.alert, className]\n        .filter(Boolean)\n        .join(\" \")}\n      data-tone={tone}\n      data-variant={variant}\n      data-size={size}\n    >\n      <SmoothFace />\n      {icon && <span className={s.icon}>{icon}</span>}\n      <div className={s.copy}>\n        {title && <strong>{title}</strong>}\n        {children}\n        {action && <div>{action}</div>}\n      </div>\n      {onDismiss && (\n        <button\n          className={ui.action}\n          aria-label=\"Dismiss\"\n          type=\"button\"\n          onClick={onDismiss}\n        >\n          <SmoothFace radius={6} />\n          <CloseMark />\n        </button>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/alert/alert.tsx"
+    },
+    {
+      "path": "registry/primitives/alert/alert.module.css",
+      "content": ".alert {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: var(--pad);\n  --tone: var(--nook-text);\n  font-size: var(--fs);\n  line-height: 1.55;\n}\n.alert[data-tone=\"info\"] {\n  --tone: var(--nook-focus);\n}\n.alert[data-tone=\"success\"] {\n  --tone: var(--nook-success);\n}\n.alert[data-tone=\"danger\"] {\n  --tone: var(--nook-danger);\n}\n.alert[data-tone=\"warning\"] {\n  --tone: light-dark(#975100, #ffbc5f);\n}\n.alert[data-variant=\"soft\"] {\n  --smooth-fill: color-mix(in srgb, var(--tone) 9%, var(--nook-surface));\n  --smooth-stroke: transparent;\n}\n.alert[data-variant=\"solid\"] {\n  --smooth-fill: var(--tone);\n  --smooth-stroke: transparent;\n  color: var(--nook-surface);\n}\n.alert[data-variant=\"outline\"] {\n  --smooth-stroke: var(--tone);\n}\n.copy {\n  flex: 1;\n  min-width: 0;\n  display: grid;\n  gap: 3px;\n  overflow-wrap: anywhere;\n  min-width: 0;\n}\n.icon,\n.copy strong {\n  color: var(--tone);\n}\n.icon {\n  margin-top: 2px;\n}\n.alert[data-variant=\"solid\"] :is(.icon, strong, button) {\n  color: inherit;\n}\n.copy strong {\n  font-weight: 550;\n  letter-spacing: -0.012em;\n}\n.alert > button {\n  margin: -5px;\n  font-size: 18px;\n}\n.alert[data-variant=\"solid\"] > button:hover {\n  --smooth-fill: #8884;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  .alert[data-tone=\"danger\"] .icon {\n    animation: notice 260ms var(--nook-ease);\n  }\n  .alert[data-tone=\"success\"] .icon {\n    animation: confirm var(--nook-confirm);\n  }\n  .icon,\n  .copy strong {\n    transition: color 150ms var(--nook-ease);\n  }\n}\n@keyframes notice {\n  25% {\n    rotate: -9deg;\n  }\n  55% {\n    rotate: 6deg;\n  }\n  80% {\n    rotate: -3deg;\n  }\n}\n@keyframes confirm {\n  from {\n    scale: 0.6;\n    opacity: 0;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/alert/alert.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

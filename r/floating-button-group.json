@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-button-group",
+  "title": "Floating Button Group",
+  "description": "Keep related actions and shortcut hints together in a floating toolbar.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/button",
+    "@nookui/tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/components/floating-button-group/floating-button-group.tsx",
+      "content": "\"use client\";\nimport type { ComponentPropsWithRef, ReactNode } from \"react\";\nimport { Toolbar } from \"radix-ui\";\nimport { Button, type ButtonSize } from \"../../primitives/button/button\";\nimport { Tooltip, TooltipGroup } from \"../../primitives/tooltip/tooltip\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport s from \"./floating-button-group.module.css\";\nexport type FloatingAction = {\n  id: string;\n  label: string;\n  shortcut?: string;\n  icon?: ReactNode;\n  iconOnly?: boolean;\n  pressed?: boolean;\n  disabled?: boolean;\n  onSelect?: () => void;\n};\nexport type FloatingButtonGroupProps = Omit<\n  ComponentPropsWithRef<typeof Toolbar.Root>,\n  \"children\"\n> & {\n  items: readonly (FloatingAction | { separator: true; id: string })[];\n  label: string;\n  variant?: \"floating\" | \"muted\";\n  iconOnly?: boolean;\n  size?: ButtonSize;\n  disabled?: boolean;\n  tooltipSide?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  onAction?: (id: string) => void;\n};\nexport function FloatingButtonGroup({\n  items,\n  label,\n  iconOnly = true,\n  size,\n  orientation = \"horizontal\",\n  variant = \"floating\",\n  disabled,\n  tooltipSide,\n  onAction,\n  className,\n  ...props\n}: FloatingButtonGroupProps) {\n  return (\n    <Toolbar.Root\n      aria-label={label}\n      {...props}\n      orientation={orientation}\n      className={[s.toolbar, className].join(\" \")}\n      data-variant={variant}\n    >\n      <SmoothFace />\n      <TooltipGroup>\n        {items.map((i) => {\n          if (\"separator\" in i)\n            return <Toolbar.Separator key={i.id} className={s.rule} />;\n          const compact = !!i.icon && (i.iconOnly ?? iconOnly);\n          return (\n            <Tooltip\n              key={i.id}\n              content={i.label}\n              shortcut={i.shortcut}\n              disabled={!compact && !i.shortcut}\n              side={\n                tooltipSide ?? (orientation === \"vertical\" ? \"right\" : \"top\")\n              }\n            >\n              <Toolbar.Button asChild disabled={disabled || i.disabled}>\n                <Button\n                  size={size}\n                  variant={i.pressed ? \"primary\" : \"ghost\"}\n                  iconOnly={compact}\n                  aria-label={i.label}\n                  aria-pressed={i.pressed}\n                  onClick={() => {\n                    i.onSelect?.();\n                    onAction?.(i.id);\n                  }}\n                >\n                  {i.icon}\n                  {!compact && i.label}\n                </Button>\n              </Toolbar.Button>\n            </Tooltip>\n          );\n        })}\n      </TooltipGroup>\n    </Toolbar.Root>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/floating-button-group/floating-button-group.tsx"
+    },
+    {
+      "path": "registry/components/floating-button-group/floating-button-group.module.css",
+      "content": ".toolbar {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  max-width: 100%;\n  padding: 5px;\n  border-radius: 11px;\n  corner-shape: var(--nook-corner-shape);\n  border-shape: --nook-smooth(11px);\n  --smooth-fill: var(--nook-surface);\n  --smooth-stroke: var(--nook-border);\n  box-shadow: var(--nook-raised);\n}\n.toolbar[data-variant=\"muted\"] {\n  --smooth-fill: var(--nook-tint);\n  --smooth-stroke: transparent;\n  box-shadow: none;\n}\n.toolbar[data-orientation=\"vertical\"] {\n  flex-direction: column;\n}\n.toolbar[data-orientation=\"horizontal\"] {\n  flex-wrap: wrap;\n}\n.rule {\n  background: var(--nook-border);\n  margin: 4px;\n  width: 1px;\n  height: 18px;\n}\n.toolbar[data-orientation=\"vertical\"] .rule {\n  height: 1px;\n  width: 18px;\n}\n.toolbar button:not([aria-pressed=\"true\"]):hover {\n  --btn-hover: color-mix(in srgb, var(--nook-text) 7%, transparent);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .toolbar button[aria-pressed=\"true\"] span > svg {\n    animation: mark 220ms var(--nook-snappy);\n  }\n  .toolbar button span {\n    transition: translate 220ms var(--nook-snappy);\n  }\n  .toolbar button:is(:hover, :focus-visible):enabled span {\n    translate: 0 -1px;\n  }\n}\n@keyframes mark {\n  from {\n    scale: 0.72;\n    rotate: -6deg;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/floating-button-group/floating-button-group.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

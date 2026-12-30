@@ -1,0 +1,23 @@
+.cell {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1.5;
+  overflow: clip;
+  min-inline-size: 0.18em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cell:has(.strip:not(:empty)) .measure {
+  visibility: hidden;
+}
+.strip,
+.strip > span {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.strip > span {
+  white-space: pre;
+  text-align: center;
+}

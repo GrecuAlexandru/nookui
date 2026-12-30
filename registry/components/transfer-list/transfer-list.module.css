@@ -1,0 +1,125 @@
+.root {
+  width: min(100%, var(--nook-transfer-width, 540px));
+  container-type: inline-size;
+}
+.panels {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 9px;
+  position: relative;
+  padding: 14px;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.title,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.title strong {
+  font-weight: 550;
+}
+.title span,
+.empty,
+.footer > span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--nook-muted);
+  font-variant-numeric: tabular-nums;
+}
+.list {
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  --option-height: 36px;
+
+  padding: 3px;
+  margin: -3px;
+}
+/* Short pools let the moving option cross the gap between panels. */
+.list[data-scroll="true"] {
+  max-height: calc(6.5 * var(--option-height) + 6px);
+  overflow: hidden auto;
+}
+.row {
+  display: grid;
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the moving label legible as it passes over other rows and actions. */
+  .row[data-arriving="true"] {
+    position: relative;
+    border-radius: 8px;
+    corner-shape: var(--nook-corner-shape);
+    border-shape: --nook-smooth(8px);
+    animation: settle 220ms var(--nook-snappy);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel any in-flight Motion projection as soon as the OS setting changes. */
+  .row {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+@keyframes settle {
+  0%,
+  45% {
+    z-index: 2;
+    background-color: var(--nook-surface);
+    box-shadow: var(--nook-raised);
+  }
+  100% {
+    z-index: 2;
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+.list .option {
+  padding: 3px 4px;
+  box-sizing: border-box;
+  min-height: var(--option-height);
+}
+.root[data-readonly="true"] .option:has(input:not([data-fixed="true"])) {
+  opacity: 1;
+  cursor: default;
+}
+.empty {
+  padding: 8px 4px;
+}
+.footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--nook-border);
+}
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container (max-width:425px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .panel {
+    padding: 12px;
+  }
+}
+@media (pointer: coarse) {
+  .list {
+    --option-height: 44px;
+  }
+}

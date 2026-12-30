@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Reserve space for text, images or blocks while content loads.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/skeleton/skeleton.tsx",
+      "content": "\"use client\";\nimport \"../../foundation/tokens.css\";\nimport s from \"./skeleton.module.css\";\nimport { SmoothFace } from \"../../foundation/smooth-face\";\nimport type { CSSProperties, ComponentPropsWithRef } from \"react\";\nexport type SkeletonProps = ComponentPropsWithRef<\"div\"> & {\n  loading?: boolean;\n  variant?: \"text\" | \"circle\" | \"block\";\n  animation?: \"pulse\" | \"wave\" | \"none\";\n  lines?: number;\n  width?: CSSProperties[\"width\"];\n  height?: CSSProperties[\"height\"];\n};\nexport function Skeleton({\n  loading = true,\n  variant = \"text\",\n  animation = \"wave\",\n  lines = 1,\n  width,\n  height,\n  children,\n  style,\n  className,\n  ...props\n}: SkeletonProps) {\n  return (\n    <div\n      {...props}\n      aria-busy={loading}\n      className={[s.root, className].filter(Boolean).join(\" \")}\n      style={style}\n    >\n      {loading\n        ? Array.from({ length: variant === \"text\" ? lines : 1 }, (_, i) => (\n            <span\n              key={i}\n              aria-hidden\n              className={s.shape}\n              data-animation={animation}\n              data-variant={variant}\n              style={{\n                width:\n                  width ??\n                  (variant === \"circle\"\n                    ? 40\n                    : lines > 1 && i === lines - 1\n                      ? \"65%\"\n                      : \"100%\"),\n                height:\n                  height ??\n                  (variant === \"circle\"\n                    ? (width ?? 40)\n                    : variant === \"block\"\n                      ? 88\n                      : 12),\n              }}\n            >\n              {variant !== \"circle\" && (\n                <SmoothFace radius={variant === \"text\" ? 5 : 11} />\n              )}\n            </span>\n          ))\n        : children}\n    </div>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/skeleton/skeleton.tsx"
+    },
+    {
+      "path": "registry/primitives/skeleton/skeleton.module.css",
+      "content": ".root {\n  display: grid;\n  gap: 9px;\n  min-width: 0;\n}\n.shape {\n  display: block;\n  position: relative;\n  isolation: isolate;\n  --smooth-fill: var(--nook-border);\n}\n.shape[data-variant=\"circle\"] {\n  background: var(--nook-border);\n  border-radius: 50%;\n}\n@media (prefers-reduced-motion: no-preference) {\n  .root[aria-busy=\"false\"] {\n    animation: reveal 185ms var(--nook-ease);\n  }\n  .shape[data-animation=\"pulse\"] {\n    animation: pulse 1.5s ease-in-out infinite alternate;\n  }\n  .shape[data-animation=\"wave\"] {\n    mask-image: linear-gradient(102deg, #000 38%, #0005 50%, #000 62%);\n    mask-size: 300% 100%;\n    animation: wave 1.7s linear infinite;\n  }\n}\n@keyframes pulse {\n  to {\n    opacity: 0.4;\n  }\n}\n@keyframes wave {\n  from {\n    mask-position: 100%;\n  }\n  to {\n    mask-position: 0;\n  }\n}\n\n@keyframes reveal {\n  from {\n    opacity: 0;\n    filter: blur(1.5px);\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/skeleton/skeleton.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

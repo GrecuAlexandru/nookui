@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-morph",
+  "title": "Icon Morph",
+  "description": "Animate an icon between paired states such as Play and Pause.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/icon-morph/icon-morph.tsx",
+      "content": "\"use client\";\n\nexport { IconMorph, type IconMorphProps } from \"../../foundation/icon-morph\";\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/icon-morph/icon-morph.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

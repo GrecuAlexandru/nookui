@@ -1,0 +1,73 @@
+.content {
+  overflow: hidden;
+}
+.body {
+  padding: 10px var(--pad) var(--pad);
+  font: var(--nook-body);
+  font-size: var(--fs);
+  color: var(--nook-muted);
+  overflow-wrap: anywhere;
+}
+.arrow {
+  flex: none;
+  margin-inline-start: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content[data-state="open"] {
+    animation: down 300ms var(--nook-smooth);
+  }
+  .content[data-state="open"] .body {
+    animation: copy 170ms 30ms var(--nook-ease) backwards;
+  }
+  .content[data-state="closed"] {
+    animation: up 300ms var(--nook-smooth);
+  }
+}
+@keyframes down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+@keyframes up {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.root {
+  display: grid;
+  padding: 4px;
+}
+.heading {
+  margin: 0;
+}
+.root .item + .item {
+  border-top: 1px solid var(--nook-border);
+}
+.root[data-variant="separated"] {
+  padding: 0;
+  gap: 7px;
+}
+.root[data-variant="separated"] .item {
+  border: 0;
+  position: relative;
+  isolation: isolate;
+  padding: 4px;
+}
+.trigger {
+  padding-block: 10px;
+}
+
+@keyframes copy {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

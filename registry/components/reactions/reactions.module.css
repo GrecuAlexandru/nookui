@@ -1,0 +1,74 @@
+.root {
+  display: flex;
+  align-items: center;
+  --reaction-height: 31px;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.root[data-size="sm"] {
+  --reaction-height: 27px;
+}
+.root[data-size="lg"] {
+  --reaction-height: 36px;
+}
+.root .add,
+.cell button {
+  --btn-height: var(--reaction-height);
+}
+.cell button {
+  padding-inline: 8px;
+}
+.cell button > span {
+  gap: 5px;
+}
+.root .add[aria-expanded="true"] {
+  --btn-rest: var(--nook-tint);
+}
+.cell .count {
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.icon,
+.static {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+.static {
+  font: var(--nook-label);
+  padding: 4px 7px;
+}
+.icon svg {
+  width: max(16px, 1.1em);
+  height: max(16px, 1.1em);
+}
+@media (pointer: coarse) {
+  .root[data-size] {
+    --reaction-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    animation: land 220ms var(--nook-snappy);
+  }
+  .cell[data-active="true"] .icon {
+    animation: cheer 220ms var(--nook-snappy);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0.5;
+    scale: 0.78;
+  }
+}
+@keyframes cheer {
+  from {
+    rotate: -16deg;
+    scale: 0.66;
+    translate: 0 2px;
+  }
+}

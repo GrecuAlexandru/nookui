@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switch",
+  "title": "Theme Switch",
+  "description": "Choose a light or dark theme with an animated toggle.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/icon-morph",
+    "@nookui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/theme-switch/theme-switch.tsx",
+      "content": "\"use client\";\nimport { Button, type ButtonProps } from \"../../primitives/button/button\";\nimport { IconMorph } from \"../../primitives/icon-morph/icon-morph\";\nimport { useControl } from \"../../foundation/use-control\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport {\n  ContrastIcon,\n  MoonStarIcon,\n  SunriseIcon,\n  MoonsetIcon,\n} from \"@hugeicons/core-free-icons\";\nimport s from \"./theme-switch.module.css\";\ntype Theme = \"light\" | \"dark\";\nexport type ThemeSwitchProps = Omit<\n  ButtonProps,\n  \"children\" | \"value\" | \"defaultValue\" | \"onChange\"\n> & {\n  value?: Theme;\n  defaultValue?: Theme;\n  onChange?: (theme: Theme) => void;\n  effect?: \"eclipse\" | \"rise\" | \"rotate\" | \"split\";\n  label?: string;\n};\nexport function ThemeSwitch({\n  value,\n  defaultValue = \"light\",\n  onChange,\n  effect = \"eclipse\",\n  ref,\n  iconOnly = true,\n  label = \"Switch theme\",\n  variant = \"secondary\",\n  onClick,\n  ...props\n}: ThemeSwitchProps) {\n  const [theme, set, node] = useControl<Theme, HTMLButtonElement>(\n    value,\n    defaultValue,\n    ref,\n  );\n  const dark = theme === \"dark\";\n  return (\n    <Button\n      aria-label={label}\n      {...props}\n      iconOnly={iconOnly}\n      variant={variant}\n      ref={node}\n      aria-pressed={dark}\n      onClick={(e) => {\n        onClick?.(e);\n        if (e.defaultPrevented) return;\n        const next = dark ? \"light\" : \"dark\";\n        set(next);\n        onChange?.(next);\n      }}\n    >\n      <IconMorph\n        name=\"theme\"\n        active={dark}\n        className={s.sky}\n        data-effect={effect}\n        size=\"button\"\n        icons={\n          effect === \"rise\"\n            ? [\n                <HugeiconsIcon icon={SunriseIcon} strokeWidth={1.75} />,\n                <HugeiconsIcon icon={MoonsetIcon} strokeWidth={1.75} />,\n              ]\n            : effect === \"split\"\n              ? [\n                  <HugeiconsIcon icon={ContrastIcon} strokeWidth={1.75} />,\n                  <HugeiconsIcon icon={MoonStarIcon} strokeWidth={1.75} />,\n                ]\n              : undefined\n        }\n      />\n      {!iconOnly && label}\n    </Button>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/theme-switch/theme-switch.tsx"
+    },
+    {
+      "path": "registry/components/theme-switch/theme-switch.module.css",
+      "content": ".sky {\n  padding: 1px;\n  box-sizing: content-box;\n  overflow: clip;\n  --exit: scale(0.4) translate(50%, -50%) rotate(-40deg);\n}\n.sky[data-effect=\"rise\"] {\n  --exit: translateY(105%) rotate(25deg);\n}\n.sky[data-effect=\"rotate\"] {\n  --exit: rotate(-150deg) scale(0.5);\n}\n.sky[data-effect=\"split\"] {\n  --exit: scaleX(0.82);\n}\n.sky[data-effect][data-active=\"false\"] > span:last-child,\n.sky[data-effect][data-active=\"true\"] > span:first-child:not(:only-child) {\n  transform: var(--exit);\n}\n.sky[data-effect=\"split\"] > span {\n  clip-path: inset(0);\n}\n.sky[data-effect=\"split\"][data-active=\"false\"] > span:last-child,\n.sky[data-effect=\"split\"][data-active=\"true\"] > span:first-child {\n  clip-path: inset(0 50%);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .sky[data-effect=\"split\"] > span {\n    transition-property: transform, opacity, clip-path;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/theme-switch/theme-switch.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

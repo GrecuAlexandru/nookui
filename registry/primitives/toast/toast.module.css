@@ -1,0 +1,85 @@
+.viewport {
+  position: fixed;
+  z-index: 150;
+  width: min(var(--nook-toast-width, 304px), calc(100vw - 32px));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  inset: auto 16px 16px auto;
+  pointer-events: none;
+  outline: none;
+}
+.viewport[data-position^="top"] {
+  top: 16px;
+  bottom: auto;
+}
+.viewport[data-position$="left"] {
+  left: 16px;
+  right: auto;
+}
+.viewport:is([data-position="top"], [data-position="bottom"]) {
+  left: 50%;
+  translate: -50% 0;
+}
+.toast.toast {
+  pointer-events: auto;
+}
+.toast.toast button {
+  font-size: 13px;
+  font-weight: 510;
+}
+.toast button[aria-label="Dismiss"] {
+  color: var(--nook-muted);
+  padding: 0;
+}
+.toast.toast[data-variant="inverse"] {
+  --smooth-stroke: transparent;
+  --smooth-fill: var(--nook-text);
+  color: var(--nook-surface);
+}
+.toast.toast[data-variant="inverse"] :is(span, div, button) {
+  color: inherit;
+}
+.toast.toast[data-variant="inverse"] > div > div + div {
+  opacity: 0.78;
+}
+
+.toast.toast[data-variant="inverse"] button:hover {
+  --smooth-fill: #8884;
+}
+.viewport[data-position^="top"] .toast {
+  --enter-y: -12px;
+}
+.toast[data-swipe="move"] {
+  transform: translate(
+    var(--radix-toast-swipe-move-x),
+    var(--radix-toast-swipe-move-y)
+  );
+}
+.toast[data-swipe="cancel"] {
+  transform: translate(0);
+  transition: transform var(--nook-press) var(--nook-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast[data-state="open"] {
+    animation: arrive 350ms var(--nook-snappy);
+  }
+  .toast[data-swipe="move"] {
+    animation: none;
+  }
+  .toast[data-state="closed"] {
+    animation: leave 120ms forwards;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 12px)) scale(0.97);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 12px)) scale(0.98);
+  }
+}

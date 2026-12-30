@@ -1,0 +1,80 @@
+.frame {
+  width: min(100%, var(--nook-tree-select-width, 274px));
+  font-size: var(--fs);
+}
+.field.field {
+  padding: 0;
+  padding-inline-end: 4px;
+  gap: 0;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  min-width: 0;
+  flex: 1;
+  background: none;
+  color: inherit;
+  padding-block: 5px;
+  padding-inline: 11px 8px;
+  text-align: start;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.trigger:is([aria-disabled="true"], :disabled) {
+  cursor: default;
+}
+.trigger:focus-visible {
+  outline: none;
+}
+.field:has(.trigger:focus-visible) > svg[data-smooth] {
+  --smooth-ring: block;
+}
+@media (forced-colors: active) {
+  .field:has(.trigger:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: var(--nook-ring-gap);
+  }
+}
+.trigger > span[data-empty] {
+  flex: 1;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.trigger span[data-empty="true"],
+.trigger svg {
+  color: var(--nook-muted);
+}
+.trigger svg {
+  flex: none;
+}
+.panel.panel {
+  --overlay-enter: 180ms var(--nook-silk);
+  width: min(
+    var(--nook-tree-menu-width, 292px),
+    var(--radix-popover-content-available-width)
+  );
+}
+.panel.panel > div {
+  padding: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .field {
+    transition: transform var(--nook-button-return);
+  }
+  .field:has(.trigger:enabled:not([aria-disabled="true"]):active) {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0ms;
+  }
+  .trigger > span[data-empty] {
+    animation: swap 220ms var(--nook-snappy);
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    translate: 0 2px;
+  }
+}

@@ -1,0 +1,223 @@
+.frame {
+  width: min(100%, var(--nook-chat-width, 392px));
+  padding: 0;
+  font: var(--nook-body);
+  font-size: var(--fs);
+}
+.wrapper {
+  position: relative;
+  margin: 3px 4px;
+}
+.log {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.log:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: -2px;
+}
+.messages {
+  padding: 10px 11px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.message {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 7px;
+  align-items: start;
+}
+.message[data-group="true"] {
+  margin-top: -7px;
+}
+.message > span {
+  width: 26px;
+}
+.body {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.body strong {
+  font: var(--nook-caption);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.line {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 3px;
+  min-width: 0;
+}
+.frame[data-mode="bubbles"] [data-own="true"] .line {
+  flex-direction: row-reverse;
+}
+.line .react {
+  --btn-height: 28px;
+  color: var(--nook-muted);
+  flex-shrink: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .message:not(:hover, :focus-within) .react:not([aria-expanded="true"]) {
+    opacity: 0;
+  }
+}
+.bubble {
+  position: relative;
+  isolation: isolate;
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+  padding: 8px 11px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+.frame[data-mode="bubbles"] .message[data-own="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline-start: 24px;
+}
+.frame[data-mode="bubbles"] [data-own="true"] .body {
+  justify-items: end;
+}
+.frame[data-mode="bubbles"] [data-own="true"] .bubble {
+  --smooth-fill: var(--nook-control-accent, var(--nook-accent));
+  color: var(--nook-control-on, var(--nook-on-accent));
+}
+.frame[data-mode="transcript"] .bubble {
+  padding: 0;
+  --smooth-fill: transparent;
+}
+.row,
+.meta,
+.attachment,
+.inputRow,
+.static,
+.delivery {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.meta,
+.typing,
+.error {
+  font: var(--nook-caption);
+  font-size: 12px;
+  color: var(--nook-muted);
+}
+.meta [role="alert"],
+.error {
+  color: var(--nook-danger);
+}
+.meta {
+  min-height: 15px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  padding-inline: 3px;
+}
+.delivery {
+  gap: 3px;
+}
+.delivery[data-status="read"] svg {
+  color: var(--nook-focus);
+}
+.row {
+  padding-block: 1px;
+  max-width: 100%;
+}
+.row .reaction,
+.static {
+  --btn-height: 26px;
+  font-size: 12px;
+  padding-inline: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.row .reaction > span {
+  gap: 4px;
+}
+.row .reaction[aria-pressed="true"] {
+  --btn-border: var(--nook-edge);
+}
+.composer {
+  border-top: 1px solid var(--nook-border);
+  padding: 10px;
+}
+.inputRow {
+  position: relative;
+  isolation: isolate;
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  padding: 5px;
+  gap: 2px;
+}
+.inputRow > span {
+  flex: 1;
+  min-width: 0;
+}
+.inputRow .messageInput {
+  padding-inline: 7px;
+  padding-block: 6px;
+}
+.inputRow button {
+  flex: none;
+}
+.composer > .row {
+  margin-bottom: 7px;
+}
+@media (pointer: coarse) {
+  .row .reaction,
+  .line .react {
+    --btn-height: 36px;
+  }
+}
+.error,
+.typing {
+  padding: 6px;
+}
+.file {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wrapper .latest {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-start: 50%;
+  translate: -50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .latest,
+  .row button,
+  .error,
+  .typing {
+    animation: appear 220ms var(--nook-snappy);
+  }
+  .line .react {
+    transition:
+      opacity 150ms var(--nook-snappy),
+      transform var(--nook-button-return);
+  }
+  .delivery {
+    animation: appear 220ms var(--nook-snappy);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+.row .count {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  line-height: 1.15;
+}

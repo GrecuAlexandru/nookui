@@ -1,0 +1,101 @@
+.frame {
+  padding: 1px;
+}
+.scroll {
+  overflow: auto;
+}
+.frame table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: start;
+  font-size: var(--fs);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.frame :is(td, th) {
+  padding: calc(var(--pad) * 0.65) var(--pad);
+  text-align: start;
+}
+.frame th {
+  font-weight: 550;
+  color: var(--nook-muted);
+  background: var(--nook-surface);
+  font-size: 0.92em;
+}
+.frame thead[data-sticky="true"] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.frame td {
+  border-top: 1px solid var(--nook-border);
+}
+.frame .sort {
+  min-height: 0;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  font: inherit;
+  color: inherit;
+  gap: 4px;
+}
+.frame th:not([aria-sort]) .sort:hover {
+  color: var(--nook-text);
+}
+.frame th[aria-sort] {
+  color: var(--nook-highlight);
+}
+/* Layer the tint over striped, selected and sticky backgrounds. */
+.frame :is(th[aria-sort], td[data-sorted]) {
+  background-image: linear-gradient(
+    var(--nook-highlight-soft),
+    var(--nook-highlight-soft)
+  );
+}
+.frame tr {
+  transition: background var(--nook-press);
+}
+.frame[data-variant="striped"] tbody tr:nth-child(even),
+.frame tbody tr:hover {
+  background: var(--nook-tint);
+}
+.frame[data-variant="grid"] :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--nook-border);
+}
+.frame tbody tr[data-selected="true"] {
+  background: color-mix(in srgb, var(--nook-focus) 10%, var(--nook-surface));
+}
+
+.frame td[role="status"] > span {
+  display: inline-block;
+  color: var(--nook-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame table[aria-busy="true"] td[role="status"] > span {
+    animation: wait 850ms ease-in-out infinite alternate;
+  }
+  .arrows {
+    animation: sort 220ms var(--nook-snappy);
+  }
+}
+@keyframes sort {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+@keyframes wait {
+  to {
+    opacity: 0.62;
+  }
+}
+.arrows {
+  flex: none;
+}
+
+.frame[data-density="compact"] :is(td, th) {
+  padding-block: 4px;
+}
+.frame[data-density="relaxed"] :is(td, th) {
+  padding-block: calc(var(--pad) + 2px);
+}

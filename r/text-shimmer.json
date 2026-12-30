@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-shimmer",
+  "title": "Text Shimmer",
+  "description": "Sweep a highlight across a status label while work is in progress.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/text-shimmer/text-shimmer.tsx",
+      "content": "\"use client\";\nimport {\n  useEffect,\n  useImperativeHandle,\n  useRef,\n  type CSSProperties,\n} from \"react\";\nimport type { MotionTextProps } from \"../../foundation/kinetic\";\nimport \"../../foundation/tokens.css\";\nimport k from \"../../foundation/kinetic.module.css\";\nimport s from \"./text-shimmer.module.css\";\n\nexport type TextShimmerProps = Omit<MotionTextProps, \"stagger\"> & {\n  active?: boolean;\n  repeat?: number | \"infinite\";\n  direction?: \"forward\" | \"reverse\";\n  highlight?: string;\n  band?: number;\n};\nexport function TextShimmer({\n  children,\n  ref,\n  size,\n  className,\n  style,\n  active = true,\n  duration = 1700,\n  repeat = \"infinite\",\n  direction = \"forward\",\n  highlight,\n  band = 1.5,\n  ...props\n}: TextShimmerProps) {\n  const node = useRef<HTMLSpanElement>(null);\n  useImperativeHandle(ref, () => node.current!, []);\n  useEffect(() => {\n    const el = node.current!;\n    if (!active) return;\n    let visible = true;\n    function sync() {\n      el.style.animationPlayState =\n        visible && !document.hidden ? \"running\" : \"paused\";\n    }\n    const observer =\n      typeof IntersectionObserver === \"undefined\"\n        ? null\n        : new IntersectionObserver((entries) => {\n            visible = entries.at(-1)?.isIntersecting ?? true;\n            sync();\n          });\n    observer?.observe(el);\n    document.addEventListener(\"visibilitychange\", sync);\n    sync();\n    return () => {\n      observer?.disconnect();\n      document.removeEventListener(\"visibilitychange\", sync);\n    };\n  }, [active]);\n  return (\n    <span\n      ref={node}\n      className={[k.text, s.shimmer, className].filter(Boolean).join(\" \")}\n      {...props}\n      data-size={size}\n      data-active={active && duration > 0}\n      data-direction={direction}\n      style={\n        {\n          \"--band\": Math.max(0.1, band) + \"em\",\n          \"--shine\": highlight,\n          \"--time\": duration + \"ms\",\n          \"--repeat\": typeof repeat === \"number\" ? Math.max(0, repeat) : repeat,\n          ...style,\n        } as CSSProperties\n      }\n    >\n      <span key={children}>{children}</span>\n    </span>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/text-shimmer/text-shimmer.tsx"
+    },
+    {
+      "path": "registry/primitives/text-shimmer/text-shimmer.module.css",
+      "content": ".shimmer {\n  font-weight: 550;\n  --base: var(--nook-muted);\n  --peak: var(--shine, var(--nook-text));\n  --dir: normal;\n}\n.shimmer[data-direction=\"reverse\"] {\n  --dir: reverse;\n}\n@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {\n  @supports (background-clip: text) {\n    .shimmer[data-active=\"true\"] {\n      background-image: linear-gradient(\n        100deg,\n        var(--base) calc(50% - var(--band)),\n        var(--peak) 50%,\n        var(--base) calc(50% + var(--band))\n      );\n      background-size: calc(200% + 2 * var(--band)) 100%;\n      background-position: 0 50%;\n      background-clip: text;\n      color: transparent;\n      animation: sweep var(--time) linear var(--repeat) var(--dir);\n    }\n  }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .shimmer[data-active=\"false\"] > span {\n    animation: settle 220ms var(--nook-snappy);\n  }\n}\n@keyframes settle {\n  from {\n    opacity: 0.5;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@keyframes sweep {\n  from {\n    background-position: calc(100% - var(--nook-inline-start, 0%)) 50%;\n  }\n  85%,\n  to {\n    background-position: var(--nook-inline-start, 0%) 50%;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/primitives/text-shimmer/text-shimmer.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

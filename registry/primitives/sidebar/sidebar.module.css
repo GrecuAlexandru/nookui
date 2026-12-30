@@ -1,0 +1,120 @@
+.nav {
+  width: min(100%, var(--nook-sidebar-width, 248px));
+  padding: 8px;
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  overflow: hidden;
+  font-size: var(--fs);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 530;
+  gap: 6px;
+  padding-inline-start: 6px;
+  min-width: 0;
+}
+.nav a {
+  text-decoration: none;
+}
+.nav small {
+  margin-inline-start: auto;
+  opacity: 0.8;
+}
+.heading {
+  padding: 7px 10px;
+  color: var(--nook-muted);
+  font: var(--nook-caption);
+}
+.nav[data-collapsed="true"] {
+  width: min(100%, var(--nook-sidebar-collapsed-width, calc(var(--h) + 18px)));
+}
+.nav[data-collapsed="true"] :is(.item, .header) {
+  justify-content: center;
+  padding-inline: 0;
+  gap: 0;
+}
+.nav[data-collapsed="true"] .header {
+  flex-direction: column;
+  gap: 6px;
+}
+.list,
+.list [role="group"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nook-sidebar-gap, 2px);
+}
+.list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  gap: 8px;
+}
+.nav svg:not([data-smooth]) {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav {
+    transition: width 220ms var(--nook-snappy);
+  }
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav .item:not([aria-current]):hover {
+  --smooth-fill: transparent;
+}
+.nav[data-variant="soft"] [data-glide] {
+  --smooth-fill: var(--nook-surface);
+}
+.nav [aria-current="page"] {
+  font-weight: 500;
+}
+.nav:is([data-selection="soft"], [data-selection="line"]) .item[aria-current] {
+  --smooth-fill: color-mix(in srgb, var(--nook-focus) 10%, var(--nook-surface));
+  color: var(--nook-focus);
+}
+.nav[data-selection="line"] .item[aria-current] {
+  --smooth-fill: transparent;
+}
+.nav[data-selection="line"] .item[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1px;
+  inset-block: 25%;
+  width: 3px;
+  background: currentColor;
+  border-radius: 999px;
+}
+.toggle:dir(rtl) {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name,
+  .nav small,
+  .heading {
+    animation: label 220ms var(--nook-snappy) backwards;
+  }
+  .nav .item[aria-current]::before {
+    animation: mark 220ms var(--nook-snappy);
+  }
+}
+@keyframes mark {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+}
+@keyframes label {
+  from {
+    opacity: 0;
+    translate: -5px 0;
+  }
+}

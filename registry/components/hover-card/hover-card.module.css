@@ -1,0 +1,16 @@
+.panel.panel {
+  width: min(
+    var(--nook-hover-width, 288px),
+    var(--radix-popover-content-available-width)
+  );
+  max-height: var(--radix-popover-content-available-height);
+  padding: var(--space);
+  --overlay-enter: 140ms var(--nook-swift);
+  overflow: visible;
+}
+.scroll {
+  overflow: auto;
+  max-height: calc(
+    var(--radix-popover-content-available-height) - var(--space) * 2
+  );
+}

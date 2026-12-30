@@ -1,0 +1,6 @@
+.primary.primary {
+  --btn-rest: var(--nook-highlight-fill);
+  --btn-hover: color-mix(in srgb, var(--nook-highlight-fill) 91%, black);
+  --btn-down: color-mix(in srgb, var(--nook-highlight-fill) 82%, black);
+  color: var(--nook-on-highlight);
+}

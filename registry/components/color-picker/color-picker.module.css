@@ -1,0 +1,320 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+  --h: 34px;
+  --fs: 13px;
+  font: var(--nook-label);
+  color: var(--nook-text);
+}
+.panel[data-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.plane {
+  position: relative;
+  width: 100%;
+  height: clamp(144px, 47cqi, 194px);
+  border-radius: 10px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(10px);
+}
+.rail > [data-vertical] {
+  flex: 1;
+}
+.rail .strip {
+  --knob: 17px;
+  --thickness: 10px;
+  --accent: transparent;
+  height: 26px;
+}
+/* The Nook slider insets thumb centers by half their diameter at the ends. */
+.strip > span:first-child {
+  background: linear-gradient(
+      to right,
+      #f00,
+      #ff0,
+      #0f0,
+      #0ff,
+      #00f,
+      #f0f,
+      #f00
+    )
+    center / calc(100% - var(--knob)) 100% no-repeat #f00;
+}
+.rail[data-channel="alpha"] .strip > span:first-child {
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(var(--knob) / 2),
+      var(--opaque) calc(100% - var(--knob) / 2)
+    ),
+    repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0/10px 10px;
+}
+.strip [role="slider"] {
+  background: var(--tone);
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px #0003,
+    0 1px 5px #0003;
+}
+.thumb {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border: 2px solid white;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 0 1px #0003,
+    0 1px 5px #0003;
+  border-radius: 50%;
+  cursor: grab;
+}
+.thumb[data-focus-visible],
+.palette .swatch:focus-visible {
+  outline: var(--nook-ring);
+  outline-offset: 3px;
+}
+.edit .format[data-width] {
+  min-height: 28px;
+  gap: 5px;
+  padding-inline: 5px;
+  font-size: 11px;
+  font-weight: 550;
+}
+.palette .swatch {
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 7px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(7px);
+  --smooth-stroke: #8883;
+  padding: 0;
+}
+.palette .swatch:disabled {
+  opacity: 1;
+}
+.swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--nook-surface),
+    0 0 0 3px var(--nook-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .palette .swatch {
+    transition:
+      transform var(--nook-button-return),
+      box-shadow 220ms var(--nook-snappy);
+  }
+  .chip i {
+    transition: background-color 220ms var(--nook-snappy);
+  }
+  .thumb {
+    transition: scale 220ms var(--nook-snappy);
+  }
+  .thumb[data-dragging] {
+    scale: 1.15;
+  }
+}
+
+.popover.popover {
+  --nook-popover-width: clamp(316px, var(--radix-popover-trigger-width), 360px);
+  --fold-width: max(0px, 100% - var(--radix-popover-trigger-width));
+  --fold-height: max(0px, 100% - var(--radix-popover-trigger-height));
+  --fold: inset(0 var(--fold-width) var(--fold-height) 0 round 11px);
+}
+.popover[data-side="top"] {
+  --fold: inset(var(--fold-height) var(--fold-width) 0 0 round 11px);
+}
+.panel {
+  container-type: inline-size;
+  box-sizing: border-box;
+}
+.panel[data-inline="true"] {
+  position: relative;
+  isolation: isolate;
+  padding: 15px;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+}
+.heading,
+.palette,
+.sliders,
+.rail {
+  display: flex;
+  align-items: center;
+}
+.heading {
+  gap: 4px;
+  min-height: 28px;
+}
+.heading strong {
+  margin-inline: 5px auto;
+  min-width: 0;
+  font: inherit;
+  font-weight: 520;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.heading strong small {
+  display: block;
+  color: var(--nook-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 440;
+}
+.heading button,
+.palette button:last-child {
+  --btn-height: 28px;
+  --btn-icon: 16px;
+  color: var(--nook-muted);
+}
+.heading button:hover,
+.palette button:last-child:hover {
+  color: var(--nook-text);
+}
+.chip {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  border-radius: 7px;
+  overflow: hidden;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(7px);
+}
+.chip {
+  background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0/10px 10px;
+}
+.chip i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  corner-shape: inherit;
+  border-shape: inherit;
+  box-shadow: inset 0 0 0 1px #1111;
+}
+.trigger.trigger {
+  padding: 7px 12px 7px 8px;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: start;
+  line-height: 1.2;
+  font-weight: 480;
+}
+.trigger[data-width="content"] {
+  justify-self: start;
+  width: max-content;
+}
+.trigger > span:has(.chip) {
+  width: 100%;
+  justify-content: start;
+  gap: 10px;
+}
+.trigger .chip {
+  width: calc(var(--btn-height) - 6px);
+  height: calc(var(--btn-height) - 6px);
+  border-radius: 8px;
+  corner-shape: var(--nook-corner-shape);
+  border-shape: --nook-smooth(8px);
+}
+.trigger .caption,
+.trigger .summary {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: start;
+  gap: 2px;
+  text-align: start;
+}
+.trigger[data-width="fill"] .caption {
+  max-width: 100%;
+}
+.trigger .caption {
+  font-variant-numeric: tabular-nums;
+}
+.trigger .caption small {
+  font-size: 11px;
+  color: var(--nook-muted);
+  font-weight: 440;
+}
+.trigger .caption > span {
+  max-width: 100%;
+}
+.trigger > span > [data-morph] {
+  margin-inline-start: auto;
+  color: var(--nook-muted);
+}
+.sliders {
+  flex-direction: column;
+  gap: 6px;
+}
+.rail {
+  gap: 12px;
+  width: 100%;
+  min-height: 22px;
+}
+.reading {
+  width: 42px;
+  text-align: end;
+  flex: none;
+  color: var(--nook-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+}
+.edit.edit {
+  padding-inline: 7px;
+  gap: 6px;
+  font-size: 13px;
+}
+.edit:has(.format:focus) > svg[data-smooth] {
+  --smooth-ring: none;
+}
+.edit input {
+  font-variant-numeric: tabular-nums;
+}
+.palette {
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--nook-border);
+  padding-top: 13px;
+}
+.contrast {
+  font: var(--nook-caption);
+  font-size: 12px;
+  color: var(--nook-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .popover.popover[data-state="open"] {
+    animation: unfold 220ms var(--nook-snappy);
+  }
+  .popover.popover[data-state="closed"] {
+    animation: fold 150ms ease-in forwards;
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: var(--fold);
+  }
+  to {
+    clip-path: inset(0 round 11px);
+  }
+}
+@keyframes fold {
+  from {
+    clip-path: inset(0 round 11px);
+  }
+  to {
+    clip-path: var(--fold);
+    opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .rail .strip {
+    height: 40px;
+  }
+}

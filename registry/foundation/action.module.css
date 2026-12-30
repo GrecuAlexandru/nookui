@@ -1,0 +1,241 @@
+.phase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: inherit;
+  min-width: 0;
+}
+.phase > svg {
+  flex: none;
+  width: var(--btn-icon);
+  height: var(--btn-icon);
+}
+
+.fit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: var(--fit, max-content);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: clip;
+}
+.fit > span {
+  display: inline-flex;
+  inline-size: max-content;
+  white-space: nowrap;
+  flex: none;
+}
+.copy:active:enabled:not([aria-disabled="true"]) {
+  --btn-border: color-mix(in srgb, var(--nook-text) 55%, var(--nook-border));
+}
+.reserve {
+  display: inline-grid;
+  place-items: center;
+}
+.reserve > * {
+  grid-area: 1/1;
+}
+.reserve > [aria-hidden="true"] {
+  visibility: hidden;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.task.task[aria-busy="true"]:not(:disabled) {
+  opacity: 1;
+  cursor: progress;
+}
+.hold.hold[data-confirmed="true"]:not(:disabled) {
+  opacity: 1;
+  cursor: default;
+}
+.hold.hold {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  isolation: isolate;
+}
+.progress {
+  position: absolute;
+  /* Match Button's face. The half-pixel inset keeps the fill inside its stroke. */
+  inset: 1px;
+  --smooth-inset: 0.5px;
+  clip-path: inset(0 100% 0 0);
+  scale: var(--nook-mirror, none);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  --smooth-fill: currentColor;
+  --smooth-stroke: transparent;
+  --smooth-ring: none;
+}
+.hold[data-holding="true"] .progress {
+  clip-path: inset(0);
+}
+.group {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  vertical-align: middle;
+  --smooth-fill: var(--nook-surface);
+  --smooth-stroke: var(--nook-border);
+  border-radius: 11px;
+  corner-shape: var(--nook-corner-shape);
+}
+.group[data-stack="true"] {
+  flex-direction: column;
+}
+.group[data-full="true"] {
+  display: flex;
+  width: 100%;
+}
+.group[data-full="true"] > :not(svg):not([data-menu]) {
+  flex: 1;
+}
+.group[data-spaced="true"] {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.group[data-solid="true"] {
+  --smooth-fill: var(--nook-accent);
+  --smooth-stroke: var(--nook-accent);
+  color: var(--nook-on-accent);
+}
+.group[data-soft="true"] {
+  --smooth-fill: var(--nook-tint);
+  --smooth-stroke: transparent;
+}
+.group[data-danger="true"] {
+  --smooth-fill: var(--nook-danger-solid);
+  --smooth-stroke: transparent;
+  color: white;
+}
+.group:not([data-spaced="true"]) > :is(button, a) {
+  --btn-rest: transparent;
+  --btn-border: transparent;
+  --btn-hover: color-mix(in srgb, currentColor 8%, transparent);
+  --btn-down: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  position: relative;
+}
+.group:not([data-spaced="true"]) > :is(button, a):not(:first-of-type):before,
+.group:not([data-spaced="true"]) > a + button:before,
+.group:not([data-spaced="true"]) > button + a:before {
+  content: "";
+  position: absolute;
+  inset-block: 22%;
+  inset-inline-start: 0;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.2;
+}
+.group[data-stack="true"] > :is(button, a):before {
+  inset-inline: 12% !important;
+  inset-block: 0 auto !important;
+  width: auto !important;
+  height: 1px;
+}
+.group > :focus-visible {
+  z-index: 2;
+}
+.group button[data-menu][aria-expanded="true"] span > svg {
+  rotate: 180deg;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  padding: 0 12px;
+  color: inherit;
+  font: var(--nook-label);
+  min-height: var(--action-height, 38px);
+}
+.link[aria-disabled="true"] {
+  opacity: var(--nook-disabled);
+}
+.group[data-size="sm"] {
+  --action-height: 32px;
+}
+.group[data-size="lg"] {
+  --action-height: 44px;
+}
+
+@media (max-width: 520px) {
+  .group[data-collapse="true"] .caption {
+    display: none;
+  }
+  .group[data-collapse="true"] button:has(.caption) {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phase {
+    animation: swap 220ms var(--nook-snappy);
+  }
+  .phase[data-success="true"] > svg {
+    animation: stamp var(--nook-confirm);
+  }
+  .group button span > svg {
+    transition: rotate 220ms var(--nook-snappy);
+  }
+  .fit {
+    transition: inline-size 220ms var(--nook-snappy);
+  }
+  .hold[data-holding="true"] .progress {
+    /* Each new hold starts at zero, even during the previous return. */
+    animation: elapsed var(--hold-duration) linear;
+  }
+  .hold[data-holding="false"] .progress {
+    transition: clip-path 220ms var(--nook-snappy);
+  }
+  .link {
+    transition:
+      opacity 220ms var(--nook-snappy),
+      transform var(--nook-button-return);
+  }
+  .link[href]:active {
+    transform: scale(var(--nook-button-scale));
+    transition-duration: 0s;
+  }
+  .link:hover {
+    opacity: 0.72;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hold[data-holding="true"] .progress {
+    opacity: 0.12;
+  }
+}
+@keyframes elapsed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+    scale: 0.96;
+  }
+}
+@keyframes stamp {
+  from {
+    scale: 0.45;
+    rotate: -18deg;
+  }
+}
+
+.group:not([data-spaced="true"]) > button[aria-pressed="true"] {
+  --btn-rest: color-mix(in srgb, currentColor 10%, transparent);
+}

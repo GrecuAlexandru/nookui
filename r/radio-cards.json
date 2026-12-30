@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-cards",
+  "title": "Radio Cards",
+  "description": "Compare options such as pricing plans and select one card.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/radio-group"
+  ],
+  "files": [
+    {
+      "path": "registry/components/radio-cards/radio-cards.tsx",
+      "content": "\"use client\";\nimport {\n  RadioGroup,\n  type RadioGroupProps,\n  type RadioOption,\n} from \"../../primitives/radio-group/radio-group\";\nimport type { CSSProperties, ReactNode } from \"react\";\nimport s from \"./radio-cards.module.css\";\nexport type RadioCardsProps = Omit<\n  RadioGroupProps,\n  \"variant\" | \"options\" | \"orientation\"\n> & {\n  options: readonly (RadioOption & {\n    meta?: ReactNode;\n    disabledReason?: ReactNode;\n  })[];\n  layout?: \"list\" | \"grid\";\n  minColumnWidth?: number;\n};\nexport function RadioCards({\n  layout = \"list\",\n  minColumnWidth = 144,\n  options,\n  className,\n  style,\n  ...props\n}: RadioCardsProps) {\n  return (\n    <RadioGroup\n      {...props}\n      variant=\"card\"\n      data-layout={layout}\n      className={[s.cards, className].join(\" \")}\n      style={\n        {\n          ...style,\n          \"--column\": Math.max(80, minColumnWidth) + \"px\",\n        } as CSSProperties\n      }\n      options={options.map((o) => ({\n        ...o,\n        label: (\n          <span className={s.label}>\n            {o.label}\n            {o.meta && <small>{o.meta}</small>}\n          </span>\n        ),\n        description:\n          o.disabled && o.disabledReason ? o.disabledReason : o.description,\n      }))}\n    />\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/radio-cards/radio-cards.tsx"
+    },
+    {
+      "path": "registry/components/radio-cards/radio-cards.module.css",
+      "content": ".cards {\n  width: 100%;\n  box-sizing: border-box;\n}\n.cards[data-layout=\"grid\"] > [data-direction] {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit,\n    minmax(min(100%, var(--column)), 1fr)\n  );\n  gap: 8px;\n}\n.cards label {\n  min-width: 0;\n}\n.label {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 10px;\n  justify-content: space-between;\n  width: 100%;\n}\n.label small {\n  font-weight: 400;\n  color: var(--nook-muted);\n  font-size: 0.9em;\n}\n.cards label:has(input:checked) .label small {\n  color: var(--nook-text);\n}\n@media (prefers-reduced-motion: no-preference) {\n  .label small {\n    transition: color 220ms var(--nook-snappy);\n  }\n  .cards label:has(input:checked) .label {\n    animation: land 220ms var(--nook-snappy);\n  }\n}\n@keyframes land {\n  from {\n    translate: 0 1px;\n    opacity: 0.7;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/radio-cards/radio-cards.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

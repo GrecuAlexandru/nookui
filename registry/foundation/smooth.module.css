@@ -1,0 +1,81 @@
+/* The host establishes an isolated stacking context. Keep the 1px stroke
+   inside its edge, including hosts with a transparent 1px layout border. */
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Keep the SVG origin on the host box; the path absorbs the stroke inset
+     inside its viewBox so SVG paint snapping cannot shift it from its marks. */
+  --smooth-face-inset: var(--smooth-inset, 0.5px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+  fill: var(--smooth-fill, transparent);
+  stroke: var(--smooth-stroke, transparent);
+  transition:
+    fill var(--nook-press) var(--nook-ease),
+    stroke var(--nook-press) var(--nook-ease);
+}
+.face:not([data-measured]) {
+  border-radius: inherit;
+  background: var(--smooth-fill, transparent);
+  box-shadow: inset 0 0 0 1px var(--smooth-stroke, transparent);
+}
+.ring {
+  display: var(--smooth-ring, none);
+  stroke-linejoin: round;
+}
+@media (forced-colors: active) {
+  .face {
+    display: none;
+  }
+}
+
+/* Editable segments and scrolling content need a clip, not an SVG child.
+   Match smoothPath's 72% handles with a responsive CSS path. */
+.clip {
+  --r: var(--smooth-clip-radius, 10px);
+  --c: calc(var(--r) * 0.28);
+  border-radius: var(--r);
+}
+@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  .clip {
+    border-radius: 0;
+    clip-path: shape(
+      from var(--r) 0,
+      hline to calc(100% - var(--r)),
+      curve to 100% var(--r) with calc(100% - var(--c)) 0 / 100% var(--c),
+      vline to calc(100% - var(--r)),
+      curve to calc(100% - var(--r)) 100% with 100% calc(100% - var(--c)) /
+        calc(100% - var(--c)) 100%,
+      hline to var(--r),
+      curve to 0 calc(100% - var(--r)) with var(--c) 100% / 0
+        calc(100% - var(--c)),
+      vline to var(--r),
+      curve to var(--r) 0 with 0 var(--c) / var(--c) 0,
+      close
+    );
+  }
+}
+
+/* Fade only where more content is available. Avoid obscuring keyboard focus. */
+@media (forced-colors: none) {
+  .edges:not(:focus-visible, :has(:focus-visible)) {
+    --top: 0px;
+    --bottom: 0px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black var(--top),
+      black calc(100% - var(--bottom)),
+      transparent
+    );
+  }
+  .edges[data-fade-top]:not(:focus-visible, :has(:focus-visible)) {
+    --top: min(16%, 22px);
+  }
+  .edges[data-fade-bottom]:not(:focus-visible, :has(:focus-visible)) {
+    --bottom: min(16%, 22px);
+  }
+}

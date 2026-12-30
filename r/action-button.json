@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "title": "Action Button",
+  "description": "Show when an action is pending, succeeds or needs a retry.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react"
+  ],
+  "registryDependencies": [
+    "@nookui/foundation",
+    "@nookui/button",
+    "@nookui/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/components/action-button/action-button.tsx",
+      "content": "\"use client\";\nimport { Button, type ButtonProps } from \"../../primitives/button/button\";\nimport { Spinner } from \"../../primitives/spinner/spinner\";\nimport { HugeiconsIcon } from \"@hugeicons/react\";\nimport { Tick02Icon, RefreshIcon } from \"@hugeicons/core-free-icons\";\nimport { useTask } from \"../../foundation/use-task\";\nimport { ActionLabel } from \"../../foundation/action-label\";\nimport s from \"../../foundation/action.module.css\";\nimport local from \"./action-button.module.css\";\nimport type { ReactNode } from \"react\";\nexport type ActionButtonProps = Omit<ButtonProps, \"children\"> & {\n  label: string;\n  icon?: ReactNode;\n  pendingLabel?: string;\n  successLabel?: string;\n  errorLabel?: string;\n  resetAfter?: number;\n  onAction: () => unknown;\n  onActionError?: (error: unknown) => void;\n};\nexport function ActionButton({\n  label,\n  icon,\n  pendingLabel = \"Saving\",\n  successLabel = \"Saved\",\n  errorLabel = \"Retry\",\n  resetAfter,\n  onAction,\n  onActionError,\n  onClick,\n  loading,\n  iconOnly,\n  variant = \"primary\",\n  ...props\n}: ActionButtonProps) {\n  const task = useTask(resetAfter),\n    phase = loading ? \"pending\" : task.phase;\n  const text = {\n    idle: label,\n    pending: pendingLabel,\n    success: successLabel,\n    error: errorLabel,\n  }[phase];\n  return (\n    <Button\n      aria-label={text}\n      {...props}\n      className={[\n        s.task,\n        variant === \"primary\" && phase !== \"error\" && local.primary,\n        props.className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      iconOnly={iconOnly}\n      variant={phase === \"error\" ? \"destructiveSoft\" : variant}\n      aria-busy={phase === \"pending\"}\n      aria-disabled={phase === \"pending\" || props[\"aria-disabled\"]}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented)\n          void task.run(onAction, undefined, onActionError);\n      }}\n    >\n      <ActionLabel phase={phase} success={phase === \"success\"}>\n        {phase === \"idle\" ? (\n          icon\n        ) : phase === \"pending\" ? (\n          <Spinner size={15} aria-hidden />\n        ) : (\n          <HugeiconsIcon\n            aria-hidden\n            icon={phase === \"error\" ? RefreshIcon : Tick02Icon}\n          />\n        )}\n        {!iconOnly && text}\n      </ActionLabel>\n      <span role=\"status\" className={s.sr}>\n        {phase !== \"idle\" && text}\n      </span>\n    </Button>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/action-button/action-button.tsx"
+    },
+    {
+      "path": "registry/components/action-button/action-button.module.css",
+      "content": ".primary.primary {\n  --btn-rest: var(--nook-highlight-fill);\n  --btn-hover: color-mix(in srgb, var(--nook-highlight-fill) 91%, black);\n  --btn-down: color-mix(in srgb, var(--nook-highlight-fill) 82%, black);\n  color: var(--nook-on-highlight);\n}\n",
+      "type": "registry:file",
+      "target": "@components/nookui/components/action-button/action-button.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}
